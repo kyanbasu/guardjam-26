@@ -66,7 +66,7 @@ func _load_room(room_name: String, target_door_id: StringName) -> void:
 
 func select_door(door: Door) -> void:
 	selected_door = door
-	tooltip.text = "%s %s" % [door.tooltip, door.target_room if door.target_room != "" else "???"]
+	tooltip.text = door.tooltip
 
 func deselect_door(door: Door) -> void:
 	if selected_door == door:

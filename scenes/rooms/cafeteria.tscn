@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cey2nn7j2fosa"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_0dmtq"]
+[ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_ijoa5"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_0dmtq")]
 
@@ -18,11 +19,8 @@ position = Vector2(231, 13)
 modulate = Color(0.9019608, 0.47058824, 0.47058824, 1)
 position = Vector2(1126, 190)
 
-[node name="EnterDoor" parent="." index="3" unique_id=1183352086]
-position = Vector2(274, 0)
-door_id = &"kitchen"
-target_room = "kitchen"
-
-[node name="ExitDoor" parent="." index="4" unique_id=12138892]
+[node name="ExitDoor" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_ijoa5")]
+position = Vector2(-47, 0)
+door_type = 1
 door_id = &"cafeteria"
 target_room = "hallway_0"

@@ -1,26 +1,12 @@
 [gd_scene format=3 uid="uid://n37d56la4jh1"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_3w07q"]
+[ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_p7bu6"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_3w07q")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
 position = Vector2(411, 0)
 
-[node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-modulate = Color(0.8751335, 0.61711526, 0.38509187, 1)
-
-[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-modulate = Color(0.8751335, 0.61711526, 0.38509187, 1)
-position = Vector2(231, 13)
-
-[node name="bg lol3" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="2" unique_id=287100779]
-modulate = Color(0.9019608, 0.47058824, 0.47058824, 1)
-position = Vector2(1126, 190)
-
-[node name="EnterDoor" parent="." index="3" unique_id=1183352086]
-position = Vector2(999, 0)
-
-[node name="ExitDoor" parent="." index="4" unique_id=12138892]
-door_id = &"kitchen"
-target_room = "cafeteria"
+[node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_p7bu6")]
+door_type = 1

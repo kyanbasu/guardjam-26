@@ -17,7 +17,7 @@ var tooltip : String
 func _ready() -> void:
 	add_to_group(&"doors")
 	z_index = -1 if door_type == DoorType.ENTER else 1
-	tooltip = "W to enter" if door_type == DoorType.ENTER else "S to exit to"
+	tooltip = "W to enter" if door_type == DoorType.ENTER else "S to exit"
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 

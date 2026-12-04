@@ -5,21 +5,10 @@
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_ceuom")]
 
-[node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-modulate = Color(0.9019608, 0.47058824, 0.47058824, 1)
+[node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_pl3nl")]
+door_type = 1
 
-[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-modulate = Color(0.9019608, 0.47058824, 0.47058824, 1)
-position = Vector2(231, 13)
-
-[node name="bg lol3" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="2" unique_id=287100779]
-modulate = Color(0.9019608, 0.47058824, 0.47058824, 1)
-
-[node name="EnterDoor" parent="." index="3" unique_id=1183352086]
-door_id = &"cafeteria"
-target_room = "cafeteria"
-
-[node name="EnterDoor2" parent="." index="4" unique_id=1437125699 instance=ExtResource("2_pl3nl")]
-position = Vector2(262, 0)
+[node name="CafeteriaDoor" parent="." index="4" unique_id=943064419 instance=ExtResource("2_pl3nl")]
+position = Vector2(406, 0)
 door_id = &"cafeteria"
 target_room = "cafeteria"
