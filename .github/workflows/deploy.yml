@@ -52,7 +52,7 @@ concurrency:
 
 env:
   ITCH_USERNAME: bnmk
-  ITCH_GAME_ID: bitjam26
+  ITCH_GAME_ID: guardjam26
   GODOT_VERSION: 4.7.2-stable
 
 # Least privilege by default; jobs raise it only where needed.

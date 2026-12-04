@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://xmbmkevp0ffb"]
 
 [node name="Node2D" type="Node2D" unique_id=443905450]
+
+[node name="Button" type="Button" parent="." unique_id=452411514]
+offset_left = 63.0
+offset_top = 30.0
+offset_right = 191.0
+offset_bottom = 89.0
+text = "lol"
