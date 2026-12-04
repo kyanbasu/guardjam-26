@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://13ap7l3g2jnu"]
+
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="1_v3qw3"]
+[ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_iwxro"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ib1hk"]
+size = Vector2(100, 200)
+
+[node name="Room" type="Node2D" unique_id=1607314868]
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=566770170]
+position = Vector2(689, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=109044522]
+shape = SubResource("RectangleShape2D_ib1hk")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=495362684]
+position = Vector2(-225, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=402667935]
+shape = SubResource("RectangleShape2D_ib1hk")
+
+[node name="Background" type="Node2D" parent="." unique_id=1097780060]
+z_index = -10
+
+[node name="bg lol" type="Sprite2D" parent="Background" unique_id=714010929]
+modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
+position = Vector2(-44, 14)
+scale = Vector2(2, 2)
+texture = ExtResource("1_v3qw3")
+
+[node name="bg lol2" type="Sprite2D" parent="Background" unique_id=675384034]
+modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
+position = Vector2(289, -46)
+scale = Vector2(2, 2)
+texture = ExtResource("1_v3qw3")
+
+[node name="bg lol3" type="Sprite2D" parent="Background" unique_id=287100779]
+modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
+position = Vector2(508, 18)
+scale = Vector2(2, 2)
+texture = ExtResource("1_v3qw3")
+
+[node name="EnterDoor" parent="." unique_id=1183352086 instance=ExtResource("2_iwxro")]
+modulate = Color(0.73333335, 1, 0.7411765, 1)
+position = Vector2(457, 0)
+
+[node name="ExitDoor" parent="." unique_id=12138892 instance=ExtResource("2_iwxro")]
+modulate = Color(1, 0.60784316, 0.5921569, 0.92941177)
+position = Vector2(-31, 0)
+door_type = 1

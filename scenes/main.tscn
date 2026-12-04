@@ -1,10 +1,43 @@
 [gd_scene format=3 uid="uid://xmbmkevp0ffb"]
 
-[node name="Node2D" type="Node2D" unique_id=443905450]
+[ext_resource type="Script" uid="uid://btmjgtjvv3xih" path="res://scripts/player_controller.gd" id="1_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://pj8q1dertmud" path="res://scripts/world.gd" id="1_tbgi4"]
 
-[node name="Button" type="Button" parent="." unique_id=452411514]
-offset_left = 63.0
-offset_top = 30.0
-offset_right = 191.0
-offset_bottom = 89.0
-text = "lol"
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ib1hk"]
+radius = 37.0
+height = 130.0
+
+[node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip")]
+script = ExtResource("1_tbgi4")
+starting_room = "hallway_0"
+tooltip = NodePath("Canvas/Tooltip")
+
+[node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=721246140]
+script = ExtResource("1_0wfyh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=49742078]
+position = Vector2(9.536743e-07, 0)
+scale = Vector2(0.57812494, 1)
+texture = ExtResource("1_o5qli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=546283170]
+shape = SubResource("CapsuleShape2D_ib1hk")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=259273237]
+
+[node name="Canvas" type="CanvasLayer" parent="." unique_id=578230865]
+
+[node name="Tooltip" type="Label" parent="Canvas" unique_id=1518861666]
+custom_minimum_size = Vector2(200, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -27.5
+offset_top = 172.0
+offset_right = 27.5
+offset_bottom = 195.0
+grow_horizontal = 2
+horizontal_alignment = 1
