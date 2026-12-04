@@ -1,0 +1,41 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Godot text formats (explicitly guarded as LF)
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.gdshaderinc text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.uid text eol=lf
+*.cfg text eol=lf
+
+# Windows & C# / Visual Studio files (require CRLF)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sln text eol=crlf
+*.csproj text eol=crlf
+
+# Binary game assets (prevent EOL conversion and noisy diffs)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.hdr binary
+*.exr binary
+*.tga binary
+*.ico binary
+*.icns binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.glb binary
+*.fbx binary
+*.blend binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.pck binary
+*.zip binary

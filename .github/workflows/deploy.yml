@@ -1,0 +1,192 @@
+name: Auto-Version & Deploy
+run-name: Deploying ${{ inputs.bump_type }} update
+
+### About ###
+# Bumps the version (v*.*.*), builds the Godot project for all platforms
+# (Windows, Linux, Web) from export_presets.cfg, creates a GitHub Release
+# (which also creates the git tag) with the builds attached, and pushes the
+# builds to itch.io using the tag as the version.
+# GAME_VERSION is injected into Version.gd before export so it can be shown in game.
+#
+# The git tag is only created AFTER a successful build, so a failed build
+# never leaves a stray tag behind or burns a version number.
+
+### !!! IMPORTANT !!! ###
+# Export presets must be named exactly (case sensitive):
+#   Windows Desktop, Linux, Web
+#   - Web build export path must be index.html
+# itch.io channels: windows, linux, web
+# export_presets.cfg must be committed (check your .gitignore).
+# Version.gd must be in the project root (and registered as an autoload if you
+# access it as a global).
+
+### How to setup ###
+# 1. Get itch.io API key: Settings > Developer > API keys
+# 2. Add it to GitHub repo secrets as BUTLER_API_KEY:
+#    Settings > Secrets and variables > Actions > New repository secret
+# 3. Create your project on itch.io and update ITCH_USERNAME and ITCH_GAME_ID below
+
+### How to use ###
+# Actions > Auto-Version & Deploy > Run workflow, pick the bump type, Run.
+# The workflow builds whatever branch you run it from.
+# If a late step fails (e.g. itch.io), use "Re-run failed jobs": the same version
+# is reused and the existing release is updated instead of bumping again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump_type:
+        description: 'Version bump type'
+        required: true
+        default: 'patch'
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+# Never run two deployments at once (they would compute the same version).
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  ITCH_USERNAME: bnmk
+  ITCH_GAME_ID: bitjam26
+  GODOT_VERSION: 4.7.2-stable
+
+# Least privilege by default; jobs raise it only where needed.
+permissions:
+  contents: read
+
+jobs:
+  versioning:
+    name: Generate New Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      new_version: ${{ steps.bump.outputs.NEW_TAG }}
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # need all tags
+          persist-credentials: false
+
+      - name: Calculate New Version
+        id: bump
+        env:
+          BUMP_TYPE: ${{ inputs.bump_type }}
+        run: |
+          # Only strict vMAJOR.MINOR.PATCH tags count (ignores e.g. v1.2.3-beta)
+          LATEST_TAG=$(git tag -l 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1 || true)
+          LATEST_TAG=${LATEST_TAG:-v0.0.0}
+          echo "Latest tag: $LATEST_TAG"
+
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${LATEST_TAG#v}"
+
+          case "$BUMP_TYPE" in
+            major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+            minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+            patch) PATCH=$((PATCH + 1)) ;;
+            *) echo "::error::Unknown bump type: $BUMP_TYPE"; exit 1 ;;
+          esac
+
+          NEW_TAG="v${MAJOR}.${MINOR}.${PATCH}"
+
+          if git rev-parse -q --verify "refs/tags/$NEW_TAG" > /dev/null; then
+            echo "::error::Tag $NEW_TAG already exists"
+            exit 1
+          fi
+
+          echo "New version: $NEW_TAG"
+          echo "NEW_TAG=$NEW_TAG" >> "$GITHUB_OUTPUT"
+
+  build-and-deploy:
+    name: Build & Deploy (${{ needs.versioning.outputs.new_version }})
+    needs: versioning
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # create release + tag
+    env:
+      VERSION: ${{ needs.versioning.outputs.new_version }}
+    steps:
+      - name: Check itch.io API key
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::error::Secret BUTLER_API_KEY is not set. Fail now instead of after the build."
+            exit 1
+          fi
+
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          lfs: true
+
+      - name: Inject Version into Godot
+        run: |
+          printf 'extends Node\n\nconst GAME_VERSION = "%s"\n' "$VERSION" > Version.gd
+          cat Version.gd
+
+      - name: Cache Godot .godot folder
+        uses: actions/cache@v6
+        with:
+          path: .godot/
+          # Exact hit when project.godot and imported assets are unchanged (no new cache
+          # entry per commit); otherwise fall back to the newest cache for this Godot version.
+          key: godot-${{ env.GODOT_VERSION }}-${{ hashFiles('project.godot', '**/*.import') }}
+          restore-keys: |
+            godot-${{ env.GODOT_VERSION }}-
+
+      - name: Godot Export
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/Godot_v${{ env.GODOT_VERSION }}_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/${{ env.GODOT_VERSION }}/Godot_v${{ env.GODOT_VERSION }}_export_templates.tpz
+          relative_project_path: ./
+          archive_output: true
+          cache: true
+          relative_export_path: ./builds
+
+      - name: Verify Build Outputs
+        env:
+          ARCHIVE_DIR: ${{ steps.export.outputs.archive_directory }}
+        run: |
+          ls -la "$ARCHIVE_DIR"
+          for f in "Windows Desktop.zip" "Linux.zip" "Web.zip"; do
+            if [ ! -f "$ARCHIVE_DIR/$f" ]; then
+              echo "::error::Expected build '$f' not found. Check that export preset names match exactly."
+              exit 1
+            fi
+          done
+
+      - name: Create GitHub Release
+        uses: ncipollo/release-action@v1.21.0
+        with:
+          allowUpdates: true
+          generateReleaseNotes: true
+          tag: ${{ env.VERSION }}
+          commit: ${{ github.sha }} # tag is created here, on the exact commit that was built
+          artifacts: ${{ steps.export.outputs.archive_directory }}/*
+
+      - name: Setup Butler
+        uses: remarkablegames/setup-butler@v3.0.4
+
+      - name: Deploy to Itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ARCHIVE_DIR: ${{ steps.export.outputs.archive_directory }}
+        run: |
+          # butler push <file> <user>/<game>:<channel> --userversion <version>
+          push() {
+            echo "Pushing $2 ($VERSION)..."
+            butler push "$ARCHIVE_DIR/$1" "$ITCH_USERNAME/$ITCH_GAME_ID:$2" --userversion "$VERSION"
+          }
+
+          push "Windows Desktop.zip" windows
+          push "Linux.zip" linux
+          push "Web.zip" web
