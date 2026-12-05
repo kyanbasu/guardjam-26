@@ -25,11 +25,11 @@ z_index = -10
 [node name="bg lol" type="Sprite2D" parent="Background" unique_id=714010929]
 modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
 position = Vector2(55, 14)
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 texture = ExtResource("1_v3qw3")
 
 [node name="bg lol2" type="Sprite2D" parent="Background" unique_id=675384034]
 modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
 position = Vector2(492, 4)
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 texture = ExtResource("1_v3qw3")

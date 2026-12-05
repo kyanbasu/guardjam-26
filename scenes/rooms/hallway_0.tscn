@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_700e1"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
+[ext_resource type="Texture2D" uid="uid://cx0krnxgex84p" path="res://textures/Recepcja.png" id="2_cceft"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
@@ -9,13 +10,14 @@
 position = Vector2(2012, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-569, 0)
+position = Vector2(-590, 0)
 
 [node name="Background" parent="." index="2" unique_id=1097780060]
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
-position = Vector2(-437, 0)
+position = Vector2(-437, -78)
+texture = ExtResource("2_cceft")
 
 [node name="bg lol2" parent="Background" index="1" unique_id=675384034]
 position = Vector2(1091, 0)

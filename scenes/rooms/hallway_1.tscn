@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://yhulsdil55cj"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_fy2c5"]
+[ext_resource type="Texture2D" uid="uid://curj4kgwugww7" path="res://textures/Korytarz.png" id="2_i6p1q"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_vljrs"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_jk6qu"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_jfaat"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_7g2aq"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_fy2c5")]
 
@@ -9,19 +16,21 @@
 position = Vector2(2012, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-569, 0)
+position = Vector2(-480, 0)
 
 [node name="Background" parent="." index="2" unique_id=1097780060]
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
-position = Vector2(-437, 0)
+position = Vector2(-611, -90)
+texture = ExtResource("2_i6p1q")
 
 [node name="bg lol2" parent="Background" index="1" unique_id=675384034]
-position = Vector2(1091, 0)
+position = Vector2(1156, -91)
+texture = ExtResource("2_i6p1q")
 
 [node name="hallway_2" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_vljrs")]
-position = Vector2(452, -2)
+position = Vector2(450, -2)
 door_id = &"hallway_1_2"
 target_room = "hallway_2"
 
@@ -31,26 +40,29 @@ door_id = &"hallway_0_1"
 target_room = "hallway_0"
 
 [node name="room_big" parent="." index="5" unique_id=1817340503 instance=ExtResource("2_vljrs")]
-position = Vector2(-326, -8)
+position = Vector2(-207, -10)
 door_id = &"room_big_1"
 target_room = "room_big_1"
+texture = SubResource("ImageTexture_jk6qu")
 
 [node name="room_small_1" parent="." index="6" unique_id=747183118 instance=ExtResource("2_vljrs")]
-position = Vector2(921, 0)
+position = Vector2(776, 0)
 door_id = &"room_small_1_1"
 target_room = "room_small_1_1"
+texture = SubResource("ImageTexture_jfaat")
 
 [node name="room_small_2" parent="." index="7" unique_id=1704915340 instance=ExtResource("2_vljrs")]
-position = Vector2(1318, 0)
+position = Vector2(1077, 0)
 door_id = &"room_small_2_1"
 target_room = "room_small_2_1"
+texture = SubResource("ImageTexture_7g2aq")
 
 [node name="toilet_men" parent="." index="8" unique_id=436149693 instance=ExtResource("2_vljrs")]
-position = Vector2(1667, 0)
+position = Vector2(1535, 0)
 door_id = &"toilet_men_1"
 target_room = "toilet_men_1"
 
 [node name="toilet_women" parent="." index="9" unique_id=186955215 instance=ExtResource("2_vljrs")]
-position = Vector2(1791, 0)
+position = Vector2(1659, 0)
 door_id = &"toilet_women_1"
 target_room = "toilet_women_1"
