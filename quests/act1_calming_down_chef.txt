@@ -10,6 +10,7 @@ Kucharz: K-kto tam?!
 Kucharz: B-bawi cię to?!
 Kucharz: Na dworze jest smok A TY SE TAKIE TEKSTY STRZELASZ?!
 Kucharz: Zostaw mnie w spokoju!
+!complete_task accept_job
 !outcome rejected
 
 [2]
@@ -23,6 +24,7 @@ Kucharz: Tylko TU, w mojej kuchni, jestem przynajmniej jakkolwiek bezpieczny!
 
 [3a]
 Kucharz: Taki mam zamiar!
+!complete_task accept_job
 !outcome rejected
 
 [3]
@@ -41,6 +43,7 @@ Kucharz: *wdech, wydech*
 [5a]
 Kucharz: Wiedziałem! Wiedziałem że chodzi wam tylko o moje zapasy! 
 Kucharz: Nie podzielę się, daj mi spokój!
+!complete_task accept_job
 !outcome rejected
 
 [5]
@@ -51,5 +54,6 @@ Kucharz: T-tak myślisz?
 [6]
 Kucharz: *sigh* N-no dobra, mogę się do was przyłączyć.
 Narrator: „Kucharz joined the party!”
+!complete_task accept_job
 !outcome accepted
  

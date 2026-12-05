@@ -93,30 +93,96 @@ position = Vector2(-60, 0)
 
 [node name="act1" type="Node2D" parent="." index="12" unique_id=2015017736]
 
-[node name="grandma" parent="act1" index="0" unique_id=986757232 instance=ExtResource("5_afbdc")]
+[node name="dziadekCafeteriaRadio" parent="act1" index="0" unique_id=946116901 instance=ExtResource("5_afbdc")]
+position = Vector2(910, 78)
+scale = Vector2(3, 3)
+quest_id = "radio_old_man"
+post_behavior = 3
+post_condition = "?if_outcome radio_old_man:helped_the_old_man"
+post_behavior_fallback = 3
+fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekCafeteriaRadio" index="1" unique_id=1647232826]
+sprite_frames = ExtResource("7_y4h1y")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="dziadekAgregator" parent="act1" index="1" unique_id=497620167 instance=ExtResource("5_afbdc")]
+position = Vector2(910, 78)
+scale = Vector2(3, 3)
+quest_id = "agregat_act1_old_man"
+post_condition = "?if_outcome radio_old_man:helped_the_old_man"
+post_behavior_fallback = 1
+fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria ?if_outcome radio_old_man:helped_the_old_man"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekAgregator" index="1" unique_id=616935173]
+sprite_frames = ExtResource("7_y4h1y")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="grandma" parent="act1" index="2" unique_id=986757232 instance=ExtResource("5_afbdc")]
 position = Vector2(-593, 78)
 scale = Vector2(3, 3)
+quest_id = "act1_choosing_safe_place"
+post_behavior = 3
+post_condition = "?if_task act1_choosing_safe_place:accept_job"
+post_behavior_fallback = 3
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/grandma" index="1" unique_id=1274453078]
 sprite_frames = ExtResource("6_3gdca")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="grandpa" parent="act1" index="1" unique_id=497620167 instance=ExtResource("5_afbdc")]
-position = Vector2(-460, 78)
-scale = Vector2(3, 3)
+[node name="Staruszek" parent="act1/grandma" index="2" unique_id=176801857 instance=ExtResource("5_afbdc")]
+position = Vector2(44.33333, 0)
+quest_id = "act1_grandpa_beginning"
+post_condition = "?if_task act1_choosing_safe_place:accept_job"
+fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/grandpa" index="1" unique_id=1759742996]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/grandma/Staruszek" index="1" unique_id=1759742996]
 sprite_frames = ExtResource("7_y4h1y")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
 
-[node name="chef" parent="act1" index="2" unique_id=581658741 instance=ExtResource("5_afbdc")]
+[node name="babciaCafeteria" parent="act1" index="3" unique_id=1461066468 instance=ExtResource("5_afbdc")]
+position = Vector2(789, 77)
+scale = Vector2(3, 3)
+quest_id = "act1_choosing_safe_place"
+post_behavior = 3
+post_condition = "?if_task act1_choosing_safe_place:accept_job"
+post_behavior_fallback = 3
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/babciaCafeteria" index="1" unique_id=1764918567]
+sprite_frames = ExtResource("6_3gdca")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="chef" parent="act1" index="4" unique_id=581658741 instance=ExtResource("5_afbdc")]
 position = Vector2(1243, 78)
 scale = Vector2(3, 3)
+quest_id = "act1_calming_down_chef"
+post_behavior = 3
+post_condition = "?if_outcome act1_calming_down_chef:rejected"
+post_behavior_fallback = 3
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chef" index="1" unique_id=1242485422]
+sprite_frames = ExtResource("8_kjfvn")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="chefCafeteria" parent="act1" index="5" unique_id=27809662 instance=ExtResource("5_afbdc")]
+position = Vector2(1243, 78)
+scale = Vector2(3, 3)
+quest_id = "act2_chef"
+post_behavior = 0
+spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1:choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=1350925893]
 sprite_frames = ExtResource("8_kjfvn")
 animation = &"Idle"
 autoplay = "Idle"

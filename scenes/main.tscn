@@ -43,12 +43,12 @@ fill_to = Vector2(1, 1)
 [node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip", "dialogue_box", "popup_spawn")]
 script = ExtResource("1_tbgi4")
 starting_room = "hallway_0"
-popup = ExtResource("2_tefeu")
-item_pool = ExtResource("6_pool")
-tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtResource("6_pool")])
 tooltip = NodePath("Canvas/PromptLabel")
 dialogue_box = NodePath("Canvas/DialogueBox")
 popup_spawn = NodePath("Canvas/PopupSpawn")
+popup = ExtResource("2_tefeu")
+item_pool = ExtResource("6_pool")
+tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtResource("6_pool")])
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
@@ -192,6 +192,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2012988644]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1983488100]
