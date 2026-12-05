@@ -2,20 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_2xg4n"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_rrm56"]
+[ext_resource type="Texture2D" uid="uid://cshby6gv1mmt2" path="res://textures/Pokój1.png" id="2_y6jkg"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_amjr8"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_v3qw3"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_2xg4n")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(1130, 0)
+position = Vector2(782, 0)
+
+[node name="LeftWall" parent="." index="1" unique_id=495362684]
+position = Vector2(-17, 0)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-position = Vector2(297, 14)
-
-[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-position = Vector2(794, 4)
+position = Vector2(297, -74)
+texture = ExtResource("2_y6jkg")
 
 [node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_rrm56")]
-position = Vector2(-76, 0)
+position = Vector2(132, 0)
 door_type = 1
 door_id = &"room_big_1"
 target_room = "hallway_1"
+texture = ExtResource("4_amjr8")
+
+[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+texture = SubResource("ImageTexture_v3qw3")

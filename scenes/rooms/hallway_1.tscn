@@ -34,18 +34,14 @@ position = Vector2(378, 0)
 position = Vector2(451, -90)
 texture = ExtResource("2_i6p1q")
 
-[node name="bg lol2" parent="Background" index="1" unique_id=675384034]
-position = Vector2(452, -91)
-texture = ExtResource("3_jk6qu")
-
 [node name="hallway_2" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_vljrs")]
-position = Vector2(451, -1)
+position = Vector2(448, -1)
 door_id = &"hallway_1_2"
 target_room = "hallway_2"
 texture = SubResource("ImageTexture_ayb3g")
 
 [node name="hallway_0" parent="." index="4" unique_id=943064419 instance=ExtResource("2_vljrs")]
-position = Vector2(552, 0)
+position = Vector2(543, 0)
 door_id = &"hallway_0_1"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_xpr4p")
@@ -79,3 +75,7 @@ position = Vector2(1880, 0)
 door_id = &"toilet_women_1"
 target_room = "toilet_women_1"
 texture = SubResource("ImageTexture_003ta")
+
+[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+position = Vector2(833, -89)
+texture = ExtResource("3_jk6qu")

@@ -8,23 +8,22 @@
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
+[sub_resource type="ImageTexture" id="ImageTexture_55vq1"]
+
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_15t1x")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(1202, 77)
+position = Vector2(1083, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-193, 76)
+position = Vector2(-312, 0)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-position = Vector2(385, 14)
-
-[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-position = Vector2(503, 4)
+position = Vector2(385, -73)
 texture = ExtResource("2_deb8y")
 
 [node name="hallway_0" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_qhy07")]
-position = Vector2(976, 80)
+position = Vector2(854, 11)
 door_id = &"0_basement"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_ypih2")
@@ -38,3 +37,6 @@ quest_task_id = "find_knife"
 modulate = Color(0, 1, 0.5529412, 1)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_mwtp2")
+
+[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+texture = SubResource("ImageTexture_55vq1")
