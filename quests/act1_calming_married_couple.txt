@@ -66,10 +66,12 @@ Protagonista: Jeszcze nad tym pracuję
 
 [2b]
 Żona: *szybkie dyszenie*
+!complete_task agregatos
 !outcome rejected
 
 
 
 [1]
 Żona: W-wózek… j-ja, przepraszam…
+!complete_task agregatos
 !outcome rejected

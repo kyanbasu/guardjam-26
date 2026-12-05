@@ -63,4 +63,3 @@ Chef: Here, take a spare pantry key. The kid downstairs already got his candy.
 
 [post_refused]
 Chef: Changed your mind? The spoon is still here if you are.
-

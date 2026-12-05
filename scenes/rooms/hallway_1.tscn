@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://dc3m50rsb7u62" path="res://textures/rooms/Piętro1_paralaxa.png" id="3_jk6qu"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_jk6qu"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
-[ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="7_4wrjp"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_4wrjp"]
 [ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="9_sxbq7"]
 
@@ -91,33 +90,27 @@ scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_jk6qu")
 autoplay = "default"
 
-[node name="chef" parent="." index="12" unique_id=497620167 instance=ExtResource("6_7g2aq")]
-position = Vector2(559, 97)
-scale = Vector2(3, 3)
+[node name="ItemSpawnMarker" parent="." index="12" unique_id=1165200412 instance=ExtResource("8_4wrjp")]
+position = Vector2(-402, 96)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="1" unique_id=1584324571]
-sprite_frames = ExtResource("7_4wrjp")
-animation = &"Idle"
-autoplay = "Idle"
+[node name="ItemSpawnMarker2" parent="." index="13" unique_id=10655805 instance=ExtResource("8_4wrjp")]
+position = Vector2(315, 95)
 
-[node name="Inwalid" parent="." index="13" unique_id=213687526 instance=ExtResource("6_7g2aq")]
-position = Vector2(-338.71762, 83.88786)
+[node name="ItemSpawnMarker3" parent="." index="14" unique_id=651211811 instance=ExtResource("8_4wrjp")]
+position = Vector2(680, 91)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Inwalid" index="1" unique_id=1878219768]
-position = Vector2(553.71765, 50.112137)
+[node name="ItemSpawnMarker4" parent="." index="15" unique_id=274919374 instance=ExtResource("8_4wrjp")]
+position = Vector2(2023, 5)
+
+[node name="InwalidaZiom" parent="." index="16" unique_id=497620167 instance=ExtResource("6_7g2aq")]
+position = Vector2(267, 124)
+quest_id = "act1_calming_married_couple"
+post_behavior = 3
+post_condition = "?if_task act1_calming_married_couple:agregatos"
+post_behavior_fallback = 3
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="InwalidaZiom" index="0" unique_id=1878219768]
 rotation = -1.5707964
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("9_sxbq7")
 animation = &"Idle"
-
-[node name="ItemSpawnMarker" parent="." index="14" unique_id=1165200412 instance=ExtResource("8_4wrjp")]
-position = Vector2(-402, 96)
-
-[node name="ItemSpawnMarker2" parent="." index="15" unique_id=10655805 instance=ExtResource("8_4wrjp")]
-position = Vector2(315, 95)
-
-[node name="ItemSpawnMarker3" parent="." index="16" unique_id=651211811 instance=ExtResource("8_4wrjp")]
-position = Vector2(680, 91)
-
-[node name="ItemSpawnMarker4" parent="." index="17" unique_id=274919374 instance=ExtResource("8_4wrjp")]
-position = Vector2(2023, 5)
