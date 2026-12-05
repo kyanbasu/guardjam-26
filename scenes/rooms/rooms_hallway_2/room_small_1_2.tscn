@@ -31,15 +31,18 @@ texture = ExtResource("4_0kxq3")
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_2qmvd")
 
-[node name="ItemSpawnMarker" parent="." index="5" unique_id=2051709689 instance=ExtResource("4_c3lpw")]
-z_index = -20
-position = Vector2(272, 0)
-
-[node name="ItemSpawnMarker2" parent="." index="6" unique_id=1537590098 instance=ExtResource("4_c3lpw")]
+[node name="ItemSpawnMarker2" parent="." index="5" unique_id=1537590098 instance=ExtResource("4_c3lpw")]
 position = Vector2(-76, 50)
 
-[node name="ItemSpawnMarker3" parent="." index="7" unique_id=2060303879 instance=ExtResource("4_c3lpw")]
+[node name="ItemSpawnMarker3" parent="." index="6" unique_id=2060303879 instance=ExtResource("4_c3lpw")]
 position = Vector2(-108, -18)
 
-[node name="ItemSpawnMarker4" parent="." index="8" unique_id=1171341295 instance=ExtResource("4_c3lpw")]
+[node name="ItemSpawnMarker4" parent="." index="7" unique_id=1171341295 instance=ExtResource("4_c3lpw")]
 position = Vector2(180, -2)
+
+[node name="spawn_hide" type="Node2D" parent="." index="8" unique_id=813598777]
+z_index = -20
+position = Vector2(1549, -8)
+
+[node name="ItemSpawnMarker5" parent="spawn_hide" index="0" unique_id=1527611684 instance=ExtResource("4_c3lpw")]
+position = Vector2(-1279, 0)

@@ -18,7 +18,7 @@
 
 [sub_resource type="ImageTexture" id="ImageTexture_njvo0"]
 
-[node name="Room2" unique_id=1607314868 instance=ExtResource("1_700e1")]
+[node name="Room3" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
 position = Vector2(1912, 0)
@@ -41,7 +41,7 @@ target_room = "hallway_1"
 texture = SubResource("ImageTexture_qsntb")
 
 [node name="basement" parent="." index="4" unique_id=943064419 instance=ExtResource("2_4g7wp")]
-position = Vector2(621, 0)
+position = Vector2(621, -4)
 door_id = &"0_basement"
 target_room = "basement"
 texture = SubResource("ImageTexture_afbdc")
@@ -90,7 +90,7 @@ sprite_frames = ExtResource("6_55vq1")
 autoplay = "default"
 
 [node name="ItemSpawnMarker" parent="." index="11" unique_id=166148258 instance=ExtResource("11_kjfvn")]
-position = Vector2(-39, 48)
+position = Vector2(-39, 44)
 
 [node name="ItemSpawnMarker2" parent="." index="12" unique_id=1994152755 instance=ExtResource("11_kjfvn")]
 position = Vector2(-71, -26)

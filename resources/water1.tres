@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemPoolEntry" format=3 uid="uid://x6w8263g71do"]
 
 [ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_jadah"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_v6csx"]
+[ext_resource type="Texture2D" uid="uid://j3wdxg7q3j32" path="res://textures/Items/Butelka.png" id="2_jadah"]
 
 [resource]
 script = ExtResource("1_jadah")
 item_type = 3
 spawn_count = 13
+texture = ExtResource("2_jadah")
+texture_scale = Vector2(5, 5)
 texture_modulate = Color(0, 1, 1, 1)
 metadata/_custom_type_script = "uid://c62uncnyg5y2p"

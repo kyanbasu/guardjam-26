@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemPoolEntry" format=3 uid="uid://dsv1glrthakul"]
 
 [ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_50w8r"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_j7hrb"]
+[ext_resource type="Texture2D" uid="uid://j3wdxg7q3j32" path="res://textures/Items/Butelka.png" id="2_50w8r"]
 
 [resource]
 script = ExtResource("1_50w8r")
 item_type = 3
 spawn_count = 8
 amount_per_pickup = 4
+texture = ExtResource("2_50w8r")
 metadata/_custom_type_script = "uid://c62uncnyg5y2p"

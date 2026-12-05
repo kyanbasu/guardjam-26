@@ -34,12 +34,15 @@ texture = SubResource("ImageTexture_3xfbr")
 [node name="ItemSpawnMarker" parent="." index="5" unique_id=1411107217 instance=ExtResource("4_8fxiw")]
 position = Vector2(449, 18)
 
-[node name="ItemSpawnMarker2" parent="." index="6" unique_id=780762136 instance=ExtResource("4_8fxiw")]
-z_index = -20
-position = Vector2(223, -1)
-
-[node name="ItemSpawnMarker3" parent="." index="7" unique_id=740403910 instance=ExtResource("4_8fxiw")]
+[node name="ItemSpawnMarker3" parent="." index="6" unique_id=740403910 instance=ExtResource("4_8fxiw")]
 position = Vector2(96, 44)
 
-[node name="ItemSpawnMarker4" parent="." index="8" unique_id=1740214081 instance=ExtResource("4_8fxiw")]
+[node name="ItemSpawnMarker4" parent="." index="7" unique_id=1740214081 instance=ExtResource("4_8fxiw")]
 position = Vector2(65, -22)
+
+[node name="spawn_hide" type="Node2D" parent="." index="8" unique_id=216749310]
+z_index = -20
+position = Vector2(1501, -8)
+
+[node name="ItemSpawnMarker5" parent="spawn_hide" index="0" unique_id=377554115 instance=ExtResource("4_8fxiw")]
+position = Vector2(-1279, 0)

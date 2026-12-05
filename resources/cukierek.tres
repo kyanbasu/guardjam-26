@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="ItemPoolEntry" format=3 uid="uid://ciahercv04vwf"]
 
 [ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_bltfp"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_p651t"]
+[ext_resource type="Texture2D" uid="uid://btxhgiib5k1ae" path="res://textures/Items/Czekolada.png" id="2_bltfp"]
 
 [resource]
 script = ExtResource("1_bltfp")
+texture = ExtResource("2_bltfp")
+texture_modulate = Color(0.84726834, 0.8397315, 0.8268662, 1)
 metadata/_custom_type_script = "uid://c62uncnyg5y2p"

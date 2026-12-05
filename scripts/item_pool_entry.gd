@@ -25,10 +25,11 @@ extends Resource
 
 @export_category("Visual")
 @export var texture: Texture2D = preload("res://icon.svg")
-@export var texture_scale: Vector2 = Vector2(0.2, 0.2)
-@export var texture_modulate: Color = Color(0, 1, 0.5529412, 1)
+@export var texture_scale: Vector2 = Vector2(4.0, 4.0)
+@export var texture_modulate: Color = Color(1, 1, 1, 1)
 
 func apply_to(item: InteractItem) -> void:
+	texture_scale = Vector2(4.0, 4.0)
 	item.item_type = item_type
 	item.item_amount = amount_per_pickup
 	item.tooltip = tooltip

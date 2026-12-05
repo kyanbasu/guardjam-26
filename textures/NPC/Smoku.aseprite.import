@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://da2jfdw234qcc"
+path="res://.godot/imported/Smoku.aseprite-38c19e800a53d02f7e9ee8895868e6aa.res"
+
+[deps]
+
+source_file="res://textures/NPC/Smoku.aseprite"
+dest_files=["res://.godot/imported/Smoku.aseprite-38c19e800a53d02f7e9ee8895868e6aa.res"]
+
+[params]
+
