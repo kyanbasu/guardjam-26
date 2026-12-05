@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bettegwlrtuo8" path="res://prefabs/item_popup.tscn" id="2_tefeu"]
 [ext_resource type="Script" uid="uid://cptlogl8ib6r" path="res://scripts/ui/dialogue_box.gd" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://dkiqjwf7bo6eg" path="res://scripts/ui/quest_log.gd" id="5_qlog"]
+[ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ib1hk"]
 radius = 37.0
@@ -29,6 +30,7 @@ tooltip = NodePath("Canvas/PromptLabel")
 dialogue_box = NodePath("Canvas/DialogueBox")
 popup_spawn = NodePath("Canvas/PopupSpawn")
 popup = ExtResource("2_tefeu")
+item_pool = ExtResource("6_pool")
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
