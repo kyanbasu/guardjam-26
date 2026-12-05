@@ -33,6 +33,9 @@ texture = SubResource("ImageTexture_ypih2")
 position = Vector2(376, 84)
 quest_id = "chef_knife"
 quest_task_id = "find_knife"
+extra_quest_task_id = "find_knife_key"
+set_flag = "found_knife_early"
+set_flag_if_not_started = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=1142695727]
 modulate = Color(0, 1, 0.5529412, 1)
