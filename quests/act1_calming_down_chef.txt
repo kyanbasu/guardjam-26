@@ -2,8 +2,8 @@
 @task accept_job | Porozmawiaj z towarzyszem niedoli
 
 [start]
-Kucharz: Cz-czego?!
-* Łajna psiego! -> 1
+Kucharz: K-kto tam?!
+* Hipopotam! -> 1
 * Wszystko w porządku? -> 2
 
 [1]

@@ -1,10 +1,20 @@
-@title Rozmowa z dzieckiem
+@title Rozmowa z kucharzem
 @task accept_job | Porozmawiaj z towarzyszem niedoli.
 
 [start]
-Dziecko: …
+?if_outcome act1_calming_down_chef:rejected
+
+Kucharz: Ja wiem czego wy chcecie! Wywabiliście mnie cwaniaki z kuchni żeby zagarnąć zapasy dla siebie i mnie zaciupać!
+Kucharz: Ha! Nie pozwolę wam na takie zagrywki! Jeden podejrzany ruch i po was.
+Kucharz: A ostrzegam, mam czarny pas w Karate!
+
+?else
+Kucharz: Może i w mojej kuchni czułbym się teraz przytulniej, ale faktycznie mogę z wami zostać.
+?endif
+
 !complete_task accept_job
 !outcome completed
+
 
 [why_me]
 !set_flag knows_basement

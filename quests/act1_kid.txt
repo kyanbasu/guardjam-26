@@ -1,0 +1,36 @@
+@title Pomóż dziecku
+@task accept_job | Porozmawiaj z towarzyszem niedoli.
+@task convince_tymus | Przekonaj do siebie dziecko
+
+
+[start]
+?if_task accept_job
+Dziecko: Odejdź, odejdź!
+?if_outcome act1_mother:accepted
+*  Budyń z kisielem. Twoja mama czeka na ciebie z innymi. -> complete
+?endif
+* Odejdź
+?else
+
+Dziecko: *pisk* Odejdź, odejdź!
+Protagonista: Chodź ze mną, twoja mama cię szuka.
+Dziecko: N-nigdzie nie idę! Mamusia mi mówiła żeby nie ufać obcym! 
+Dziecko: A-a ty jesteś obcy!
+Protagonista: Obiecuję że zaprowadzę cię do mamy.
+Dziecko: Kłamiesz! 
+
+
+?endif
+* Odejdź -> odszedles
+
+
+[odszedles]
+!complete_task accept_job
+!pause start
+
+
+[complete]
+Dziecko: H-hasło…
+Dziecko: Dobrze, proszę pana, już idę do mamusi!
+
+!outcome accepted
