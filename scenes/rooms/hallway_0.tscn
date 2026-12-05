@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
 [ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/Parter.png" id="2_55vq1"]
 [ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="4_tpc4t"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_55vq1"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_55vq1"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="6_qsntb"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
@@ -75,6 +75,7 @@ shape = SubResource("CircleShape2D_ib1hk")
 position = Vector2(732, 3)
 quest_id = "kid_candy"
 quest_task_id = "find_candy"
+quest_item_name = "cukierek"
 extra_quest_task_id = "find_red_candy"
 set_flag = "found_candy_early"
 set_flag_if_not_started = true

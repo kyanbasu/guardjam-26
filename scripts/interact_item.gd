@@ -8,11 +8,14 @@ enum ItemType {
 	WATER
 }
 
+static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda"]
+
 @export var item_type: ItemType = ItemType.QUEST
 @export var item_amount: int = 1
 
 @export var quest_id: String = ""
 @export var quest_task_id: String = ""
+@export var quest_item_name: String = ""
 # Optional branch replacement task completed by the same pickup.
 @export var extra_quest_task_id: String = ""
 # Optional flag set by the pickup. With set_flag_if_not_started, it only fires
