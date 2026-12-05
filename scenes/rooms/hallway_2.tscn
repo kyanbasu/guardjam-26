@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_mnlo0"]
 [ext_resource type="Texture2D" uid="uid://b0pfoiswx4l2h" path="res://textures/Piętro2.png" id="2_tb4m0"]
 [ext_resource type="Texture2D" uid="uid://cu6cp4321pqyc" path="res://textures/Piętro2_paralaxa.png" id="4_ayb3g"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_ayb3g"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_08et4"]
 
@@ -71,3 +72,9 @@ texture = SubResource("ImageTexture_gx6vt")
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 position = Vector2(769, -74)
 texture = ExtResource("4_ayb3g")
+
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="10" unique_id=1480770825]
+position = Vector2(243, -126)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("5_ayb3g")
+autoplay = "default"

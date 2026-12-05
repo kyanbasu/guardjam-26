@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/Parter.png" id="2_55vq1"]
 [ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="4_tpc4t"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_55vq1"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="6_qsntb"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="6_55vq1"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
 
@@ -64,6 +64,8 @@ shape = SubResource("CircleShape2D_ib1hk")
 
 [node name="Item" parent="." index="7" unique_id=986757232 instance=ExtResource("5_55vq1")]
 position = Vector2(1386, 3)
+item_type = 1
+item_amount = 2
 quest_id = "kid_candy"
 quest_task_id = "find_candy"
 quest_item_name = "cukierek"
@@ -71,20 +73,16 @@ extra_quest_task_id = "find_red_candy"
 set_flag = "found_candy_early"
 set_flag_if_not_started = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=179317628]
-modulate = Color(0, 1, 0.5529412, 1)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("6_qsntb")
-
 [node name="Item2" parent="." index="8" unique_id=998723256 instance=ExtResource("5_55vq1")]
 position = Vector2(1324, 3)
-item_type = 1
+item_type = 3
 item_amount = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Item2" index="1" unique_id=311312439]
-modulate = Color(0, 1, 0.5529412, 1)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("6_qsntb")
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_njvo0")
+
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="10" unique_id=1503978163]
+position = Vector2(756, -133)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("6_55vq1")
+autoplay = "default"

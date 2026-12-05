@@ -1,7 +1,7 @@
 [remap]
 
-importer="aseprite_wizard.plugin.noop"
-type="PackedDataContainer"
+importer="aseprite_wizard.plugin.spriteframes"
+type="SpriteFrames"
 uid="uid://dtpxdu4h1wi8g"
 path="res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd265457907d9ab6.res"
 
@@ -12,3 +12,10 @@ dest_files=["res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd2654
 
 [params]
 
+layer/exclude_layers_pattern=""
+layer/only_visible_layers=false
+sheet/sheet_type="packed"
+sheet/sheet_columns=12
+sheet/frame_padding=0
+sheet/scale=1
+animation/round_fps=true
