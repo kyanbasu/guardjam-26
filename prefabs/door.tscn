@@ -16,7 +16,7 @@ texture = ExtResource("2_gx6vt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=576220455]
 position = Vector2(2.2999992, -17.5)
-scale = Vector2(0.7, 1)
+scale = Vector2(0.5, 1)
 shape = SubResource("RectangleShape2D_71636")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=407236558]
