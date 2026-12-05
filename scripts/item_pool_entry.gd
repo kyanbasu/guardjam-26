@@ -27,6 +27,8 @@ extends Resource
 @export var texture: Texture2D = preload("res://icon.svg")
 @export var texture_scale: Vector2 = Vector2(4.0, 4.0)
 @export var texture_modulate: Color = Color(1, 1, 1, 1)
+const ITEM_MATERIAL = preload("uid://cc3qiewuwsbap")
+
 
 func apply_to(item: InteractItem) -> void:
 	texture_scale = Vector2(4.0, 4.0)
@@ -49,4 +51,5 @@ func add_visual(item: InteractItem) -> void:
 	sprite.texture = texture
 	sprite.scale = texture_scale
 	sprite.modulate = texture_modulate
+	sprite.material = ITEM_MATERIAL
 	item.add_child(sprite)

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cc3qiewuwsbap"]
+
+[ext_resource type="Shader" uid="uid://caq2hqaj01tyi" path="res://resources/item_sheder.gdshader" id="1_8voyy"]
+
+[resource]
+shader = ExtResource("1_8voyy")
+shader_parameter/intensity = 0.20000000298024
+shader_parameter/speed = 1.5000000223518

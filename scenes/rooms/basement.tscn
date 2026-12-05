@@ -14,23 +14,23 @@
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_15t1x")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(1083, 0)
+position = Vector2(697, 73)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-312, 0)
+position = Vector2(-698, 73)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-position = Vector2(385, -73)
+position = Vector2(0, 0)
 texture = ExtResource("2_deb8y")
 
 [node name="hallway_0" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_qhy07")]
-position = Vector2(854, 11)
+position = Vector2(468, 84)
 door_id = &"0_basement"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_ypih2")
 
 [node name="generator" parent="." index="4" unique_id=308691917 instance=ExtResource("4_h4b65")]
-position = Vector2(-153, 8)
+position = Vector2(-539, 81)
 quest_id = "chef_knife"
 quest_task_id = "find_knife"
 extra_quest_task_id = "find_knife_key"
@@ -41,22 +41,22 @@ set_flag_if_not_started = true
 texture = SubResource("ImageTexture_55vq1")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="6" unique_id=2057508308]
-position = Vector2(711, -128)
+position = Vector2(325, -55)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_h4b65")
 autoplay = "default"
 
 [node name="ItemSpawnMarker" parent="." index="7" unique_id=859289554 instance=ExtResource("6_mwtp2")]
-position = Vector2(213, 12)
+position = Vector2(-173, 80)
 
 [node name="ItemSpawnMarker2" parent="." index="8" unique_id=1120928792 instance=ExtResource("6_mwtp2")]
-position = Vector2(273, 13)
+position = Vector2(-113, 81)
 
 [node name="ItemSpawnMarker3" parent="." index="9" unique_id=816802153 instance=ExtResource("6_mwtp2")]
-position = Vector2(151, -26)
+position = Vector2(-235, 42)
 
 [node name="ItemSpawnMarker4" parent="." index="10" unique_id=2127258807 instance=ExtResource("6_mwtp2")]
-position = Vector2(91, 13)
+position = Vector2(-295, 81)
 
 [node name="ItemSpawnMarker5" parent="." index="11" unique_id=2128629612 instance=ExtResource("6_mwtp2")]
-position = Vector2(240, -25)
+position = Vector2(-146, 43)

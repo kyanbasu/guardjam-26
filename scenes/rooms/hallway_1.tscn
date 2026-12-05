@@ -27,72 +27,72 @@
 [node name="Room2" unique_id=1607314868 instance=ExtResource("1_fy2c5")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(2127, 0)
+position = Vector2(1676, 89)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-469, 1)
+position = Vector2(-920, 90)
 
 [node name="Background" parent="." index="2" unique_id=1097780060]
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
-position = Vector2(451, -90)
+position = Vector2(0, 0)
 texture = ExtResource("2_i6p1q")
 
 [node name="hallway_2" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_vljrs")]
-position = Vector2(432, -1)
+position = Vector2(-19, 88)
 door_id = &"hallway_1_2"
 target_room = "hallway_2"
 texture = SubResource("ImageTexture_ayb3g")
 
 [node name="hallway_0" parent="." index="4" unique_id=943064419 instance=ExtResource("2_vljrs")]
-position = Vector2(554, 0)
+position = Vector2(103, 89)
 door_id = &"hallway_0_1"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_xpr4p")
 
 [node name="room_big" parent="." index="5" unique_id=1817340503 instance=ExtResource("2_vljrs")]
-position = Vector2(-230, -10)
+position = Vector2(-681, 79)
 door_id = &"room_big_1"
 target_room = "room_big_1"
 texture = SubResource("ImageTexture_l6w54")
 
 [node name="room_small_1" parent="." index="6" unique_id=747183118 instance=ExtResource("2_vljrs")]
-position = Vector2(874, 0)
+position = Vector2(423, 89)
 door_id = &"room_small_1_1"
 target_room = "room_small_1_1"
 texture = SubResource("ImageTexture_jfaat")
 
 [node name="room_small_2" parent="." index="7" unique_id=1704915340 instance=ExtResource("2_vljrs")]
-position = Vector2(1303, 0)
+position = Vector2(852, 89)
 door_id = &"room_small_2_1"
 target_room = "room_small_2_1"
 texture = SubResource("ImageTexture_7g2aq")
 
 [node name="toilet_men" parent="." index="8" unique_id=436149693 instance=ExtResource("2_vljrs")]
-position = Vector2(1737, 0)
+position = Vector2(1286, 89)
 door_id = &"toilet_men_1"
 target_room = "toilet_men_1"
 texture = SubResource("ImageTexture_lmlpy")
 
 [node name="toilet_women" parent="." index="9" unique_id=186955215 instance=ExtResource("2_vljrs")]
-position = Vector2(1880, 0)
+position = Vector2(1429, 89)
 door_id = &"toilet_women_1"
 target_room = "toilet_women_1"
 texture = SubResource("ImageTexture_003ta")
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
-position = Vector2(833, -89)
+position = Vector2(379, 0)
 texture = ExtResource("3_jk6qu")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="11" unique_id=2093747385]
-position = Vector2(303, -144)
+position = Vector2(-148, -55)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_jk6qu")
 autoplay = "default"
 
 [node name="chef" parent="." index="12" unique_id=497620167 instance=ExtResource("6_7g2aq")]
-position = Vector2(1243, 8)
+position = Vector2(559, 97)
 scale = Vector2(3, 3)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="1" unique_id=1584324571]
@@ -100,21 +100,24 @@ sprite_frames = ExtResource("7_4wrjp")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="ItemSpawnMarker" parent="chef" index="2" unique_id=1042755598 instance=ExtResource("8_4wrjp")]
-position = Vector2(-418.33334, 0)
+[node name="Inwalid" parent="." index="13" unique_id=213687526 instance=ExtResource("6_7g2aq")]
+position = Vector2(-338.71762, 83.88786)
 
-[node name="ItemSpawnMarker2" parent="chef" index="3" unique_id=150561808 instance=ExtResource("8_4wrjp")]
-position = Vector2(-160.66667, -2)
-
-[node name="ItemSpawnMarker3" parent="chef" index="4" unique_id=1089405238 instance=ExtResource("8_4wrjp")]
-position = Vector2(139.66666, 7.666667)
-
-[node name="NPC" parent="." index="13" unique_id=213687526 instance=ExtResource("6_7g2aq")]
-position = Vector2(112.28239, -5.112137)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC" index="1" unique_id=1878219768]
-position = Vector2(564.7176, 42.112137)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Inwalid" index="1" unique_id=1878219768]
+position = Vector2(553.71765, 50.112137)
 rotation = -1.5707964
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("9_sxbq7")
 animation = &"Idle"
+
+[node name="ItemSpawnMarker" parent="." index="14" unique_id=1165200412 instance=ExtResource("8_4wrjp")]
+position = Vector2(-402, 96)
+
+[node name="ItemSpawnMarker2" parent="." index="15" unique_id=10655805 instance=ExtResource("8_4wrjp")]
+position = Vector2(315, 95)
+
+[node name="ItemSpawnMarker3" parent="." index="16" unique_id=651211811 instance=ExtResource("8_4wrjp")]
+position = Vector2(680, 91)
+
+[node name="ItemSpawnMarker4" parent="." index="17" unique_id=274919374 instance=ExtResource("8_4wrjp")]
+position = Vector2(2023, 5)

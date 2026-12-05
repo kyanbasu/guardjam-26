@@ -10,36 +10,40 @@
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_2uu1o")]
 
+[node name="RightWall" parent="." index="0" unique_id=566770170]
+position = Vector2(313, 80)
+
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-106, 0)
+position = Vector2(-482, 80)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-position = Vector2(379, -71)
+position = Vector2(0, 0)
 texture = ExtResource("2_7hxew")
 flip_h = true
 
 [node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_tjjqt")]
-position = Vector2(552, 19)
+position = Vector2(176, 99)
 door_type = 1
 door_id = &"room_small_2_1"
 target_room = "hallway_1"
 texture = ExtResource("4_d3tt4")
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+position = Vector2(0, 0)
 texture = SubResource("ImageTexture_ld8x5")
 
 [node name="ItemSpawnMarker" parent="." index="5" unique_id=777470511 instance=ExtResource("5_d3tt4")]
-position = Vector2(388, 12)
+position = Vector2(12, 86)
 
 [node name="ItemSpawnMarker2" parent="." index="6" unique_id=1149908982 instance=ExtResource("5_d3tt4")]
-position = Vector2(102, 44)
+position = Vector2(-281, 124)
 
 [node name="ItemSpawnMarker3" parent="." index="7" unique_id=276333914 instance=ExtResource("5_d3tt4")]
-position = Vector2(27, 45)
+position = Vector2(-349, 125)
 
 [node name="ItemSpawnMarker4" parent="." index="8" unique_id=1250761432 instance=ExtResource("5_d3tt4")]
-position = Vector2(406, -66)
+position = Vector2(30, 14)
 
 [node name="ItemSpawnMarker5" parent="." index="9" unique_id=13991489 instance=ExtResource("5_d3tt4")]
 z_index = -20
-position = Vector2(225, -4)
+position = Vector2(-151, 76)
