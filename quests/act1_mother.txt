@@ -40,6 +40,11 @@ Matka: Pójdź proszę po niego. Jak tylko wypowiesz tajne hasło to ci zaufa, s
 Matka: D-dobrze. Ale błagam, niech się pan pospieszy!
 !pause start
 
+[rejected]
+Matka: Ty gburze! Wstydu nie masz?!
+Matka: Ta dzisiejsza młodzież… Zejdź mi z oczu, już jakoś sobie poradzę!
+!complete_task accept_job
+!outcome rejected
 
 [accepted]
 

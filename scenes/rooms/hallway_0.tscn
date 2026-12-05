@@ -198,7 +198,7 @@ position = Vector2(1243, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_calming_down_chef:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=1350925893]
 sprite_frames = ExtResource("8_kjfvn")

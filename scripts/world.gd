@@ -70,10 +70,10 @@ func _ready() -> void:
 func cutscene():
 	player.set_physics_process(false)
 	camera_2d.global_position.x = -1500.0
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.1 if OS.has_feature("editor") else 2.0).timeout
 	player.visible = true
 	var camera_pan_tween = create_tween()
-	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 3.0)\
+	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 0.3 if OS.has_feature("editor") else 3.0)\
 	.set_trans(Tween.TRANS_CUBIC)\
 	.set_ease(Tween.EASE_OUT)
 	
@@ -440,7 +440,7 @@ func _next_act(load_scene: bool = true) -> void:
 	player.set_physics_process(false)
 
 	if Fader:
-		await Fader._fade_out("AKT %s" % (current_act + 1), 2)
+		await Fader._fade_out("AKT %s" % (current_act + 1), 0 if OS.has_feature("editor") else 2)
 
 	current_act += 1
 

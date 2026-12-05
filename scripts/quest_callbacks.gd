@@ -6,7 +6,9 @@ var act1_count:
 	set(val):
 		_act1_count = val
 		print("tasks done: %s" % act1_count)
-		if act1_count >= 1:
+		if act1_count >= 4:
+			world.next_act_queued = true
+		if OS.has_feature("editor") and act1_count >= 1:
 			world.next_act_queued = true
 	get():
 		return _act1_count

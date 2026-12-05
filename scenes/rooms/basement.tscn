@@ -68,109 +68,104 @@ position = Vector2(-146, 43)
 position = Vector2(-532, 117)
 quest_id = "agregator_act1_self"
 
-[node name="dziadekCafeteriaRadio" parent="act1" index="1" unique_id=1394368041 instance=ExtResource("8_ldv3b")]
-position = Vector2(-162, 85)
+[node name="dziadekCafeteriaRadio" parent="act1" index="1" unique_id=14695633 instance=ExtResource("8_ldv3b")]
+position = Vector2(-203, 78)
 scale = Vector2(3, 3)
 quest_id = "radio_old_man"
 post_behavior = 3
 post_condition = "?if_outcome radio_old_man:helped_the_old_man"
 post_behavior_fallback = 3
 fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
-spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekCafeteriaRadio" index="1" unique_id=60512272]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekCafeteriaRadio" index="1" unique_id=491679522]
 sprite_frames = ExtResource("9_rfwoq")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
 
-[node name="dziadekAgregator" parent="act1" index="2" unique_id=42180048 instance=ExtResource("8_ldv3b")]
-position = Vector2(-162, 85)
+[node name="dziadekAgregator" parent="act1" index="2" unique_id=1751174755 instance=ExtResource("8_ldv3b")]
+position = Vector2(-203, 78)
 scale = Vector2(3, 3)
 quest_id = "agregat_act1_old_man"
 post_condition = "?if_outcome radio_old_man:helped_the_old_man"
 post_behavior_fallback = 1
 fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
-spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria ?if_outcome radio_old_man:helped_the_old_man"
+spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica ?if_outcome radio_old_man:helped_the_old_man"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekAgregator" index="1" unique_id=38877443]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekAgregator" index="1" unique_id=1601833335]
 sprite_frames = ExtResource("9_rfwoq")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
 
-[node name="babciaCafeteria" parent="act1" index="3" unique_id=1321895637 instance=ExtResource("8_ldv3b")]
-position = Vector2(-283, 84)
+[node name="babciaCafeteria" parent="act1" index="3" unique_id=155260699 instance=ExtResource("8_ldv3b")]
+position = Vector2(-324, 77)
 scale = Vector2(3, 3)
 quest_id = "act1_choosing_safe_place"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/babciaCafeteria" index="1" unique_id=1224509901]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/babciaCafeteria" index="1" unique_id=1911779680]
 sprite_frames = ExtResource("10_qnaxt")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="chefCafeteria" parent="act1" index="4" unique_id=50116951 instance=ExtResource("8_ldv3b")]
-position = Vector2(171, 85)
+[node name="chefCafeteria" parent="act1" index="4" unique_id=59696594 instance=ExtResource("8_ldv3b")]
+position = Vector2(130, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_calming_down_chef:accepted ?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=509923034]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=779171808]
 sprite_frames = ExtResource("11_v5upx")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="InwalidaZiom" parent="act1" index="5" unique_id=299281841 instance=ExtResource("8_ldv3b")]
-position = Vector2(27, 97)
+[node name="InwalidaZiom" parent="act1" index="5" unique_id=134156008 instance=ExtResource("8_ldv3b")]
+position = Vector2(-14, 90)
 rotation = 1.5707964
 quest_id = "act1_wheelchair_post"
 post_condition = "
 "
 post_behavior_fallback = 1
 custom_id = "act1_wheelchair_post"
-spawn_condition = "?if_task act1_calming_married_couple:agregatos ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_task act1_calming_married_couple:agregatos ?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="0" unique_id=1870294335]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="0" unique_id=193938126]
 rotation = -1.5707964
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("12_ktl53")
 animation = &"Idle"
 
-[node name="Zona" parent="act1/InwalidaZiom" index="2" unique_id=2024872991 instance=ExtResource("8_ldv3b")]
-position = Vector2(-6.9999924, 91)
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="2" unique_id=844489171]
+position = Vector2(-11, 94)
 rotation = -1.5707964
-quest_id = "act1_calming_married_couple"
-post_behavior_fallback = 1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom/Zona" index="1" unique_id=832670098]
-position = Vector2(-3, -4)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("13_1lnpk")
 animation = &"Idle"
 
-[node name="matkaPostQuest" parent="act1" index="6" unique_id=522639915 instance=ExtResource("8_ldv3b")]
-position = Vector2(392, 83)
+[node name="matkaPostQuest" parent="act1" index="6" unique_id=1835656042 instance=ExtResource("8_ldv3b")]
+position = Vector2(351, 76)
 scale = Vector2(3, 3)
 quest_id = "act1_mother"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_mother:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_mother:accepted ?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/matkaPostQuest" index="1" unique_id=9105225]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/matkaPostQuest" index="1" unique_id=1994238834]
 sprite_frames = ExtResource("14_mgdgd")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
 
-[node name="dzieciak" parent="act1" index="7" unique_id=576470492 instance=ExtResource("8_ldv3b")]
-position = Vector2(323, 106)
+[node name="dzieciak" parent="act1" index="7" unique_id=1756780853 instance=ExtResource("8_ldv3b")]
+position = Vector2(282, 99)
 quest_id = "act1_kid"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_kid:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_kid:accepted ?if_outcome act1_choosing_safe_place:piwnica"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/dzieciak" index="1" unique_id=1271462578]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/dzieciak" index="1" unique_id=859678345]
 position = Vector2(2.0000005, -18)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("15_pfks6")
