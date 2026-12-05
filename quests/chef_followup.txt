@@ -1,0 +1,23 @@
+@title A Quick Taste
+@task taste_stew | Taste the Chef's stew
+
+[start]
+Chef: There you are! Thanks again for the knife.
+Chef: Since you're here, would you taste the stew? It needs a second opinion.
+* It's perfect. -> perfect
+* Needs a pinch of salt. -> salty
+* Maybe later. -> later
+
+[perfect]
+Chef: Perfect! You have a good palate.
+!complete_task taste_stew
+!outcome tasted_stew
+
+[salty]
+Chef: Salt it is. You have a good palate.
+!complete_task taste_stew
+!outcome tasted_stew
+
+[later]
+Chef: No rush. The pot isn't going anywhere.
+!pause start

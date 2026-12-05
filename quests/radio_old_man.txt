@@ -1,0 +1,40 @@
+@title Pomóż Staruszkowi naprawić radio
+@task accept_job | Porozmawiaj ze Staruszkiem
+@task find_box | Znajdź skrzynkę z narzędziami
+@task return_box | Oddaj skrzynkę z narzędziami Staruszkowi
+
+[start]
+Staruszek: Hmm… ta część powinna tu być…
+Staruszek: A to…? Ale czym miałbym to… ał!
+Staruszka: Mietek, nic ci nie jest?!
+Staruszek: Mieczysław, kobieto, Mieczysław!
+Staruszek: I nie, nic mi nie jest. Po prostu potrzebuję moich narzędzi żeby naprawić to radio.
+Staruszek: Powiedz, młodzieńcze, byłbyś tak dobry i znalazł moją skrzynkę z narzędziami? Chyba żem w kuchni ją zostawił…
+Staruszka: A nie w pralni?
+Staruszek: A ja wiem…? Pamięć już nie ta…
+* Pomóż. -> accepted
+* Odmów. -> refused
+
+[accepted]
+!complete_task accept_job
+Staruszek: Och, dziękuję, młodzieńcze, będę czekał.
+!pause check_progress
+
+[refused]
+Staruszek: Hm… no dobrze, nie zmuszam cię, młodzieńcze.
+!outcome refused
+
+[check_progress]
+?if_task find_box -> turn_in
+Staruszek: Skrzynka, młodzieńcze, potrzebuję mojej skrzynki z narzędziami żeby naprawić radio!
+* Still looking. -> wait_more
+
+[wait_more]
+!pause check_progress
+
+[turn_in]
+Staruszek: Ach, dziękuję ci, teraz naprawię radio w trymiga!
+Staruszek: I proszę, jak nowy!
+Staruszek: Teraz mógłbym zająć się naprawą czegoś innego jeśli zajdzie taka potrzeba.
+!complete_task return_box
+!outcome helped_the_old_man

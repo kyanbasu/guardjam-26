@@ -1,0 +1,75 @@
+@title Rozmowa z młodym małżeństwem
+@task accept_job | Porozmawiaj z żoną
+@task agregatos | Napraw agregat aby zasilić windę
+
+[start]
+Żona: Aaaaaaaaaa, Michał, Michał!
+Mąż: *głośne stęknięcie*
+Żona: O matko, Michał, kochanie, o boże…
+Żona: W-wózek… j-ja, przepraszam…
+* Zignoruj małżeństwo -> 1
+* Uspokój kobietę -> 2
+
+[2]
+* Co się stało? -> 2a
+* Ogarnij się! -> 2b
+
+[2a]
+Żona: J-ja… smok… ch-chcieliśmy uciec… 
+Żona: A-ale, Michał… i j-ja… i wózek mi wtedy…
+Żona: *szybkie dyszenie*
+* Przynajmniej go nie zabiłaś. Chyba. -> 2b
+* Spokojnie, to tylko wypadek, Michał żyje. -> 3a
+
+[3a]
+Żona: Żyje, p-prawda. O-oddycha…
+* Musimy znieść go na dół na miejsce zbiórki. -> 3b
+* Z tym popsutym wózkiem może być ciężko go przenieść... -> 3b
+
+
+[3b]
+?if_task accept_job
+Żona: I-i jak tam z windą...?
+?if_outcome agregator_act1_self:repaired_by_yourself
+* Winda jest już zasilona!-> agregat_repaired
+?else
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+* Winda jest już zasilona!-> agregat_repaired
+?endif
+?endif
+Protagonista: Jeszcze nad tym pracuję
+?else
+Żona: P-prawda... prawda. Może udałoby się naprawić windę?
+
+?if_outcome agregator_act1_self:repaired_by_yourself
+* Winda jest już zasilona!-> agregat_repaired
+?else
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+* Winda jest już zasilona!-> agregat_repaired
+?endif
+?endif
+* Spróbuję coś z tym zrobić -> goodbye
+?endif
+
+[goodbye]
+!complete_task accept_job
+!pause 3b
+
+[agregat_repaired]
+Żona: Winda działa?! Dziękuję ci, dziękuję!
+Żona: Dalej sobie poradzimy.
+!complete_task agregatos
+!outcome completed
+
+
+
+
+[2b]
+Żona: *szybkie dyszenie*
+!outcome rejected
+
+
+
+[1]
+Żona: W-wózek… j-ja, przepraszam…
+!outcome rejected

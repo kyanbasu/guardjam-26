@@ -1,0 +1,22 @@
+@title Rozmowa z matką
+@task accept_job | Porozmawiaj z towarzyszem niedoli.
+
+[start]
+?if_outcome act1_mother:accepted
+?if_outcome act1_kid:accepted
+Matka: Wierzę, że uda się Panu nam pomóc.
+
+
+?endif
+?endif
+Matka: A se barykadujcie, ja mam to gdzieś…
+
+* ... -> ...
+
+!complete_task accept_job
+!outcome completed
+
+[...]
+Protagonista: ...
+!complete_task accept_job
+!outcome completed
