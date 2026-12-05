@@ -57,14 +57,21 @@ func _advance_line() -> void:
 		_end_dialogue()
 		return
 
-	if _line_index < _current_node.lines.size():
+	while _line_index < _current_node.lines.size():
 		var line: Dictionary = _current_node.lines[_line_index]
 		_line_index += 1
+		if not Quests.is_line_visible(quest_id, line):
+			continue
 		dialogue_box.show_line(line["speaker"], line["text"], _advance_line)
 		return
 
-	if not _current_node.choices.is_empty():
-		dialogue_box.show_choices(_current_node.choices, _on_choice_selected)
+	var available_choices: Array[Quests.ChoiceDef] = []
+	for choice in _current_node.choices:
+		if Quests.is_choice_visible(quest_id, choice):
+			available_choices.append(choice)
+
+	if not available_choices.is_empty():
+		dialogue_box.show_choices(available_choices, _on_choice_selected)
 	else:
 		_end_dialogue()
 

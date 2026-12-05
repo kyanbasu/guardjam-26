@@ -75,6 +75,9 @@ shape = SubResource("CircleShape2D_ib1hk")
 position = Vector2(732, 3)
 quest_id = "kid_candy"
 quest_task_id = "find_candy"
+extra_quest_task_id = "find_red_candy"
+set_flag = "found_candy_early"
+set_flag_if_not_started = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=179317628]
 modulate = Color(0, 1, 0.5529412, 1)
