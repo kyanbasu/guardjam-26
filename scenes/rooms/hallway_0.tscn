@@ -5,7 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/Parter.png" id="2_55vq1"]
 [ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="4_tpc4t"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_55vq1"]
+[ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="5_afbdc"]
+[ext_resource type="SpriteFrames" uid="uid://nn7ircs6wppm" path="res://textures/NPC/Babcia.aseprite" id="6_3gdca"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="6_55vq1"]
+[ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="7_y4h1y"]
+[ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="8_kjfvn"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
 
@@ -18,7 +22,7 @@ radius = 20.0
 
 [sub_resource type="ImageTexture" id="ImageTexture_njvo0"]
 
-[node name="Room" unique_id=1607314868 instance=ExtResource("1_700e1")]
+[node name="Room2" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
 position = Vector2(1912, 0)
@@ -62,7 +66,35 @@ custom_id = "chef_knife_npc"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chef" index="0" unique_id=1303755084]
 shape = SubResource("CircleShape2D_ib1hk")
 
-[node name="Item" parent="." index="7" unique_id=986757232 instance=ExtResource("5_55vq1")]
+[node name="grandma" parent="." index="7" unique_id=986757232 instance=ExtResource("5_afbdc")]
+position = Vector2(-593, 10)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandma" index="2" unique_id=1274453078]
+sprite_frames = ExtResource("6_3gdca")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="grandpa" parent="." index="8" unique_id=497620167 instance=ExtResource("5_afbdc")]
+position = Vector2(-460, 10)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandpa" index="2" unique_id=1759742996]
+sprite_frames = ExtResource("7_y4h1y")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="chef" parent="." index="9" unique_id=581658741 instance=ExtResource("5_afbdc")]
+position = Vector2(1243, 8)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="2" unique_id=1242485422]
+sprite_frames = ExtResource("8_kjfvn")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="Item" parent="." index="10" unique_id=925611134 instance=ExtResource("5_55vq1")]
 position = Vector2(1386, 3)
 item_type = 1
 item_amount = 2
@@ -73,15 +105,14 @@ extra_quest_task_id = "find_red_candy"
 set_flag = "found_candy_early"
 set_flag_if_not_started = true
 
-[node name="Item2" parent="." index="8" unique_id=998723256 instance=ExtResource("5_55vq1")]
+[node name="Item2" parent="." index="11" unique_id=998723256 instance=ExtResource("5_55vq1")]
 position = Vector2(1324, 3)
-item_type = 3
 item_amount = 2
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_njvo0")
 
-[node name="elevator_" type="AnimatedSprite2D" parent="." index="10" unique_id=1503978163]
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="13" unique_id=1503978163]
 position = Vector2(756, -133)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("6_55vq1")
