@@ -8,6 +8,8 @@ signal exit
 @export var speed = 400
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+@export var light : Node2D
+
 func get_input():
 	var input_direction = Input.get_axis("left", "right")
 	
@@ -16,10 +18,9 @@ func get_input():
 		animated_sprite_2d.play("Idle")
 	else:
 		animated_sprite_2d.play("Walk")
-		if(input_direction < 0) :
-			animated_sprite_2d.flip_h = true
-		else:
-			animated_sprite_2d.flip_h = false
+		var tween = get_tree().create_tween()
+		tween.tween_property(light, "scale:x", input_direction, 0.1)
+		animated_sprite_2d.flip_h = true if input_direction < 0 else false
 
 func _physics_process(_delta):
 	get_input()

@@ -8,6 +8,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="6_55vq1"]
 [ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="7_y4h1y"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="8_kjfvn"]
+[ext_resource type="Texture2D" uid="uid://bhlcwki7pmuj" path="res://textures/square.jpg" id="9_y4h1y"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="11_kjfvn"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
@@ -21,39 +22,39 @@
 [node name="Room3" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(1912, 0)
+position = Vector2(1912, 78)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-1043, 0)
+position = Vector2(-1043, 78)
 
 [node name="Background" parent="." index="2" unique_id=1097780060]
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
-position = Vector2(-437, -78)
+position = Vector2(-437, -3.0559022e-10)
 texture = ExtResource("2_55vq1")
 flip_h = true
 
 [node name="hallway_1" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_4g7wp")]
-position = Vector2(498, 0)
+position = Vector2(498, 78)
 door_id = &"hallway_0_1"
 target_room = "hallway_1"
 texture = SubResource("ImageTexture_qsntb")
 
 [node name="basement" parent="." index="4" unique_id=943064419 instance=ExtResource("2_4g7wp")]
-position = Vector2(621, -4)
+position = Vector2(621, 78)
 door_id = &"0_basement"
 target_room = "basement"
 texture = SubResource("ImageTexture_afbdc")
 
 [node name="kitchen" parent="." index="5" unique_id=1817340503 instance=ExtResource("2_4g7wp")]
-position = Vector2(1596, 0)
+position = Vector2(1596, 78)
 door_id = &"kitchen"
 target_room = "kitchen"
 texture = SubResource("ImageTexture_gx6vt")
 
 [node name="grandma" parent="." index="6" unique_id=986757232 instance=ExtResource("5_afbdc")]
-position = Vector2(-593, 10)
+position = Vector2(-593, 78)
 scale = Vector2(3, 3)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandma" index="1" unique_id=1274453078]
@@ -62,7 +63,7 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="grandpa" parent="." index="7" unique_id=497620167 instance=ExtResource("5_afbdc")]
-position = Vector2(-460, 10)
+position = Vector2(-460, 78)
 scale = Vector2(3, 3)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandpa" index="1" unique_id=1759742996]
@@ -72,7 +73,7 @@ autoplay = "Idle"
 flip_h = true
 
 [node name="chef" parent="." index="8" unique_id=581658741 instance=ExtResource("5_afbdc")]
-position = Vector2(1243, 8)
+position = Vector2(1243, 78)
 scale = Vector2(3, 3)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="1" unique_id=1242485422]
@@ -80,27 +81,36 @@ sprite_frames = ExtResource("8_kjfvn")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+[node name="paralaxa" parent="." index="9" unique_id=319995754]
+position = Vector2(0, 78)
+
+[node name="bg lol2" parent="paralaxa" index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_njvo0")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="10" unique_id=1503978163]
-position = Vector2(372, -133)
+light_mask = 4
+position = Vector2(372, -54)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("6_55vq1")
 autoplay = "default"
 
+[node name="PointLight2D" type="PointLight2D" parent="elevator_" index="0" unique_id=1613022318]
+range_item_cull_mask = 4
+texture = ExtResource("9_y4h1y")
+texture_scale = 50.0
+
 [node name="ItemSpawnMarker" parent="." index="11" unique_id=166148258 instance=ExtResource("11_kjfvn")]
-position = Vector2(-39, 44)
+position = Vector2(-39, 78)
 
 [node name="ItemSpawnMarker2" parent="." index="12" unique_id=1994152755 instance=ExtResource("11_kjfvn")]
-position = Vector2(-71, -26)
+position = Vector2(-71, 78)
 
 [node name="ItemSpawnMarker3" parent="." index="13" unique_id=3428479 instance=ExtResource("11_kjfvn")]
-position = Vector2(788, 11)
+position = Vector2(788, 78)
 
 [node name="spawn_hide" type="Node2D" parent="." index="14" unique_id=1694278274]
 z_index = -20
-position = Vector2(1385, -8)
+position = Vector2(1385, 78)
 
 [node name="ItemSpawnMarker5" parent="spawn_hide" index="0" unique_id=390093696 instance=ExtResource("11_kjfvn")]
 

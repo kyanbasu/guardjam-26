@@ -60,3 +60,7 @@ Chef: Here, take a spare pantry key. The kid downstairs already got his candy.
 !complete_task accept_job
 !complete_task give_knife
 !outcome helped_chef
+
+[post_refused]
+Chef: Changed your mind? The spoon is still here if you are.
+

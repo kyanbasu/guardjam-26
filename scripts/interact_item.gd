@@ -24,6 +24,9 @@ static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywno
 @export var set_flag: String = ""
 @export var set_flag_if_not_started: bool = false
 
+func _get_condition_scope() -> String:
+	return quest_id
+
 func interact() -> void:
 	if item_type == ItemType.QUEST:
 		if quest_id.is_empty() or quest_task_id.is_empty():

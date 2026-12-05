@@ -56,6 +56,25 @@ extends RefCounted
 # condition reads the quest that owns the dialog/task.
 #   ?if_outcome chef_knife:helped_chef -> special_node
 #   @task give_candy | ... | if_outcome chef_knife:helped_chef
+#
+# --- Quest chaining ---
+# Chaining is authored in the scene, not in this file:
+#   1. On the NPC that ends the first quest, set post_behavior to
+#      Fade Out (FADE_OUT_DESPAWN). Optionally set post_condition so only one
+#      result ends the chain, e.g. "if_outcome helped_chef".
+#   2. Place a second NPC in the destination room (the same room also works).
+#      Give it the next quest_id.
+#   3. Set the second NPC's spawn_condition to the first quest's result, e.g.
+#      "if_outcome chef_knife:helped_chef" or "if_task chef_knife:return_knife".
+# Spawn conditions are live: the NPC fades in/out whenever the condition
+# changes, including while the room is already loaded.
+#
+# --- Task callbacks ---
+# Custom scripts can react to quest changes with QuestEventListener nodes (see
+# scripts/quest_event_listener.gd) or with the low-level callbacks here:
+#   Quests.add_task_callback("generator", "fix_generator", _turn_on_light)
+#   Quests.add_outcome_callback("chef_knife", "helped_chef", _on_chef_helped)
+#   Quests.add_flag_callback("generator", "power_restored", _on_power_changed)
 
 # --- Data Models ---
 
@@ -104,6 +123,8 @@ static func reset() -> void:
 static var definitions: Dictionary[String, QuestDef] = {}
 static var state: Dictionary[String, Dictionary] = {}
 static var on_state_changed: Callable # Optional UI refresh callback
+# Extra listeners used by conditional NPCs/items for live quest chaining.
+static var state_listeners: Array[Callable] = []
 
 static func load_all(folder_path: String = "res://quests") -> void:
 	definitions.clear()
@@ -196,13 +217,17 @@ static func _apply_node_side_effects(quest_id: String, node: DialogNode) -> void
 		clear_flag(quest_id, flag_name)
 	if not node.pause_to_node.is_empty():
 		q_state["current_node"] = node.pause_to_node
-	if not node.outcome.is_empty():
+	if not node.outcome.is_empty() and q_state["outcome"] != node.outcome:
 		q_state["outcome"] = node.outcome
+		_emit_outcome_set(quest_id, node.outcome)
 	_notify_ui()
 
 static func complete_task(quest_id: String, task_id: String) -> void:
 	_ensure_state(quest_id)
+	if state[quest_id]["completed_tasks"].get(task_id, false):
+		return
 	state[quest_id]["completed_tasks"][task_id] = true
+	_emit_task_completed(quest_id, task_id)
 	_notify_ui()
 
 static func is_task_done(quest_id: String, task_id: String) -> bool:
@@ -211,12 +236,18 @@ static func is_task_done(quest_id: String, task_id: String) -> bool:
 
 static func set_flag(quest_id: String, flag_name: String) -> void:
 	_ensure_state(quest_id)
+	if state[quest_id]["flags"].get(flag_name, false):
+		return
 	state[quest_id]["flags"][flag_name] = true
+	_emit_flag_changed(quest_id, flag_name, true)
 	_notify_ui()
 
 static func clear_flag(quest_id: String, flag_name: String) -> void:
 	_ensure_state(quest_id)
+	if not state[quest_id]["flags"].get(flag_name, false):
+		return
 	state[quest_id]["flags"].erase(flag_name)
+	_emit_flag_changed(quest_id, flag_name, false)
 	_notify_ui()
 
 static func has_flag(quest_id: String, flag_name: String) -> bool:
@@ -293,6 +324,42 @@ static func is_line_visible(quest_id: String, line: Dictionary) -> bool:
 static func is_choice_visible(quest_id: String, choice: ChoiceDef) -> bool:
 	return _conditions_pass(quest_id, choice.conditions)
 
+# Used by Interactable.spawn_condition. Text uses the same syntax as quest
+# conditions, e.g. "if_outcome chef_knife:helped_chef if_not_task chef_knife:give_knife".
+static func conditions_text_pass(scope_quest_id: String, text: String) -> bool:
+	var trimmed := text.strip_edges()
+	if trimmed.is_empty():
+		return true
+	if not condition_text_is_valid(trimmed):
+		push_warning(
+			"Invalid spawn condition '%s'. Use pairs such as 'if_outcome quest:outcome'." % text
+		)
+		# Fail open so a typo cannot silently make authored content unreachable.
+		return true
+	return _conditions_pass(scope_quest_id, _parse_condition_tokens(trimmed))
+
+const CONDITION_KINDS := {
+	"if_task": true,
+	"if_not_task": true,
+	"if_outcome": true,
+	"if_not_outcome": true,
+	"if_flag": true,
+	"if_not_flag": true,
+}
+
+static func condition_text_is_valid(text: String) -> bool:
+	var tokens := text.strip_edges().split(" ", false)
+	if tokens.is_empty() or tokens.size() % 2 != 0:
+		return false
+	var i := 0
+	while i + 1 < tokens.size():
+		if not CONDITION_KINDS.has(tokens[i].trim_prefix("?")):
+			return false
+		if tokens[i + 1].strip_edges().is_empty():
+			return false
+		i += 2
+	return true
+
 static func _conditions_pass(quest_id: String, conditions: Array) -> bool:
 	for condition: Dictionary in conditions:
 		if not _condition_passes(quest_id, condition):
@@ -332,6 +399,95 @@ static func import_save_data(saved_state: Dictionary) -> void:
 static func _notify_ui() -> void:
 	if on_state_changed.is_valid():
 		on_state_changed.call()
+	if state_listeners.is_empty():
+		return
+	for listener in state_listeners.duplicate():
+		if listener.is_valid():
+			listener.call()
+		else:
+			state_listeners.erase(listener)
+
+static func add_state_listener(listener: Callable) -> void:
+	# Static arrays must not hold lambdas: Godot 4.7 crashes at shutdown when a
+	# lambda Callable is destroyed during static variable cleanup.
+	if listener.get_object() == null:
+		push_warning("Quests.add_state_listener needs a bound method, not a lambda.")
+		return
+	if not state_listeners.has(listener):
+		state_listeners.append(listener)
+
+static func remove_state_listener(listener: Callable) -> void:
+	state_listeners.erase(listener)
+
+# --- Task / outcome / flag callback registration ---
+# These forward to the QuestEvents autoload so lambdas are safe at shutdown.
+# See autoloads/quest_events.gd.
+
+static func _quest_events() -> Node:
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return null
+	return tree.root.get_node_or_null("QuestEvents")
+
+static func add_task_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_task_listener", listener)
+
+static func remove_task_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("remove_task_listener", listener)
+
+static func add_outcome_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_outcome_listener", listener)
+
+static func remove_outcome_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("remove_outcome_listener", listener)
+
+static func add_flag_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_flag_listener", listener)
+
+static func remove_flag_listener(listener: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("remove_flag_listener", listener)
+
+static func add_task_callback(target_quest: String, target_task: String, callback: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_task_callback", target_quest, target_task, callback)
+
+static func add_outcome_callback(target_quest: String, target_outcome: String, callback: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_outcome_callback", target_quest, target_outcome, callback)
+
+static func add_flag_callback(target_quest: String, target_flag: String, callback: Callable) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("add_flag_callback", target_quest, target_flag, callback)
+
+static func _emit_task_completed(quest_id: String, task_id: String) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("emit_task_completed", quest_id, task_id)
+
+static func _emit_outcome_set(quest_id: String, outcome: String) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("emit_outcome_set", quest_id, outcome)
+
+static func _emit_flag_changed(quest_id: String, flag_name: String, value: bool) -> void:
+	var events := _quest_events()
+	if events:
+		events.call("emit_flag_changed", quest_id, flag_name, value)
 
 # --- Plaintext Parser ---
 

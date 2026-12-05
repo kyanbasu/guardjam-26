@@ -27,6 +27,19 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="Gradient" id="Gradient_o6xl0"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0.75242716, 0.79126215, 0.9466019)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tipki"]
+gradient = SubResource("Gradient_o6xl0")
+width = 1024
+height = 1024
+fill = 3
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 1)
+
 [node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip", "dialogue_box", "popup_spawn")]
 script = ExtResource("1_tbgi4")
 starting_room = "hallway_0"
@@ -39,11 +52,14 @@ tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtRe
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=721246140]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=721246140 node_paths=PackedStringArray("light")]
+position = Vector2(-3.0559022e-10, 78)
 script = ExtResource("1_0wfyh")
+light = NodePath("Light")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=49742078]
 self_modulate = Color(1, 1, 1, 0)
+light_mask = 2
 position = Vector2(9.536743e-07, 0)
 scale = Vector2(0.57812494, 1)
 texture = ExtResource("1_o5qli")
@@ -52,9 +68,19 @@ texture = ExtResource("1_o5qli")
 shape = SubResource("CapsuleShape2D_ib1hk")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=259273237]
+position = Vector2(-3.0559022e-10, -78)
 
 [node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1534550753]
+range_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_sugp2")
+texture_scale = 0.3
+
+[node name="Light" type="Node2D" parent="Player" unique_id=1494077700]
+
+[node name="PointLight2D2" type="PointLight2D" parent="Player/Light" unique_id=171766872]
+position = Vector2(24, 0)
+texture = SubResource("GradientTexture2D_tipki")
+texture_scale = 2.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1653686159]
 scale = Vector2(3, 3)
@@ -76,10 +102,10 @@ custom_minimum_size = Vector2(200, 0)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -27.5
-offset_top = 172.0
-offset_right = 27.5
-offset_bottom = 195.0
+offset_left = -100.0
+offset_top = 228.0
+offset_right = 100.0
+offset_bottom = 251.0
 grow_horizontal = 2
 horizontal_alignment = 1
 
