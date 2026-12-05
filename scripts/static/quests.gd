@@ -131,6 +131,21 @@ static func is_task_done(quest_id: String, task_id: String) -> bool:
 	_ensure_state(quest_id)
 	return state[quest_id]["completed_tasks"].get(task_id, false)
 
+# Tasks unlock in order: a task is available once every task before it is done.
+static func is_task_available(quest_id: String, task_id: String) -> bool:
+	_ensure_state(quest_id)
+	if not state[quest_id]["started"]:
+		return false
+	var quest := get_quest(quest_id)
+	if quest == null:
+		return false
+	for task in quest.tasks:
+		if task.id == task_id:
+			return true
+		if not is_task_done(quest_id, task.id):
+			return false
+	return false
+
 static func get_outcome(quest_id: String) -> String:
 	_ensure_state(quest_id)
 	return state[quest_id]["outcome"]
@@ -141,12 +156,15 @@ static func is_active(quest_id: String) -> bool:
 	return q_state["started"] and q_state["outcome"].is_empty()
 
 static func get_checklist(quest_id: String) -> Array[Dictionary]:
-	# Returns [{ "id": String, "tooltip": String, "done": bool }] for HUD
+	# Returns only the tasks unlocked so far:
+	# [{ "id": String, "tooltip": String, "done": bool }] for HUD
 	var result: Array[Dictionary] = []
 	var quest := get_quest(quest_id)
 	if quest == null:
 		return result
 	for task in quest.tasks:
+		if not is_task_available(quest_id, task.id):
+			break
 		result.append({
 			"id": task.id,
 			"tooltip": task.tooltip,

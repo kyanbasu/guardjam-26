@@ -110,6 +110,14 @@ custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="ContinueRow" type="HBoxContainer" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=7100001]
+layout_mode = 2
+alignment = 2
+
+[node name="ContinueButton" type="Button" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer/ContinueRow" unique_id=7100002]
+layout_mode = 2
+text = "Continue"
+
 [node name="ChoicesBox" type="VBoxContainer" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=272998863]
 layout_mode = 2
 

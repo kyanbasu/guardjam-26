@@ -60,7 +60,7 @@ func _advance_line() -> void:
 	if _line_index < _current_node.lines.size():
 		var line: Dictionary = _current_node.lines[_line_index]
 		_line_index += 1
-		dialogue_box.show_line(line["speaker"], line["text"])
+		dialogue_box.show_line(line["speaker"], line["text"], _advance_line)
 		return
 
 	if not _current_node.choices.is_empty():
