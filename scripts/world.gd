@@ -31,7 +31,7 @@ const ITEM_SCENE: PackedScene = preload("res://prefabs/item.tscn")
 
 func _ready() -> void:
 	add_to_group(&"world")
-
+	
 	if dialogue_box == null:
 		dialogue_box = get_tree().get_first_node_in_group(&"dialogue_box") as DialogueBox
 
