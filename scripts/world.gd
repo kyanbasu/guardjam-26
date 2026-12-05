@@ -1,6 +1,14 @@
 class_name World
 extends Node2D
 
+enum ACTS {
+	ACT1,
+	ACT2,
+	ACT3
+}
+
+@export var current_act : ACTS = ACTS.ACT1
+
 @export var starting_room: String = "main"
 @export var starting_door_id: StringName = &"default"
 @export var tooltip: Label
@@ -165,6 +173,13 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 
 	var new_room := packed_room.instantiate()
 	room_container.add_child(new_room)
+
+	for i in range(len(ACTS)):
+		var act_node = new_room.get_node_or_null("act%s" % (i+1))
+		if act_node && current_act != i:
+			new_room.remove_child(act_node)
+			
+
 	_spawn_room_items(new_room, room_id)
 
 	for door: Door in get_tree().get_nodes_in_group(&"doors"):
