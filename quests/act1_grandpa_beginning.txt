@@ -1,0 +1,8 @@
+@title Rozmowa ze Staruszkiem
+@task accept_job | Porozmawiaj ze staruszkiem!
+
+[start]
+Staruszek: Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!
+!complete_task accept_job
+!outcome accept
+!pause start

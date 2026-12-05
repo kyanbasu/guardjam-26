@@ -4,6 +4,7 @@ extends CharacterBody2D
 signal enter
 signal exit
 
+const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
 
 @export var speed = 400
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -22,6 +23,16 @@ func get_input():
 		tween.tween_property(light, "scale:x", input_direction, 0.1)
 		animated_sprite_2d.flip_h = true if input_direction < 0 else false
 
+var step_sound_timer : float = 0.0
+var step_interval : float = 0.42
 func _physics_process(_delta):
 	get_input()
+	if velocity.x != 0:
+		step_sound_timer -= _delta
+	else:
+		step_sound_timer = step_interval
+	if step_sound_timer <= 0:
+		AudioManager.play(FOOTSTEP_STONE, "SFX", 1.0, randf_range(0.9, 1.1))
+		step_sound_timer = step_interval
+
 	move_and_slide()

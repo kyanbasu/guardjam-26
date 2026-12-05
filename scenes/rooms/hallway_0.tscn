@@ -9,7 +9,9 @@
 [ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="7_y4h1y"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="8_kjfvn"]
 [ext_resource type="Texture2D" uid="uid://bhlcwki7pmuj" path="res://textures/square.jpg" id="9_y4h1y"]
+[ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="11_cj3f3"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="11_kjfvn"]
+[ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
 
@@ -53,43 +55,13 @@ door_id = &"kitchen"
 target_room = "kitchen"
 texture = SubResource("ImageTexture_gx6vt")
 
-[node name="grandma" parent="." index="6" unique_id=986757232 instance=ExtResource("5_afbdc")]
-position = Vector2(-593, 78)
-scale = Vector2(3, 3)
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandma" index="1" unique_id=1274453078]
-sprite_frames = ExtResource("6_3gdca")
-animation = &"Idle"
-autoplay = "Idle"
-
-[node name="grandpa" parent="." index="7" unique_id=497620167 instance=ExtResource("5_afbdc")]
-position = Vector2(-460, 78)
-scale = Vector2(3, 3)
-quest_id = "act1_calming_married_couple"
-activate_on_entry = true
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandpa" index="1" unique_id=1759742996]
-sprite_frames = ExtResource("7_y4h1y")
-animation = &"Idle"
-autoplay = "Idle"
-flip_h = true
-
-[node name="chef" parent="." index="8" unique_id=581658741 instance=ExtResource("5_afbdc")]
-position = Vector2(1243, 78)
-scale = Vector2(3, 3)
-
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="1" unique_id=1242485422]
-sprite_frames = ExtResource("8_kjfvn")
-animation = &"Idle"
-autoplay = "Idle"
-
-[node name="paralaxa" parent="." index="9" unique_id=319995754]
+[node name="paralaxa" parent="." index="6" unique_id=319995754]
 position = Vector2(0, 78)
 
 [node name="bg lol2" parent="paralaxa" index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_njvo0")
 
-[node name="elevator_" type="AnimatedSprite2D" parent="." index="10" unique_id=1503978163]
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="7" unique_id=1503978163]
 light_mask = 4
 position = Vector2(372, -54)
 scale = Vector2(2, 2)
@@ -101,16 +73,16 @@ range_item_cull_mask = 4
 texture = ExtResource("9_y4h1y")
 texture_scale = 50.0
 
-[node name="ItemSpawnMarker" parent="." index="11" unique_id=166148258 instance=ExtResource("11_kjfvn")]
+[node name="ItemSpawnMarker" parent="." index="8" unique_id=166148258 instance=ExtResource("11_kjfvn")]
 position = Vector2(-39, 78)
 
-[node name="ItemSpawnMarker2" parent="." index="12" unique_id=1994152755 instance=ExtResource("11_kjfvn")]
+[node name="ItemSpawnMarker2" parent="." index="9" unique_id=1994152755 instance=ExtResource("11_kjfvn")]
 position = Vector2(-71, 78)
 
-[node name="ItemSpawnMarker3" parent="." index="13" unique_id=3428479 instance=ExtResource("11_kjfvn")]
+[node name="ItemSpawnMarker3" parent="." index="10" unique_id=3428479 instance=ExtResource("11_kjfvn")]
 position = Vector2(788, 78)
 
-[node name="spawn_hide" type="Node2D" parent="." index="14" unique_id=1694278274]
+[node name="spawn_hide" type="Node2D" parent="." index="11" unique_id=1694278274]
 z_index = -20
 position = Vector2(1385, 78)
 
@@ -118,3 +90,84 @@ position = Vector2(1385, 78)
 
 [node name="ItemSpawnMarker4" parent="spawn_hide" index="1" unique_id=1854005074 instance=ExtResource("11_kjfvn")]
 position = Vector2(-60, 0)
+
+[node name="act1" type="Node2D" parent="." index="12" unique_id=2015017736]
+
+[node name="grandma" parent="act1" index="0" unique_id=986757232 instance=ExtResource("5_afbdc")]
+position = Vector2(-593, 78)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/grandma" index="1" unique_id=1274453078]
+sprite_frames = ExtResource("6_3gdca")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="grandpa" parent="act1" index="1" unique_id=497620167 instance=ExtResource("5_afbdc")]
+position = Vector2(-460, 78)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/grandpa" index="1" unique_id=1759742996]
+sprite_frames = ExtResource("7_y4h1y")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="chef" parent="act1" index="2" unique_id=581658741 instance=ExtResource("5_afbdc")]
+position = Vector2(1243, 78)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chef" index="1" unique_id=1242485422]
+sprite_frames = ExtResource("8_kjfvn")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
+
+[node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
+position = Vector2(724, 78)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandma" index="1" unique_id=822377860]
+sprite_frames = ExtResource("6_3gdca")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="grandpa" parent="act2" index="1" unique_id=1655090021 instance=ExtResource("5_afbdc")]
+position = Vector2(1016, 78)
+scale = Vector2(3, 3)
+quest_id = "act2_old_man_happy_agregat_done"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandpa" index="1" unique_id=1930801120]
+sprite_frames = ExtResource("7_y4h1y")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="chef" parent="act2" index="2" unique_id=796672683 instance=ExtResource("5_afbdc")]
+position = Vector2(1126, 78)
+scale = Vector2(3, 3)
+quest_id = "act2_chef"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/chef" index="1" unique_id=1664743740]
+sprite_frames = ExtResource("8_kjfvn")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="baba" parent="act2" index="3" unique_id=725560586 instance=ExtResource("5_afbdc")]
+position = Vector2(916, 78)
+scale = Vector2(3, 3)
+quest_id = "act2_mother"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/baba" index="1" unique_id=1454931603]
+sprite_frames = ExtResource("11_cj3f3")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="kidos" parent="act2" index="4" unique_id=1568186138 instance=ExtResource("5_afbdc")]
+position = Vector2(1414, 78)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/kidos" index="1" unique_id=764697011]
+sprite_frames = ExtResource("12_cj3f3")
+animation = &"Idle"
+autoplay = "Idle"
