@@ -58,7 +58,7 @@ func _ready() -> void:
 	if Fader:
 		await Fader._fade_in()
 
-	cutscene()
+	
 
 func cutscene():
 	player.set_physics_process(false)
