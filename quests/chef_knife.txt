@@ -1,0 +1,32 @@
+@title Missing Kitchen Knife
+@task accept_job | Talk to the Chef
+@task find_knife | Search the Basement storage room for the knife
+@task return_knife | Bring the knife back to the Chef
+
+[start]
+Chef: Someone locked my good prep knife in the basement and lost the key!
+Chef: Can you track it down for me?
+* I'll look for it. -> accepted
+* Not my problem. -> refused
+
+[accepted]
+!complete_task accept_job
+Chef: Thank you! Check the basement storage room.
+!pause check_progress
+
+[refused]
+Chef: Fine, I'll chop vegetables with a spoon then.
+!outcome refused
+
+[check_progress]
+?if_task find_knife -> turn_in
+Chef: Any luck in the basement yet?
+* Still looking. -> wait_more
+
+[wait_more]
+!pause check_progress
+
+[turn_in]
+Chef: You found it! Lifesaver. Here, take a spare pantry key.
+!complete_task return_knife
+!outcome helped_chef

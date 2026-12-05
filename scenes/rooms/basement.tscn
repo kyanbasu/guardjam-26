@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="3_qknife"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="4_qknife"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_15t1x")]
 
@@ -21,3 +23,14 @@ position = Vector2(720, 4)
 position = Vector2(996, 0)
 door_id = &"0_basement"
 target_room = "hallway_0"
+
+[node name="Knife" parent="." index="4" unique_id=1763399931 instance=ExtResource("3_qknife")]
+position = Vector2(350, 0)
+custom_id = "chef_knife_pickup"
+quest_id = "chef_knife"
+quest_task_id = "find_knife"
+
+[node name="Sprite2D" type="Sprite2D" parent="Knife" index="1" unique_id=1402226240]
+modulate = Color(0.09019608, 0.85490197, 0, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_qknife")

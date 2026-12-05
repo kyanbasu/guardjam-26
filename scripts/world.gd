@@ -3,22 +3,34 @@ extends Node2D
 
 @export var starting_room: String = "main"
 @export var starting_door_id: StringName = &"default"
+@export var tooltip: Label
+@export var dialogue_box: DialogueBox
 
 @onready var room_container: Node2D = $RoomContainer
 @onready var player: CharacterBody2D = $Player
 
 var selected_door: Door = null
-var _is_transitioning: bool = false
+var selected_interactable: Interactable = null
+var dialogue_owner: Interactable = null
+var current_room_id: String = ""
 
-@export var tooltip : Label
+var _is_transitioning: bool = false
+var _room_paths: Dictionary[String, String] = {}
 
 const ROOMS_DIR := "res://scenes/rooms"
 
-var _room_paths: Dictionary[String, String] = {}
-
 func _ready() -> void:
 	add_to_group(&"world")
+
+	if dialogue_box == null:
+		dialogue_box = get_tree().get_first_node_in_group(&"dialogue_box") as DialogueBox
+
 	_index_rooms(ROOMS_DIR)
+	Inventory.reset()
+	Quests.load_all("res://quests")
+	WorldState.reset()
+	_update_tooltip()
+
 	await _load_room(starting_room, starting_door_id)
 	if Fader:
 		await Fader._fade_in()
@@ -48,16 +60,53 @@ func _index_rooms(dir_path: String) -> void:
 	dir.list_dir_end()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_transitioning or selected_door == null:
+	if _is_transitioning:
 		return
 
-	var required_action : StringName = selected_door.get_required_action()
-	if event.is_action_pressed(required_action):
-		get_viewport().set_input_as_handled()
-		_change_room(selected_door.target_room, selected_door.door_id)
+	# All input during a conversation goes to the interactable that owns it.
+	if is_instance_valid(dialogue_owner):
+		if dialogue_box != null and dialogue_box.is_choosing:
+			return
+		if event.is_action_pressed(dialogue_owner.get_required_action()):
+			get_viewport().set_input_as_handled()
+			dialogue_owner.interact()
+			_update_tooltip()
+		return
+	dialogue_owner = null
+
+	if is_dialogue_open():
+		return
+
+	if selected_interactable != null:
+		var required_action := selected_interactable.get_required_action()
+		if event.is_action_pressed(required_action):
+			get_viewport().set_input_as_handled()
+			selected_interactable.interact()
+			_update_tooltip()
+			return
+
+	if selected_door != null:
+		var required_action := selected_door.get_required_action()
+		if event.is_action_pressed(required_action):
+			get_viewport().set_input_as_handled()
+			_change_room(selected_door.target_room, selected_door.door_id)
+
+func begin_dialogue(owner: Interactable) -> void:
+	dialogue_owner = owner
+	_update_tooltip()
+
+func end_dialogue() -> void:
+	dialogue_owner = null
+	_update_tooltip()
+
+func is_dialogue_open() -> bool:
+	return is_instance_valid(dialogue_owner) or (dialogue_box != null and dialogue_box.visible)
 
 func _change_room(room_name: String, target_door_id: StringName) -> void:
 	if room_name.is_empty() or _is_transitioning:
+		return
+	if not _room_paths.has(room_name):
+		push_error("Room ID not found in room map: '%s'" % room_name)
 		return
 
 	_is_transitioning = true
@@ -76,6 +125,9 @@ func _change_room(room_name: String, target_door_id: StringName) -> void:
 
 func _load_room(room_id: String, pair_door_id: StringName) -> void:
 	selected_door = null
+	selected_interactable = null
+	dialogue_owner = null
+	_update_tooltip()
 
 	var scene_path: String = _room_paths.get(room_id, "")
 	if scene_path.is_empty():
@@ -87,7 +139,12 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 	# Wait one frame so freed doors leave the "doors" group before searching
 	await get_tree().process_frame
 
+	current_room_id = room_id
 	var packed_room := load(scene_path) as PackedScene
+	if packed_room == null:
+		push_error("Could not load room scene: '%s'" % scene_path)
+		return
+
 	var new_room := packed_room.instantiate()
 	room_container.add_child(new_room)
 
@@ -99,9 +156,33 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 
 func select_door(door: Door) -> void:
 	selected_door = door
-	tooltip.text = door.tooltip
+	_update_tooltip()
 
 func deselect_door(door: Door) -> void:
 	if selected_door == door:
 		selected_door = null
+		_update_tooltip()
+
+func select_interactable(intr: Interactable) -> void:
+	if is_dialogue_open():
+		return
+	selected_interactable = intr
+	_update_tooltip()
+
+func deselect_interactable(intr: Interactable) -> void:
+	if selected_interactable == intr:
+		selected_interactable = null
+		_update_tooltip()
+
+func _update_tooltip() -> void:
+	if tooltip == null:
+		return
+
+	if is_dialogue_open():
+		tooltip.text = ""
+	elif selected_interactable != null:
+		tooltip.text = selected_interactable.tooltip
+	elif selected_door != null:
+		tooltip.text = selected_door.tooltip
+	else:
 		tooltip.text = ""
