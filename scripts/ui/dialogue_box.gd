@@ -1,8 +1,8 @@
 class_name DialogueBox
 extends PanelContainer
 
-const HINT_CONTINUE := "E or click Continue"
-const HINT_CHOICES := "Up / Down or W / S: choose    Enter / E / click: confirm"
+const HINT_CONTINUE := "[E lub klik] Kontynuuj"
+const HINT_CHOICES := "[Góra / Dół lub W / S]: wybierz    [Enter / E / klik]: akceptuj"
 
 @onready var speaker_label: Label = $MarginContainer/VBoxContainer/SpeakerLabel
 @onready var text_label: RichTextLabel = $MarginContainer/VBoxContainer/TextLabel

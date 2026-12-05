@@ -1,7 +1,7 @@
 class_name Interactable
 extends Area2D
 
-@export var tooltip: String = "Interact"
+@export var tooltip: String = "Interakcja"
 
 # Optional stable ID. When empty, a room-relative path is generated at runtime.
 @export var custom_id: String = ""

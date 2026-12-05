@@ -200,7 +200,7 @@ func _update_tooltip() -> void:
 	if is_dialogue_open():
 		tooltip.text = ""
 	elif selected_interactable != null:
-		tooltip.text = selected_interactable.tooltip
+		tooltip.text = "[E] %s" % selected_interactable.tooltip
 	elif selected_door != null:
 		tooltip.text = selected_door.tooltip
 	else:

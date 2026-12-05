@@ -13,7 +13,7 @@ extends Resource
 @export_category("Pickup")
 # How much a single pickup adds to the inventory.
 @export_range(1, 99, 1) var amount_per_pickup: int = 1
-@export var tooltip: String = "Interact"
+@export var tooltip: String = "Interakcja"
 
 @export_category("Quest Item")
 @export var quest_id: String = ""
