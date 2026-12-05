@@ -53,7 +53,7 @@ target_room = "kitchen"
 texture = SubResource("ImageTexture_gx6vt")
 
 [node name="Chef" type="Area2D" parent="." index="6" unique_id=1863611118]
-position = Vector2(89, 0)
+position = Vector2(-54, 0)
 script = ExtResource("4_tpc4t")
 quest_id = "chef_knife"
 tooltip = "Talk with chef"
@@ -62,17 +62,8 @@ custom_id = "chef_knife_npc"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chef" index="0" unique_id=1303755084]
 shape = SubResource("CircleShape2D_ib1hk")
 
-[node name="kid" type="Area2D" parent="." index="7" unique_id=131812164]
-position = Vector2(279, 0)
-script = ExtResource("4_tpc4t")
-quest_id = "kid_candy"
-custom_id = "kid_candy_npc"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="kid" index="0" unique_id=1936321024]
-shape = SubResource("CircleShape2D_ib1hk")
-
-[node name="Item" parent="." index="8" unique_id=986757232 instance=ExtResource("5_55vq1")]
-position = Vector2(732, 3)
+[node name="Item" parent="." index="7" unique_id=986757232 instance=ExtResource("5_55vq1")]
+position = Vector2(1386, 3)
 quest_id = "kid_candy"
 quest_task_id = "find_candy"
 extra_quest_task_id = "find_red_candy"
@@ -84,8 +75,8 @@ modulate = Color(0, 1, 0.5529412, 1)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("6_qsntb")
 
-[node name="Item2" parent="." index="9" unique_id=998723256 instance=ExtResource("5_55vq1")]
-position = Vector2(849, 3)
+[node name="Item2" parent="." index="8" unique_id=998723256 instance=ExtResource("5_55vq1")]
+position = Vector2(1324, 3)
 item_type = 1
 item_amount = 2
 

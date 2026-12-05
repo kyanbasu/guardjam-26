@@ -5,7 +5,8 @@ enum ItemType {
 	QUEST,
 	FOOD_SHORT_TERM,
 	FOOD,
-	WATER
+	WATER,
+	CHOCOLAT
 }
 
 @export var item_type: ItemType = ItemType.QUEST
