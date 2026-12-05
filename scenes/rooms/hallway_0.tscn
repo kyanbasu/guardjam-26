@@ -198,7 +198,7 @@ position = Vector2(1243, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_calming_down_chef:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=1350925893]
 sprite_frames = ExtResource("8_kjfvn")
@@ -254,11 +254,11 @@ sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 
 [node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
-visible = false
 
 [node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
 position = Vector2(724, 78)
 scale = Vector2(3, 3)
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandma" index="1" unique_id=822377860]
 sprite_frames = ExtResource("6_3gdca")
@@ -268,7 +268,8 @@ autoplay = "Idle"
 [node name="grandpa" parent="act2" index="1" unique_id=1655090021 instance=ExtResource("5_afbdc")]
 position = Vector2(1016, 78)
 scale = Vector2(3, 3)
-quest_id = "agregat_act1_old_man"
+quest_id = "act2_old_man_happy_agregat_done"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandpa" index="1" unique_id=1930801120]
 sprite_frames = ExtResource("7_y4h1y")
@@ -280,6 +281,7 @@ flip_h = true
 position = Vector2(1126, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/chef" index="1" unique_id=1664743740]
 sprite_frames = ExtResource("8_kjfvn")
@@ -290,6 +292,7 @@ autoplay = "Idle"
 position = Vector2(916, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_mother"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/baba" index="1" unique_id=1454931603]
 sprite_frames = ExtResource("13_pxu0i")
@@ -299,6 +302,7 @@ autoplay = "Idle"
 [node name="kidos" parent="act2" index="4" unique_id=1568186138 instance=ExtResource("5_afbdc")]
 position = Vector2(1414, 78)
 scale = Vector2(3, 3)
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/kidos" index="1" unique_id=764697011]
 sprite_frames = ExtResource("12_cj3f3")

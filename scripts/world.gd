@@ -35,12 +35,15 @@ var _room_paths: Dictionary[String, String] = {}
 # room_id -> Array of { marker_path, marker_key, entry }
 var _item_spawn_plan: Dictionary[String, Array] = {}
 
+var next_act_queued := false
+
 const ROOMS_DIR := "res://scenes/rooms"
 const DEFAULT_ITEM_POOL_PATH := "res://resources/item_pool.tres"
 const ITEM_SCENE: PackedScene = preload("res://prefabs/item.tscn")
 const DRAGON_ROAR = preload("uid://c0c2w356bk4dg")
 
 func _ready() -> void:
+	player.visible = false
 	add_to_group(&"world")
 	
 	if dialogue_box == null:
@@ -54,24 +57,34 @@ func _ready() -> void:
 	_update_tooltip()
 
 	current_room_id = starting_room
-	await _next_act()
 	if Fader:
-		await Fader._fade_in()
-
+		await Fader._fade_in(1)
 	
+	current_act = ACTS.ACT1
+	await _load_room(current_room_id, starting_door_id)
+
+	await cutscene()
+	current_act = ACTS.PROLOGUE
+	await _next_act(false)
 
 func cutscene():
 	player.set_physics_process(false)
 	camera_2d.global_position.x = -1500.0
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.1 if OS.has_feature("editor") else 2.0).timeout
+	player.visible = true
 	var camera_pan_tween = create_tween()
-	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 4.0)\
-	.set_trans(Tween.TRANS_CIRC)\
+	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 0.3 if OS.has_feature("editor") else 3.0)\
+	.set_trans(Tween.TRANS_CUBIC)\
 	.set_ease(Tween.EASE_OUT)
 	
-	AudioManager.play(load("DRAGON_ROAR"))
+	AudioManager.play(DRAGON_ROAR)
 	await camera_pan_tween.finished
 	player.set_physics_process(true)
+
+func on_dialogue_end() -> void:
+	if next_act_queued:
+		next_act_queued = false
+		_next_act()
 
 func _index_rooms(dir_path: String) -> void:
 	var dir := DirAccess.open(dir_path)
@@ -195,8 +208,11 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 
 	for i in range(len(ACTS)):
 		var act_node = new_room.get_node_or_null("act%s" % (i))
-		if act_node && current_act != i:
-			new_room.remove_child(act_node)
+		if act_node:
+			if current_act != i:
+				new_room.remove_child(act_node)
+			else:
+				act_node.visible = true
 			
 
 	_spawn_room_items(new_room, room_id)
@@ -416,7 +432,7 @@ func _spawn_pooled_item(
 	item.position = marker.position
 	parent.add_child(item)
 
-func _next_act() -> void:
+func _next_act(load_scene: bool = true) -> void:
 	if _is_transitioning:
 		return
 
@@ -424,7 +440,7 @@ func _next_act() -> void:
 	player.set_physics_process(false)
 
 	if Fader:
-		await Fader._fade_out("AKT %s" % (current_act + 1), 0.1)
+		await Fader._fade_out("AKT %s" % (current_act + 1), 0 if OS.has_feature("editor") else 2)
 
 	current_act += 1
 
@@ -432,7 +448,9 @@ func _next_act() -> void:
 		if Quests.get_outcome("agregator_act1_self") != "":
 			_toggle_light(false)
 	
-	await _load_room(current_room_id, "")
+	if load_scene:
+		print("%s %s" % [current_room_id, current_act])
+		await _load_room(current_room_id, "")
 
 	if Fader:
 		await Fader._fade_in()
