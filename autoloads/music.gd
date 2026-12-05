@@ -13,6 +13,7 @@ func _ready() -> void:
 	music1.finished.connect(reset_music)
 
 func reset_music():
+	print("skibidi1")
 	for audio_chanel in AudioManager.audio_instances:
 		for audio_instance in AudioManager.audio_instances[audio_chanel]:
 			AudioManager.remove_audio_instance(audio_instance)
