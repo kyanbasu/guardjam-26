@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
 [ext_resource type="SpriteFrames" uid="uid://bedww4th335l1" path="res://textures/NPC/Bohater.aseprite" id="8_choun"]
 [ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="9_ya4ey"]
+[ext_resource type="Script" uid="uid://cxwspa5psadjd" path="res://scripts/quest_callbacks.gd" id="12_eb6dy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ib1hk"]
 radius = 37.0
@@ -42,6 +43,7 @@ fill_to = Vector2(1, 1)
 
 [node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip", "dialogue_box", "popup_spawn")]
 script = ExtResource("1_tbgi4")
+current_act = 0
 starting_room = "hallway_0"
 tooltip = NodePath("Canvas/PromptLabel")
 dialogue_box = NodePath("Canvas/DialogueBox")
@@ -52,10 +54,11 @@ tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtRe
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=721246140 node_paths=PackedStringArray("light")]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=721246140 node_paths=PackedStringArray("spotlight", "light")]
 position = Vector2(-3.0559022e-10, 78)
 script = ExtResource("1_0wfyh")
-light = NodePath("Light")
+spotlight = NodePath("Light")
+light = NodePath("PointLight2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=49742078]
 self_modulate = Color(1, 1, 1, 0)
@@ -200,3 +203,6 @@ z_index = -100
 position = Vector2(226, 192)
 scale = Vector2(153.63757, 317.33734)
 texture = ExtResource("1_o5qli")
+
+[node name="QuestCallbacks" type="Node" parent="." unique_id=318785503]
+script = ExtResource("12_eb6dy")

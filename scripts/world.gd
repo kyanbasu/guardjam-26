@@ -2,6 +2,7 @@ class_name World
 extends Node2D
 
 enum ACTS {
+	PROLOGUE,
 	ACT1,
 	ACT2,
 	ACT3
@@ -22,6 +23,7 @@ enum ACTS {
 
 @onready var room_container: Node2D = $RoomContainer
 @onready var player: CharacterBody2D = $Player
+@onready var camera_2d: Camera2D = $Player/Camera2D
 
 var selected_door: Door = null
 var selected_interactable: Interactable = null
@@ -36,6 +38,7 @@ var _item_spawn_plan: Dictionary[String, Array] = {}
 const ROOMS_DIR := "res://scenes/rooms"
 const DEFAULT_ITEM_POOL_PATH := "res://resources/item_pool.tres"
 const ITEM_SCENE: PackedScene = preload("res://prefabs/item.tscn")
+const DRAGON_ROAR = preload("uid://c0c2w356bk4dg")
 
 func _ready() -> void:
 	add_to_group(&"world")
@@ -50,9 +53,25 @@ func _ready() -> void:
 	_plan_item_spawns()
 	_update_tooltip()
 
-	await _load_room(starting_room, starting_door_id)
+	current_room_id = starting_room
+	await _next_act()
 	if Fader:
 		await Fader._fade_in()
+
+	cutscene()
+
+func cutscene():
+	player.set_physics_process(false)
+	camera_2d.global_position.x = -1500.0
+	await get_tree().create_timer(2.0).timeout
+	var camera_pan_tween = create_tween()
+	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 4.0)\
+	.set_trans(Tween.TRANS_CIRC)\
+	.set_ease(Tween.EASE_OUT)
+	
+	AudioManager.play(load("DRAGON_ROAR"))
+	await camera_pan_tween.finished
+	player.set_physics_process(true)
 
 func _index_rooms(dir_path: String) -> void:
 	var dir := DirAccess.open(dir_path)
@@ -175,7 +194,7 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 	room_container.add_child(new_room)
 
 	for i in range(len(ACTS)):
-		var act_node = new_room.get_node_or_null("act%s" % (i+1))
+		var act_node = new_room.get_node_or_null("act%s" % (i))
 		if act_node && current_act != i:
 			new_room.remove_child(act_node)
 			
@@ -396,3 +415,32 @@ func _spawn_pooled_item(
 	var parent := marker.get_parent()
 	item.position = marker.position
 	parent.add_child(item)
+
+func _next_act() -> void:
+	if _is_transitioning:
+		return
+
+	_is_transitioning = true
+	player.set_physics_process(false)
+
+	if Fader:
+		await Fader._fade_out("AKT %s" % (current_act + 1), 0.1)
+
+	current_act += 1
+
+	if current_act == ACTS.ACT3:
+		if Quests.get_outcome("agregator_act1_self") != "":
+			_toggle_light(false)
+	
+	await _load_room(current_room_id, "")
+
+	if Fader:
+		await Fader._fade_in()
+
+	player.set_physics_process(true)
+	_is_transitioning = false
+
+
+func _toggle_light(enabled: bool) -> void:
+	player._toggle_light(!enabled)
+	$CanvasModulate.visible = !enabled
