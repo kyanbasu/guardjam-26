@@ -11,12 +11,13 @@ size = Vector2(117, 203)
 script = ExtResource("1_qfj2i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=354333490]
-position = Vector2(0, -17.999998)
-scale = Vector2(1, 1.640625)
+position = Vector2(1.7999991, -18.999998)
+scale = Vector2(0.7, 1.640625)
 texture = ExtResource("2_gx6vt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=576220455]
-position = Vector2(0.5, -16.5)
+position = Vector2(2.2999992, -17.5)
+scale = Vector2(0.7, 1)
 shape = SubResource("RectangleShape2D_71636")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=407236558]
