@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_bi3ny"]
 [ext_resource type="Texture2D" uid="uid://bgw7nuplmxkuh" path="res://textures/Kible.png" id="2_ugm24"]
 [ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_ud7q4"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_xspip"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_xspip"]
+[ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_0fm5n"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_xb6m8"]
 
@@ -33,3 +34,9 @@ position = Vector2(454, 0)
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_xb6m8")
+
+[node name="ItemSpawnMarker" parent="." index="6" unique_id=808655010 instance=ExtResource("6_0fm5n")]
+position = Vector2(366, -15)
+
+[node name="ItemSpawnMarker2" parent="." index="7" unique_id=89884169 instance=ExtResource("6_0fm5n")]
+position = Vector2(557, -14)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemPool" format=3 uid="uid://qgl4eladta7s"]
+
+[ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_jcw83"]
+[ext_resource type="Resource" uid="uid://b8jbpumic6p8q" path="res://resources/kitchen_cukierek.tres" id="2_gakpt"]
+[ext_resource type="Resource" uid="uid://tr87ru0ek7wo" path="res://resources/kitchen_long_food.tres" id="3_rxx12"]
+[ext_resource type="Resource" uid="uid://dtu3504plhsnh" path="res://resources/kitchen_short_food.tres" id="4_btmn2"]
+[ext_resource type="Resource" uid="uid://dsv1glrthakul" path="res://resources/kitchen_water.tres" id="5_06738"]
+[ext_resource type="Script" uid="uid://bldcec3ebjfng" path="res://scripts/item_pool.gd" id="6_kwr1u"]
+
+[resource]
+script = ExtResource("6_kwr1u")
+pool_id = &"kitchen"
+entries = Array[ExtResource("1_jcw83")]([ExtResource("2_gakpt"), ExtResource("3_rxx12"), ExtResource("4_btmn2"), ExtResource("5_06738")])
+metadata/_custom_type_script = "uid://bldcec3ebjfng"

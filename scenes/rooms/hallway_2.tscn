@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_ayb3g"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_l6w54"]
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="7_003ta"]
+[ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_003ta"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_08et4"]
 
@@ -85,8 +86,17 @@ autoplay = "default"
 position = Vector2(1438, 8)
 scale = Vector2(3, 3)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="baba" index="2" unique_id=1745930246]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="baba" index="1" unique_id=1745930246]
 sprite_frames = ExtResource("7_003ta")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
+
+[node name="ItemSpawnMarker" parent="." index="12" unique_id=38917824 instance=ExtResource("8_003ta")]
+position = Vector2(-178, 29)
+
+[node name="ItemSpawnMarker2" parent="." index="13" unique_id=377771976 instance=ExtResource("8_003ta")]
+position = Vector2(1046, 21)
+
+[node name="ItemSpawnMarker3" parent="." index="14" unique_id=1334130564 instance=ExtResource("8_003ta")]
+position = Vector2(1933, 21)

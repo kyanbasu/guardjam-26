@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ItemPoolEntry" format=3 uid="uid://ciahercv04vwf"]
+
+[ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_bltfp"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_p651t"]
+
+[resource]
+script = ExtResource("1_bltfp")
+metadata/_custom_type_script = "uid://c62uncnyg5y2p"

@@ -7,6 +7,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_jk6qu"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="7_4wrjp"]
+[ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_4wrjp"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ayb3g"]
 
@@ -93,7 +94,16 @@ autoplay = "default"
 position = Vector2(1243, 8)
 scale = Vector2(3, 3)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="2" unique_id=1584324571]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="1" unique_id=1584324571]
 sprite_frames = ExtResource("7_4wrjp")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="ItemSpawnMarker" parent="chef" index="2" unique_id=1042755598 instance=ExtResource("8_4wrjp")]
+position = Vector2(-418.33334, 0)
+
+[node name="ItemSpawnMarker2" parent="chef" index="3" unique_id=150561808 instance=ExtResource("8_4wrjp")]
+position = Vector2(-160.66667, -2)
+
+[node name="ItemSpawnMarker3" parent="chef" index="4" unique_id=1089405238 instance=ExtResource("8_4wrjp")]
+position = Vector2(139.66666, 7.666667)

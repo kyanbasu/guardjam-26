@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemPoolEntry" format=3 uid="uid://dvm2x0bcb8xqp"]
+
+[ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_ahako"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_1enmb"]
+
+[resource]
+script = ExtResource("1_ahako")
+spawn_count = 8
+metadata/_custom_type_script = "uid://c62uncnyg5y2p"

@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bldcec3ebjfng" path="res://scripts/item_pool.gd" id="1_pool"]
 [ext_resource type="Script" uid="uid://c62uncnyg5y2p" path="res://scripts/item_pool_entry.gd" id="1_yjubx"]
-[ext_resource type="Resource" uid="uid://dvm2x0bcb8xqp" path="res://resources/food1.tres" id="2_u6kro"]
+[ext_resource type="Resource" uid="uid://dvm2x0bcb8xqp" path="res://resources/food_short.tres" id="2_chc8n"]
 [ext_resource type="Resource" uid="uid://x6w8263g71do" path="res://resources/water1.tres" id="3_stp7l"]
+[ext_resource type="Resource" uid="uid://ciahercv04vwf" path="res://resources/cukierek.tres" id="4_j3fkx"]
+[ext_resource type="Resource" uid="uid://b4h6oyumfoqmh" path="res://resources/food_long.tres" id="5_tjn0q"]
 
 [resource]
 script = ExtResource("1_pool")
-entries = Array[ExtResource("1_yjubx")]([ExtResource("2_u6kro"), ExtResource("3_stp7l")])
+entries = Array[ExtResource("1_yjubx")]([ExtResource("2_chc8n"), ExtResource("3_stp7l"), ExtResource("4_j3fkx"), ExtResource("5_tjn0q")])

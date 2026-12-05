@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="4_h4b65"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_h4b65"]
+[ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_mwtp2"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
@@ -28,23 +29,7 @@ door_id = &"0_basement"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_ypih2")
 
-[node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("4_h4b65")]
-position = Vector2(237, 7)
-quest_id = "chef_knife"
-quest_task_id = "find_knife"
-extra_quest_task_id = "find_knife_key"
-set_flag = "found_knife_early"
-set_flag_if_not_started = true
-
-[node name="Item2" parent="." index="5" unique_id=2028912538 instance=ExtResource("4_h4b65")]
-position = Vector2(120, 8)
-quest_id = "chef_knife"
-quest_task_id = "find_knife"
-extra_quest_task_id = "find_knife_key"
-set_flag = "found_knife_early"
-set_flag_if_not_started = true
-
-[node name="generator" parent="." index="6" unique_id=308691917 instance=ExtResource("4_h4b65")]
+[node name="generator" parent="." index="4" unique_id=308691917 instance=ExtResource("4_h4b65")]
 position = Vector2(-153, 8)
 quest_id = "chef_knife"
 quest_task_id = "find_knife"
@@ -55,8 +40,23 @@ set_flag_if_not_started = true
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_55vq1")
 
-[node name="elevator_" type="AnimatedSprite2D" parent="." index="8" unique_id=2057508308]
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="6" unique_id=2057508308]
 position = Vector2(711, -128)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_h4b65")
 autoplay = "default"
+
+[node name="ItemSpawnMarker" parent="." index="7" unique_id=859289554 instance=ExtResource("6_mwtp2")]
+position = Vector2(213, 12)
+
+[node name="ItemSpawnMarker2" parent="." index="8" unique_id=1120928792 instance=ExtResource("6_mwtp2")]
+position = Vector2(273, 13)
+
+[node name="ItemSpawnMarker3" parent="." index="9" unique_id=816802153 instance=ExtResource("6_mwtp2")]
+position = Vector2(151, -26)
+
+[node name="ItemSpawnMarker4" parent="." index="10" unique_id=2127258807 instance=ExtResource("6_mwtp2")]
+position = Vector2(91, 13)
+
+[node name="ItemSpawnMarker5" parent="." index="11" unique_id=2128629612 instance=ExtResource("6_mwtp2")]
+position = Vector2(240, -25)
