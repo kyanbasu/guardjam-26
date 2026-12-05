@@ -1,6 +1,8 @@
 class_name InteractQuest
 extends Interactable
 
+var world : World
+
 enum PostQuestBehavior {
 	POST_DIALOGUE,    # Keep chatting after the quest resolves
 	DISABLE_INTERACT, # Stay visible, but stop accepting interaction
@@ -47,6 +49,7 @@ func _on_ready() -> void:
 		return
 	if not Quests.get_outcome(quest_id).is_empty():
 		_apply_post_quest_state(false)
+	world = get_tree().get_first_node_in_group(&"world") as World
 
 func _post_state_applies() -> bool:
 	var trimmed := post_condition.strip_edges()
@@ -91,7 +94,6 @@ func _begin_node(node: Quests.DialogNode) -> void:
 	_line_index = 0
 	_in_dialogue = true
 	_set_player_locked(true)
-	var world := _world()
 	if world:
 		world.begin_dialogue(self)
 	_advance_line()
@@ -134,11 +136,12 @@ func _end_dialogue() -> void:
 	_current_node = null
 	_set_player_locked(false)
 
+	world.on_dialogue_end()
+
 	var dialogue_box := _get_dialogue_box()
 	if dialogue_box:
 		dialogue_box.hide_box()
 
-	var world := _world()
 	if world:
 		world.end_dialogue()
 
@@ -190,11 +193,7 @@ func _despawn(animate: bool) -> void:
 func _get_dialogue_box() -> DialogueBox:
 	return get_tree().get_first_node_in_group(&"dialogue_box") as DialogueBox
 
-func _world() -> World:
-	return get_tree().get_first_node_in_group(&"world") as World
-
 func _set_player_locked(locked: bool) -> void:
-	var world := _world()
 	if world and world.player:
 		world.player.set_physics_process(not locked)
 

@@ -55,7 +55,7 @@ tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtRe
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=721246140 node_paths=PackedStringArray("spotlight", "light")]
-position = Vector2(-3.0559022e-10, 78)
+position = Vector2(-834, 78)
 script = ExtResource("1_0wfyh")
 spotlight = NodePath("Light")
 light = NodePath("PointLight2D")

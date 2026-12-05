@@ -6,11 +6,11 @@ var act1_count:
 	set(val):
 		_act1_count = val
 		print("tasks done: %s" % act1_count)
-		if act1_count >= 4:
-			world._next_act()
+		if act1_count >= 1:
+			world.next_act_queued = true
 	get():
 		return _act1_count
-	
+
 var _act1_count := 0
 
 func _ready() -> void:
@@ -24,7 +24,6 @@ func _ready() -> void:
 	Quests.add_outcome_callback("act1_calming_married_couple", "", _on_act1_count)
 	Quests.add_outcome_callback("act1_mother", "", _on_act1_count)
 	Quests.add_outcome_callback("act1_choosing_safe_place", "", _on_act1_count)
-	
 
 func _on_generator_fixed(_quest_id: String, _task_id: String) -> void:
 	world._toggle_light(true)
