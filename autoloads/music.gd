@@ -3,7 +3,9 @@ extends Node
 const ZIGGY___HARVEST_MOON_WALTZ_ACOUSTIC_GUITARS_MP_3 = preload("uid://drjuqrewo348l")
 const ZIGGY___HARVEST_MOON_WALTZ_BASS_MP_3 = preload("uid://dm4l33aidujfx")
 const ZIGGY___HARVEST_MOON_WALTZ_OTHER_INSTRUMENTS_MP_3 = preload("uid://k4jkw2dmrw3u")
-var music : AudioInstance
+var music1 : AudioInstance
+var music2 : AudioInstance
+var music3 : AudioInstance
 
 func _ready() -> void:
 	AudioManager.initialize()
@@ -14,6 +16,12 @@ func reset_music():
 		for audio_instance in AudioManager.audio_instances[audio_chanel]:
 			AudioManager.remove_audio_instance(audio_instance)
 
-	var music = AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_ACOUSTIC_GUITARS_MP_3)
-	AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_BASS_MP_3)
-	AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_OTHER_INSTRUMENTS_MP_3)
+	music1 = AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_ACOUSTIC_GUITARS_MP_3)
+	music1.play(18.0)
+	music2 = AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_BASS_MP_3)
+	music2.play(18.0)
+	music3 = AudioManager.play(ZIGGY___HARVEST_MOON_WALTZ_OTHER_INSTRUMENTS_MP_3)
+	music3.play(18.0)
+
+func get_music_timestamp():
+	return music1.get_playback_position()
