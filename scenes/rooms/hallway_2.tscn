@@ -82,21 +82,25 @@ scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_ayb3g")
 autoplay = "default"
 
-[node name="baba" parent="." index="11" unique_id=497620167 instance=ExtResource("6_l6w54")]
+[node name="ItemSpawnMarker" parent="." index="11" unique_id=38917824 instance=ExtResource("8_003ta")]
+position = Vector2(-568, 100)
+
+[node name="ItemSpawnMarker2" parent="." index="12" unique_id=377771976 instance=ExtResource("8_003ta")]
+position = Vector2(656, 93)
+
+[node name="ItemSpawnMarker3" parent="." index="13" unique_id=1334130564 instance=ExtResource("8_003ta")]
+position = Vector2(1543, 91)
+
+[node name="act1" type="Node2D" parent="." index="14" unique_id=1273748809]
+
+[node name="baba" parent="act1" index="0" unique_id=497620167 instance=ExtResource("6_l6w54")]
 position = Vector2(1048, 87)
 scale = Vector2(3, 3)
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="baba" index="1" unique_id=1745930246]
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/baba" index="1" unique_id=1745930246]
 sprite_frames = ExtResource("7_003ta")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
 
-[node name="ItemSpawnMarker" parent="." index="12" unique_id=38917824 instance=ExtResource("8_003ta")]
-position = Vector2(-568, 100)
-
-[node name="ItemSpawnMarker2" parent="." index="13" unique_id=377771976 instance=ExtResource("8_003ta")]
-position = Vector2(656, 93)
-
-[node name="ItemSpawnMarker3" parent="." index="14" unique_id=1334130564 instance=ExtResource("8_003ta")]
-position = Vector2(1543, 91)
+[node name="act2" type="Node2D" parent="." index="15" unique_id=797238414]
