@@ -1,36 +1,40 @@
 [gd_scene format=3 uid="uid://wg0irnxns8ke"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
+[ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/Piwnica.png" id="2_deb8y"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="3_qknife"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="4_qknife"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="4_h4b65"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="5_mwtp2"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_15t1x")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(1153, 0)
+position = Vector2(1202, 77)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(1, 0)
+position = Vector2(-193, 76)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
 position = Vector2(385, 14)
 
 [node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-position = Vector2(720, 4)
+position = Vector2(503, 4)
+texture = ExtResource("2_deb8y")
 
 [node name="hallway_0" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_qhy07")]
-position = Vector2(996, 0)
+position = Vector2(976, 80)
 door_id = &"0_basement"
 target_room = "hallway_0"
+texture = SubResource("ImageTexture_ypih2")
 
-[node name="Knife" parent="." index="4" unique_id=1763399931 instance=ExtResource("3_qknife")]
-position = Vector2(350, 0)
-custom_id = "chef_knife_pickup"
+[node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("4_h4b65")]
+position = Vector2(376, 84)
 quest_id = "chef_knife"
 quest_task_id = "find_knife"
 
-[node name="Sprite2D" type="Sprite2D" parent="Knife" index="1" unique_id=1402226240]
-modulate = Color(0.09019608, 0.85490197, 0, 1)
+[node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=1142695727]
+modulate = Color(0, 1, 0.5529412, 1)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("4_qknife")
+texture = ExtResource("5_mwtp2")

@@ -10,7 +10,7 @@ Chef: Can you track it down for me?
 * Not my problem. -> refused
 
 [accepted]
-!complete_task accept_job
+!complete_task find_knife
 Chef: Thank you! Check the basement storage room.
 !pause check_progress
 
