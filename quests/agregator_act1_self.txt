@@ -8,7 +8,7 @@ Protagonista: Staruszek już naprawił agregator!
 !outcome refused
 
 ?else
-Protagonista: Wydaje mi się, że ten agregator generuje prąd w całym pensjonacie. 
+Protagonista: Wydaje mi się, że ten agregat generuje prąd w całym pensjonacie. 
 
 Protagonista: Mógłbym spróbować go naprawić, ale zupełnie się na tym nie znam…
 Protagonista: Powinienem sam się za to zabierać…?

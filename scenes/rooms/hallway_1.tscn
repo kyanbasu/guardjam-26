@@ -5,8 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_vljrs"]
 [ext_resource type="Texture2D" uid="uid://dc3m50rsb7u62" path="res://textures/rooms/Piętro1_paralaxa.png" id="3_jk6qu"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_jk6qu"]
+[ext_resource type="Material" uid="uid://csq8xkivxw7tq" path="res://textures/unlit_material.tres" id="5_sxbq7"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_4wrjp"]
+[ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="9_0alv7"]
 [ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="9_sxbq7"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ayb3g"]
@@ -85,6 +87,7 @@ position = Vector2(379, 0)
 texture = ExtResource("3_jk6qu")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="11" unique_id=2093747385]
+material = ExtResource("5_sxbq7")
 position = Vector2(-148, -55)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_jk6qu")
@@ -115,6 +118,15 @@ post_behavior_fallback = 3
 rotation = -1.5707964
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("9_sxbq7")
+animation = &"Idle"
+
+[node name="Zona" parent="act1/InwalidaZiom" index="2" unique_id=1262081258 instance=ExtResource("6_7g2aq")]
+position = Vector2(-131, -117)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom/Zona" index="1" unique_id=910483535]
+position = Vector2(39, 72)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("9_0alv7")
 animation = &"Idle"
 
 [node name="act2" type="Node2D" parent="." index="17" unique_id=417705399]

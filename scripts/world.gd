@@ -2,6 +2,7 @@ class_name World
 extends Node2D
 
 enum ACTS {
+	PROLOGUE,
 	ACT1,
 	ACT2,
 	ACT3
@@ -52,7 +53,8 @@ func _ready() -> void:
 	_plan_item_spawns()
 	_update_tooltip()
 
-	await _load_room(starting_room, starting_door_id)
+	current_room_id = starting_room
+	await _next_act()
 	if Fader:
 		await Fader._fade_in()
 
@@ -192,7 +194,7 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 	room_container.add_child(new_room)
 
 	for i in range(len(ACTS)):
-		var act_node = new_room.get_node_or_null("act%s" % (i+1))
+		var act_node = new_room.get_node_or_null("act%s" % (i))
 		if act_node && current_act != i:
 			new_room.remove_child(act_node)
 			
@@ -413,3 +415,32 @@ func _spawn_pooled_item(
 	var parent := marker.get_parent()
 	item.position = marker.position
 	parent.add_child(item)
+
+func _next_act() -> void:
+	if _is_transitioning:
+		return
+
+	_is_transitioning = true
+	player.set_physics_process(false)
+
+	if Fader:
+		await Fader._fade_out("AKT %s" % (current_act + 1), 0.1)
+
+	current_act += 1
+
+	if current_act == ACTS.ACT3:
+		if Quests.get_outcome("agregator_act1_self") != "":
+			_toggle_light(false)
+	
+	await _load_room(current_room_id, "")
+
+	if Fader:
+		await Fader._fade_in()
+
+	player.set_physics_process(true)
+	_is_transitioning = false
+
+
+func _toggle_light(enabled: bool) -> void:
+	player._toggle_light(!enabled)
+	$CanvasModulate.visible = !enabled
