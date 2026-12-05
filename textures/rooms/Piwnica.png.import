@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dychqsiie877"
-path="res://.godot/imported/Piętro1.png-e1e9d2eab1cb6818a1bb4354d2b23649.ctex"
+uid="uid://cda0t80uk0g1w"
+path="res://.godot/imported/Piwnica.png-c3050e27c12c52777dcc97cf6133b2ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Piętro1.png"
-dest_files=["res://.godot/imported/Piętro1.png-e1e9d2eab1cb6818a1bb4354d2b23649.ctex"]
+source_file="res://textures/rooms/Piwnica.png"
+dest_files=["res://.godot/imported/Piwnica.png-c3050e27c12c52777dcc97cf6133b2ed.ctex"]
 
 [params]
 

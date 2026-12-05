@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cda0t80uk0g1w"
-path="res://.godot/imported/Piwnica.png-a6947f77ea9521d37dfe01b57394bb15.ctex"
+uid="uid://diu3k3dfoj883"
+path="res://.godot/imported/Kuchnia_Paralax.png-f9cdb946196d186dc479c2c2c5e3c9c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Piwnica.png"
-dest_files=["res://.godot/imported/Piwnica.png-a6947f77ea9521d37dfe01b57394bb15.ctex"]
+source_file="res://textures/rooms/Kuchnia_Paralax.png"
+dest_files=["res://.godot/imported/Kuchnia_Paralax.png-f9cdb946196d186dc479c2c2c5e3c9c5.ctex"]
 
 [params]
 

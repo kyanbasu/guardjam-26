@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2m30unklnxdh"
-path="res://.godot/imported/Parter.png-994ae846a0115479e7e58f5b303766a1.ctex"
+uid="uid://b0pfoiswx4l2h"
+path="res://.godot/imported/Piętro2.png-5cdb1e33bfb09691e03a1f610d9eaaa9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Parter.png"
-dest_files=["res://.godot/imported/Parter.png-994ae846a0115479e7e58f5b303766a1.ctex"]
+source_file="res://textures/rooms/Piętro2.png"
+dest_files=["res://.godot/imported/Piętro2.png-5cdb1e33bfb09691e03a1f610d9eaaa9.ctex"]
 
 [params]
 

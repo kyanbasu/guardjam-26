@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmy2wk6qhfuwk"
-path="res://.godot/imported/Kuchnia.png-6a47f533260526b12f263273893728f5.ctex"
+uid="uid://2m30unklnxdh"
+path="res://.godot/imported/Parter.png-922c23530f25e3ed9e6e3645edcf5770.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Kuchnia.png"
-dest_files=["res://.godot/imported/Kuchnia.png-6a47f533260526b12f263273893728f5.ctex"]
+source_file="res://textures/rooms/Parter.png"
+dest_files=["res://.godot/imported/Parter.png-922c23530f25e3ed9e6e3645edcf5770.ctex"]
 
 [params]
 

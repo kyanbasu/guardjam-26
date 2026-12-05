@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0r5o82hrhuw6"
-path="res://.godot/imported/Kibel.png-917ffafcf986afd4fecdcdb2de316ebd.ctex"
+uid="uid://du0nvu5hxgqqt"
+path="res://.godot/imported/Pokój2.png-7f605f0559574d4acdf88a203e146e17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Kibel.png"
-dest_files=["res://.godot/imported/Kibel.png-917ffafcf986afd4fecdcdb2de316ebd.ctex"]
+source_file="res://textures/rooms/Pokój2.png"
+dest_files=["res://.godot/imported/Pokój2.png-7f605f0559574d4acdf88a203e146e17.ctex"]
 
 [params]
 

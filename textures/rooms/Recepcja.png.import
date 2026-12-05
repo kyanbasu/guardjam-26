@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cshby6gv1mmt2"
-path="res://.godot/imported/Pokój1.png-75a41720911362d74643c11c238b4350.ctex"
+uid="uid://cx0krnxgex84p"
+path="res://.godot/imported/Recepcja.png-d0682878a78e84ba7ad0c619189c6417.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Pokój1.png"
-dest_files=["res://.godot/imported/Pokój1.png-75a41720911362d74643c11c238b4350.ctex"]
+source_file="res://textures/rooms/Recepcja.png"
+dest_files=["res://.godot/imported/Recepcja.png-d0682878a78e84ba7ad0c619189c6417.ctex"]
 
 [params]
 

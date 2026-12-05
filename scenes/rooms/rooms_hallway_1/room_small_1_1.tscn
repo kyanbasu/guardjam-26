@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b22f8tmwn58ys"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_qv4ap"]
-[ext_resource type="Texture2D" uid="uid://bitrctw6kviqy" path="res://textures/Pokó3.png" id="2_0xvxa"]
+[ext_resource type="Texture2D" uid="uid://bitrctw6kviqy" path="res://textures/rooms/Pokó3.png" id="2_0xvxa"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_wgwh4"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="4_2qmvd"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_uohq2"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_uohq2"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_7hxew"]
 
@@ -31,15 +31,17 @@ texture = ExtResource("4_uohq2")
 position = Vector2(0, 0)
 texture = SubResource("ImageTexture_7hxew")
 
-[node name="ItemSpawnMarker" parent="." index="5" unique_id=479711876 instance=ExtResource("4_2qmvd")]
-z_index = -20
-position = Vector2(-214, 77)
-
-[node name="ItemSpawnMarker2" parent="." index="6" unique_id=1203089802 instance=ExtResource("4_2qmvd")]
+[node name="ItemSpawnMarker2" parent="." index="5" unique_id=1203089802 instance=ExtResource("4_2qmvd")]
 position = Vector2(165, 51)
 
-[node name="ItemSpawnMarker3" parent="." index="7" unique_id=23761028 instance=ExtResource("4_2qmvd")]
+[node name="ItemSpawnMarker3" parent="." index="6" unique_id=23761028 instance=ExtResource("4_2qmvd")]
 position = Vector2(132, 123)
 
-[node name="ItemSpawnMarker4" parent="." index="8" unique_id=2057894323 instance=ExtResource("4_2qmvd")]
+[node name="ItemSpawnMarker4" parent="." index="7" unique_id=2057894323 instance=ExtResource("4_2qmvd")]
 position = Vector2(325, 83)
+
+[node name="spawn_hide" type="Node2D" parent="." index="8" unique_id=1997789180]
+z_index = -20
+position = Vector2(-214, 78)
+
+[node name="ItemSpawnMarker4" parent="spawn_hide" index="0" unique_id=1155977266 instance=ExtResource("4_2qmvd")]

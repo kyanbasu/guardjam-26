@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_x2xty"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_mnlo0"]
-[ext_resource type="Texture2D" uid="uid://b0pfoiswx4l2h" path="res://textures/Piętro2.png" id="2_tb4m0"]
-[ext_resource type="Texture2D" uid="uid://cu6cp4321pqyc" path="res://textures/Piętro2_paralaxa.png" id="4_ayb3g"]
-[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_ayb3g"]
+[ext_resource type="Texture2D" uid="uid://b0pfoiswx4l2h" path="res://textures/rooms/Piętro2.png" id="2_tb4m0"]
+[ext_resource type="Texture2D" uid="uid://cu6cp4321pqyc" path="res://textures/rooms/Piętro2_paralaxa.png" id="4_ayb3g"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_ayb3g"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_l6w54"]
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="7_003ta"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_003ta"]

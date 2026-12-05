@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://yhulsdil55cj"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_fy2c5"]
-[ext_resource type="Texture2D" uid="uid://dychqsiie877" path="res://textures/Piętro1.png" id="2_i6p1q"]
+[ext_resource type="Texture2D" uid="uid://dychqsiie877" path="res://textures/rooms/Piętro1.png" id="2_i6p1q"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_vljrs"]
-[ext_resource type="Texture2D" uid="uid://dc3m50rsb7u62" path="res://textures/Piętro1_paralaxa.png" id="3_jk6qu"]
-[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_jk6qu"]
+[ext_resource type="Texture2D" uid="uid://dc3m50rsb7u62" path="res://textures/rooms/Piętro1_paralaxa.png" id="3_jk6qu"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_jk6qu"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="7_4wrjp"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_4wrjp"]

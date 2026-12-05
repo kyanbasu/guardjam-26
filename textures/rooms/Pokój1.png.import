@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p3ces6xrsvbc"
-path="res://.godot/imported/drzwi.png-94eaedd8a4bf86df20a97147b8262367.ctex"
+uid="uid://cshby6gv1mmt2"
+path="res://.godot/imported/Pokój1.png-506696d77ce6ef4f240107d6e9a210e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/drzwi.png"
-dest_files=["res://.godot/imported/drzwi.png-94eaedd8a4bf86df20a97147b8262367.ctex"]
+source_file="res://textures/rooms/Pokój1.png"
+dest_files=["res://.godot/imported/Pokój1.png-506696d77ce6ef4f240107d6e9a210e5.ctex"]
 
 [params]
 

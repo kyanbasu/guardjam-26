@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cu6cp4321pqyc"
-path="res://.godot/imported/Piętro2_paralaxa.png-c9a89cca5752b443ad3fff2d5ac8527a.ctex"
+path="res://.godot/imported/Piętro2_paralaxa.png-a04e7f5ca3ea0d214124b7617221383d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Piętro2_paralaxa.png"
-dest_files=["res://.godot/imported/Piętro2_paralaxa.png-c9a89cca5752b443ad3fff2d5ac8527a.ctex"]
+source_file="res://textures/rooms/Piętro2_paralaxa.png"
+dest_files=["res://.godot/imported/Piętro2_paralaxa.png-a04e7f5ca3ea0d214124b7617221383d.ctex"]
 
 [params]
 

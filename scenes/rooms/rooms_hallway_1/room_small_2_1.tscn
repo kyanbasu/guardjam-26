@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bksey5lhkklpk"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_2uu1o"]
-[ext_resource type="Texture2D" uid="uid://du0nvu5hxgqqt" path="res://textures/Pokój2.png" id="2_7hxew"]
+[ext_resource type="Texture2D" uid="uid://du0nvu5hxgqqt" path="res://textures/rooms/Pokój2.png" id="2_7hxew"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_tjjqt"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_d3tt4"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_d3tt4"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="5_d3tt4"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ld8x5"]
@@ -44,6 +44,9 @@ position = Vector2(-349, 125)
 [node name="ItemSpawnMarker4" parent="." index="8" unique_id=1250761432 instance=ExtResource("5_d3tt4")]
 position = Vector2(30, 14)
 
-[node name="ItemSpawnMarker5" parent="." index="9" unique_id=13991489 instance=ExtResource("5_d3tt4")]
+[node name="spawn_hide" type="Node2D" parent="." index="9" unique_id=1717668450]
 z_index = -20
-position = Vector2(-151, 76)
+position = Vector2(-154, 78)
+
+[node name="ItemSpawnMarker4" parent="spawn_hide" index="0" unique_id=1751396591 instance=ExtResource("5_d3tt4")]
+position = Vector2(-3, 0)

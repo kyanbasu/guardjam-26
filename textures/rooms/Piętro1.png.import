@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc3m50rsb7u62"
-path="res://.godot/imported/Piętro1_paralaxa.png-237fee834d528f47837f20e44726acc3.ctex"
+uid="uid://dychqsiie877"
+path="res://.godot/imported/Piętro1.png-991263a0cf783790eaf1ec418f49201b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Piętro1_paralaxa.png"
-dest_files=["res://.godot/imported/Piętro1_paralaxa.png-237fee834d528f47837f20e44726acc3.ctex"]
+source_file="res://textures/rooms/Piętro1.png"
+dest_files=["res://.godot/imported/Piętro1.png-991263a0cf783790eaf1ec418f49201b.ctex"]
 
 [params]
 

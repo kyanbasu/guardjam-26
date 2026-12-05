@@ -3,12 +3,12 @@
 importer="aseprite_wizard.plugin.spriteframes"
 type="SpriteFrames"
 uid="uid://dtpxdu4h1wi8g"
-path="res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd265457907d9ab6.res"
+path="res://.godot/imported/Elevator_Sign.aseprite-c3373cff9bacb280b13087d206e21f2c.res"
 
 [deps]
 
-source_file="res://textures/Elevator_Sign.aseprite"
-dest_files=["res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd265457907d9ab6.res"]
+source_file="res://textures/rooms/Elevator_Sign.aseprite"
+dest_files=["res://.godot/imported/Elevator_Sign.aseprite-c3373cff9bacb280b13087d206e21f2c.res"]
 
 [params]
 

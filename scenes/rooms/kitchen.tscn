@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://n37d56la4jh1"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_3w07q"]
-[ext_resource type="Texture2D" uid="uid://cmy2wk6qhfuwk" path="res://textures/Kuchnia.png" id="2_2812u"]
+[ext_resource type="Texture2D" uid="uid://cmy2wk6qhfuwk" path="res://textures/rooms/Kuchnia.png" id="2_2812u"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_p7bu6"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_jtubd"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_jtubd"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_njvo0"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_v3qw3"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0pfoiswx4l2h"
-path="res://.godot/imported/Piętro2.png-6c043d20c6d7a3f1549fe4708f7127b5.ctex"
+uid="uid://c0r5o82hrhuw6"
+path="res://.godot/imported/Kible.png-ce101e7593b805b6f12b542ee903ff2a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Piętro2.png"
-dest_files=["res://.godot/imported/Piętro2.png-6c043d20c6d7a3f1549fe4708f7127b5.ctex"]
+source_file="res://textures/rooms/Kible.png"
+dest_files=["res://.godot/imported/Kible.png-ce101e7593b805b6f12b542ee903ff2a.ctex"]
 
 [params]
 

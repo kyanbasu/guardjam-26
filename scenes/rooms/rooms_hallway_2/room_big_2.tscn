@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dnasibymousdk"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_ykbre"]
-[ext_resource type="Texture2D" uid="uid://cshby6gv1mmt2" path="res://textures/Pokój1.png" id="2_iw34x"]
+[ext_resource type="Texture2D" uid="uid://cshby6gv1mmt2" path="res://textures/rooms/Pokój1.png" id="2_iw34x"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_jp6wd"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_1yxut"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_1yxut"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="5_xb6m8"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_y6jkg"]
@@ -11,7 +11,7 @@
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_ykbre")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(488, 74)
+position = Vector2(483, 81)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
 position = Vector2(-308, 74)
@@ -44,6 +44,9 @@ position = Vector2(281, 49)
 [node name="ItemSpawnMarker4" parent="." index="8" unique_id=1792056330 instance=ExtResource("5_xb6m8")]
 position = Vector2(161, 61)
 
-[node name="ItemSpawnMarker5" parent="." index="9" unique_id=214368105 instance=ExtResource("5_xb6m8")]
+[node name="spawn_hide" type="Node2D" parent="." index="9" unique_id=1836892986]
 z_index = -20
-position = Vector2(-186, 71)
+position = Vector2(-187, 78)
+
+[node name="ItemSpawnMarker4" parent="spawn_hide" index="0" unique_id=263581608 instance=ExtResource("5_xb6m8")]
+position = Vector2(-1, 0)

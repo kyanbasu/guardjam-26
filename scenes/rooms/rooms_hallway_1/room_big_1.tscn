@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_2xg4n"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_rrm56"]
-[ext_resource type="Texture2D" uid="uid://cshby6gv1mmt2" path="res://textures/Pokój1.png" id="2_y6jkg"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_amjr8"]
+[ext_resource type="Texture2D" uid="uid://cshby6gv1mmt2" path="res://textures/rooms/Pokój1.png" id="2_y6jkg"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_amjr8"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="5_amjr8"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_v3qw3"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://curj4kgwugww7"
-path="res://.godot/imported/Korytarz.png-125bc94deccd423acaceec08e55fc274.ctex"
+uid="uid://p3ces6xrsvbc"
+path="res://.godot/imported/drzwi.png-15c64ae19eed4ffe744c0c7c5797a6ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/Korytarz.png"
-dest_files=["res://.godot/imported/Korytarz.png-125bc94deccd423acaceec08e55fc274.ctex"]
+source_file="res://textures/rooms/drzwi.png"
+dest_files=["res://.godot/imported/drzwi.png-15c64ae19eed4ffe744c0c7c5797a6ae.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="aseprite_wizard.plugin.static-texture"
 type="PortableCompressedTexture2D"
 uid="uid://be1inla0vsudy"
-path="res://.godot/imported/Drzwi_tył.aseprite-5691d9d910321dff16eeabc3b9e35801.res"
+path="res://.godot/imported/Drzwi_tył.aseprite-afb44222d84e7115d2cb6f0cdf96e7bc.res"
 
 [deps]
 
-source_file="res://textures/Drzwi_tył.aseprite"
-dest_files=["res://.godot/imported/Drzwi_tył.aseprite-5691d9d910321dff16eeabc3b9e35801.res"]
+source_file="res://textures/rooms/Drzwi_tył.aseprite"
+dest_files=["res://.godot/imported/Drzwi_tył.aseprite-afb44222d84e7115d2cb6f0cdf96e7bc.res"]
 
 [params]
 

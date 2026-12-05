@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_700e1"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
-[ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/Parter.png" id="2_55vq1"]
+[ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/rooms/Parter.png" id="2_55vq1"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="5_afbdc"]
 [ext_resource type="SpriteFrames" uid="uid://nn7ircs6wppm" path="res://textures/NPC/Babcia.aseprite" id="6_3gdca"]
-[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="6_55vq1"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="6_55vq1"]
 [ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="7_y4h1y"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="8_kjfvn"]
 [ext_resource type="Texture2D" uid="uid://bhlcwki7pmuj" path="res://textures/square.jpg" id="9_y4h1y"]

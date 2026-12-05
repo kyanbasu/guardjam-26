@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_ui8dl"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_bc67a"]
-[ext_resource type="Texture2D" uid="uid://bitrctw6kviqy" path="res://textures/Pokó3.png" id="2_hc2se"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_0kxq3"]
+[ext_resource type="Texture2D" uid="uid://bitrctw6kviqy" path="res://textures/rooms/Pokó3.png" id="2_hc2se"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_0kxq3"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="4_c3lpw"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_2qmvd"]
@@ -22,7 +22,7 @@ texture = ExtResource("2_hc2se")
 flip_h = true
 
 [node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_bc67a")]
-position = Vector2(-217, 0)
+position = Vector2(-216, 24)
 door_type = 1
 door_id = &"room_small_1_2"
 target_room = "hallway_2"

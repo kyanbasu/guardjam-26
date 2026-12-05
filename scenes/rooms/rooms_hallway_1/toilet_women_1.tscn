@@ -2,20 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_ukwnk"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_634ga"]
-[ext_resource type="Texture2D" uid="uid://bgw7nuplmxkuh" path="res://textures/Kible.png" id="2_pwift"]
-[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_1u58m"]
+[ext_resource type="Texture2D" uid="uid://c0r5o82hrhuw6" path="res://textures/rooms/Kible.png" id="2_pwift"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_1u58m"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_2vlw3"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_s08le"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_8fkmt"]
 
-[node name="Room2" unique_id=1607314868 instance=ExtResource("1_ukwnk")]
+[node name="Room4" unique_id=1607314868 instance=ExtResource("1_ukwnk")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(457, 83)
+position = Vector2(463, 83)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-384, 83)
+position = Vector2(-384, 87)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
 position = Vector2(1, 0)

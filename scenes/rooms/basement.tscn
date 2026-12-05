@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://wg0irnxns8ke"]
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
-[ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/Piwnica.png" id="2_deb8y"]
+[ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/rooms/Piwnica.png" id="2_deb8y"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="4_h4b65"]
-[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_h4b65"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_h4b65"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_mwtp2"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
