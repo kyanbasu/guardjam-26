@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://k37jtdk56y2j"]
+
+[ext_resource type="Script" uid="uid://u6rpig1jcr5e" path="res://scenes/morale_bar.gd" id="1_o6t5j"]
+
+[node name="MoraleBar" type="Node2D" unique_id=364867621]
+script = ExtResource("1_o6t5j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1244886060]
+offset_left = -84.0
+offset_top = 107.0
+offset_right = -44.0
+offset_bottom = 475.0
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="GainBar" type="Line2D" parent="." unique_id=1753121874]
+points = PackedVector2Array(-64, 463, -64, 118)
+width = 16.0
+default_color = Color(0.89, 0.6675, 0, 1)
+
+[node name="MoraleBar" type="Line2D" parent="." unique_id=673732125]
+points = PackedVector2Array(-64, 463, -64, 118)
+width = 16.0
+default_color = Color(0.20999998, 0.40749997, 1, 1)

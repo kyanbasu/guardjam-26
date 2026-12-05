@@ -10,6 +10,7 @@ var music3 : AudioInstance
 func _ready() -> void:
 	AudioManager.initialize()
 	reset_music()
+	music1.finished.connect(reset_music)
 
 func reset_music():
 	for audio_chanel in AudioManager.audio_instances:

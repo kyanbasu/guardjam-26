@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1uuj2vf4mgm5"]
+
+[ext_resource type="Script" uid="uid://cs8ttv2wjpdf" path="res://scenes/morale_pop_up.gd" id="1_vnkqx"]
+
+[node name="MoralePopUp" type="Node2D" unique_id=582981487]
+script = ExtResource("1_vnkqx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1398370366]
