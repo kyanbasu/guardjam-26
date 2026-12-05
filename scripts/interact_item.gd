@@ -5,7 +5,8 @@ enum ItemType {
 	QUEST,
 	FOOD_SHORT_TERM,
 	FOOD,
-	WATER
+	WATER,
+	CHOCOLAT
 }
 
 static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda"]
