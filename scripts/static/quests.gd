@@ -30,16 +30,32 @@ extends RefCounted
 #   ?if_flag flag_name -> node_id
 #   ?if_not_flag flag_name -> node_id
 #   ?if_task task_id if_not_task other_task -> node_id   Multiple conditions must all pass
+#   ?else_if_task other_task -> node_id
+#   ?else -> node_id
 #
-# Conditional lines and blocks:
+# Conditional lines and blocks (if / else-if / else):
 #   ?if_task task_id | Speaker: text                Show this line only when the condition passes
 #   ?if_task task_id                                Start a conditional block
 #   Speaker: text
-#   * Choice text -> node_id
+#   ?else_if_task other_task
+#   Speaker: text
+#   ?else
+#   Speaker: text
 #   ?endif                                          End the conditional block
+#
+# Conditional choices are the conditional-response mechanism. All visible
+# choices are listed; use additions or opposed conditions to build if/else sets:
+#   * What about the Chef? -> about_chef if_outcome chef_knife:refused
+#   * I already found it. -> turn_in if_task find_candy
 #
 # Supported condition keywords: if_task, if_not_task, if_outcome, if_not_outcome,
 # if_flag, if_not_flag.
+#
+# Cross-quest references: any condition value can be prefixed with another
+# quest's id, e.g. if_outcome chef_knife:helped_chef. Without a prefix the
+# condition reads the quest that owns the dialog/task.
+#   ?if_outcome chef_knife:helped_chef -> special_node
+#   @task give_candy | ... | if_outcome chef_knife:helped_chef
 
 # --- Data Models ---
 
@@ -286,19 +302,20 @@ static func _conditions_pass(quest_id: String, conditions: Array) -> bool:
 static func _condition_passes(quest_id: String, condition: Dictionary) -> bool:
 	var type: String = condition.get("type", "")
 	var value: String = condition.get("value", "")
+	var target_quest: String = condition.get("quest", quest_id)
 	match type:
 		"task":
-			return is_task_done(quest_id, value)
+			return is_task_done(target_quest, value)
 		"not_task":
-			return not is_task_done(quest_id, value)
+			return not is_task_done(target_quest, value)
 		"outcome":
-			return get_outcome(quest_id) == value
+			return get_outcome(target_quest) == value
 		"not_outcome":
-			return get_outcome(quest_id) != value
+			return get_outcome(target_quest) != value
 		"flag":
-			return has_flag(quest_id, value)
+			return has_flag(target_quest, value)
 		"not_flag":
-			return not has_flag(quest_id, value)
+			return not has_flag(target_quest, value)
 	return false
 
 # --- Save / Load Serialization ---
@@ -371,25 +388,42 @@ static func _parse_node_line(node: DialogNode, raw_line: String, condition_stack
 
 	# Conditional jump to another node.
 	if raw_line.begins_with("?") and "->" in raw_line:
-		var flow := raw_line.trim_prefix("?")
+		var flow := raw_line.trim_prefix("?").strip_edges()
 		var parts := flow.split("->", false, 1)
 		if parts.size() == 2:
-			var conditions := _parse_condition_tokens(parts[0])
+			var left := parts[0].strip_edges()
+			var target := parts[1].strip_edges()
+			var base_conditions := _collect_conditions(condition_stack)
+			if left == "else":
+				node.conditions.append({
+					"conditions": base_conditions,
+					"target": target
+				})
+				return
+			var condition_text := left
+			if condition_text.begins_with("else_"):
+				condition_text = condition_text.trim_prefix("else_")
+			var conditions := _parse_condition_tokens(condition_text)
 			if conditions.is_empty():
 				push_warning("Conditional jump has no valid conditions: %s" % raw_line)
 				return
 			node.conditions.append({
-				"conditions": _combine_conditions(_collect_conditions(condition_stack), conditions),
-				"target": parts[1].strip_edges()
+				"conditions": _combine_conditions(base_conditions, conditions),
+				"target": target
 			})
 		return
 
-	# Single conditional line.
+	# Single conditional line. else/else_if need a block because they must
+	# remember the preceding branch conditions.
 	if raw_line.begins_with("?") and "|" in raw_line:
-		var flow := raw_line.trim_prefix("?")
+		var flow := raw_line.trim_prefix("?").strip_edges()
 		var parts := flow.split("|", false, 1)
 		if parts.size() == 2:
-			var conditions := _parse_condition_tokens(parts[0])
+			var left := parts[0].strip_edges()
+			if left == "else" or left.begins_with("else_if_"):
+				push_warning("Use an ?else / ?else_if block for conditional lines: %s" % raw_line)
+				return
+			var conditions := _parse_condition_tokens(left)
 			if conditions.is_empty():
 				push_warning("Conditional line has no valid conditions: %s" % raw_line)
 				return
@@ -399,13 +433,30 @@ static func _parse_node_line(node: DialogNode, raw_line: String, condition_stack
 				node.lines.append(line)
 		return
 
-	# Start of a conditional block.
+	# Start or continue a conditional block.
 	if raw_line.begins_with("?"):
-		var conditions := _parse_condition_tokens(raw_line.trim_prefix("?"))
+		var flow := raw_line.trim_prefix("?").strip_edges()
+		if flow == "else":
+			_apply_else_branch(condition_stack)
+			return
+
+		var is_else_if := flow.begins_with("else_if_")
+		var condition_text := flow
+		if is_else_if:
+			condition_text = flow.trim_prefix("else_")
+		var conditions := _parse_condition_tokens(condition_text)
 		if conditions.is_empty():
 			push_warning("Condition block has no valid conditions: %s" % raw_line)
+			return
+
+		if is_else_if:
+			_apply_else_if_branch(condition_stack, conditions)
 		else:
-			condition_stack.append(conditions)
+			condition_stack.append({
+				"current": conditions,
+				"previous": [],
+				"last_raw": conditions
+			})
 		return
 
 	if raw_line.begins_with("* "):
@@ -474,16 +525,80 @@ static func _parse_condition_tokens(text: String) -> Array[Dictionary]:
 			i += 1
 			continue
 
-		conditions.append({ "type": type, "value": value })
+		var condition := { "type": type, "value": value }
+		# A "quest_id:value" prefix lets a condition reference another quest.
+		var sep := value.find(":")
+		if sep > 0:
+			condition["quest"] = value.substr(0, sep)
+			condition["value"] = value.substr(sep + 1)
+		conditions.append(condition)
 		i += 2
 	return conditions
 
 static func _collect_conditions(condition_stack: Array) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for group: Array in condition_stack:
+	for frame in condition_stack:
+		var current: Array = frame.get("current", [])
+		for condition: Dictionary in current:
+			result.append(condition)
+	return result
+
+# --- Conditional block branches (if / else-if / else) ---
+
+static func _apply_else_if_branch(condition_stack: Array, conditions: Array[Dictionary]) -> void:
+	if condition_stack.is_empty():
+		push_warning("Found ?else_if without an open condition block.")
+		return
+	var frame: Dictionary = condition_stack.back()
+	var last_raw: Array = frame.get("last_raw", [])
+	if not last_raw.is_empty():
+		frame["previous"].append(last_raw)
+	frame["last_raw"] = conditions
+	var negated := _negate_conditions(_flatten_condition_groups(frame["previous"]))
+	frame["current"] = _combine_conditions(negated, conditions)
+
+static func _apply_else_branch(condition_stack: Array) -> void:
+	if condition_stack.is_empty():
+		push_warning("Found ?else without an open condition block.")
+		return
+	var frame: Dictionary = condition_stack.back()
+	var last_raw: Array = frame.get("last_raw", [])
+	if last_raw.is_empty():
+		push_warning("Found a second ?else in the same condition block.")
+		return
+	frame["previous"].append(last_raw)
+	frame["last_raw"] = []
+	frame["current"] = _negate_conditions(_flatten_condition_groups(frame["previous"]))
+
+static func _flatten_condition_groups(groups: Array) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for group in groups:
 		for condition: Dictionary in group:
 			result.append(condition)
 	return result
+
+static func _negate_conditions(conditions: Array[Dictionary]) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for condition in conditions:
+		result.append(_negate_condition(condition))
+	return result
+
+static func _negate_condition(condition: Dictionary) -> Dictionary:
+	var negated := condition.duplicate()
+	match negated.get("type", ""):
+		"task":
+			negated["type"] = "not_task"
+		"not_task":
+			negated["type"] = "task"
+		"outcome":
+			negated["type"] = "not_outcome"
+		"not_outcome":
+			negated["type"] = "outcome"
+		"flag":
+			negated["type"] = "not_flag"
+		"not_flag":
+			negated["type"] = "flag"
+	return negated
 
 static func _combine_conditions(base: Array[Dictionary], extra: Array[Dictionary]) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

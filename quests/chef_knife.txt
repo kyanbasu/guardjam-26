@@ -9,8 +9,7 @@
 Chef: Someone locked my good prep knife in the basement and lost the key!
 ?if_task find_knife
 Chef: Wait... is that my knife sticking out of your bag?
-?endif
-?if_not_task find_knife
+?else
 Chef: Can you track it down for me?
 ?endif
 * I'll look for it. -> accepted if_not_task find_knife
@@ -50,12 +49,14 @@ Chef: Through the basement door in the hallway. Can't miss it.
 
 [turn_in]
 Chef: You found it! Lifesaver. Here, take a spare pantry key.
+Chef: And tell the kid downstairs I left a candy for him.
 !complete_task accept_job
 !complete_task return_knife
 !outcome helped_chef
 
 [early_turn_in]
 Chef: You found it before I even asked? Even better!
+Chef: Here, take a spare pantry key. The kid downstairs already got his candy.
 !complete_task accept_job
 !complete_task give_knife
 !outcome helped_chef
