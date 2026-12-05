@@ -30,7 +30,6 @@ texture = ExtResource("1_v3qw3")
 
 [node name="bg lol2" type="Sprite2D" parent="Background" unique_id=675384034]
 modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
-z_index = 12
 position = Vector2(492, 4)
 scale = Vector2(3, 3)
 texture = ExtResource("1_v3qw3")

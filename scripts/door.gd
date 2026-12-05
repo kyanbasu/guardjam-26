@@ -14,8 +14,7 @@ enum DoorType {
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-const ANIMATED_TEXTURE_ENTER : SpriteFrames = preload("uid://bmhxrx1pck7vd")
-const ANIMATED_TEXTURE_EXIT : SpriteFrames= preload("uid://cfl8616c5ajx1")
+
 
 
 @onready var spawn_point: Marker2D = $SpawnPoint
@@ -37,6 +36,7 @@ func _ready() -> void:
 		sprite_2d.texture = texture
 		sprite_2d.scale *= old_size / texture.get_size()
 	animated_sprite_2d.hide()
+	#animated_sprite_2d.play("ENTER")
 		
 		
 
@@ -51,12 +51,10 @@ func _on_body_entered(body: Node2D) -> void:
 		world.select_door(self)
 		
 	if door_type == DoorType.ENTER:
-		animated_sprite_2d.sprite_frames = ANIMATED_TEXTURE_ENTER
+		animated_sprite_2d.play("ENTER")
 	if door_type == DoorType.EXIT:
-		animated_sprite_2d.sprite_frames = ANIMATED_TEXTURE_EXIT
-	if 	animated_sprite_2d.sprite_frames != null:
-		animated_sprite_2d.play()
-		animated_sprite_2d.show()
+		animated_sprite_2d.play("EXIT")
+	animated_sprite_2d.show()
 
 func _on_body_exited(body: Node2D) -> void:
 	if body is not Player:
@@ -65,3 +63,4 @@ func _on_body_exited(body: Node2D) -> void:
 	if world:
 		world.deselect_door(self)
 	animated_sprite_2d.hide()
+	

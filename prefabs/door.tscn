@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bin27jwmc1sph" path="res://scripts/door.gd" id="1_qfj2i"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_gx6vt"]
-[ext_resource type="SpriteFrames" uid="uid://cfl8616c5ajx1" path="res://textures/S_key.aseprite" id="3_gx6vt"]
+[ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="3_gx6vt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71636"]
 size = Vector2(117, 203)
@@ -27,4 +27,4 @@ position = Vector2(-1, 0)
 position = Vector2(1, -181)
 scale = Vector2(4, 4)
 sprite_frames = ExtResource("3_gx6vt")
-autoplay = "default"
+animation = &"ENTER"
