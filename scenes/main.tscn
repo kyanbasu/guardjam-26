@@ -195,6 +195,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1983488100]
+modulate = Color(0, 0, 0, 1)
 z_index = -100
 position = Vector2(226, 192)
 scale = Vector2(153.63757, 317.33734)
