@@ -1,13 +1,48 @@
 @title Missing Candy
 @task accept_job | Talk to the kid
-@task find_candy | Search the first floor for the candy
-@task return_candy | Bring the candy back to the kid
+@task find_candy | Search the first floor for the candy | if_not_flag found_candy_early if_not_flag knows_candy if_not_outcome chef_knife:helped_chef
+@task find_red_candy | Look for the red candy near the hallway doors | if_not_flag found_candy_early if_flag knows_candy if_not_outcome chef_knife:helped_chef
+@task return_candy | Bring the candy back to the kid | if_not_flag found_candy_early if_not_outcome chef_knife:helped_chef
+@task give_candy | Give the kid the candy you already found | if_flag found_candy_early if_not_outcome chef_knife:helped_chef
 
 [start]
+?if_outcome chef_knife:helped_chef
+Kid: The Chef already gave me a candy!
+Kid: You don't need to find mine.
+?else_if_outcome chef_knife:refused
 Kid: I lost my candy on first floor!
+Kid: Can you find it for me? I already tried the Chef...
+?else
+Kid: I lost my candy on first floor!
+?if_task find_candy
+Kid: Wait... is that my candy in your pocket?
+?else
 Kid: Can you find it for me?
-* I'll look for it. -> accepted
+?endif
+?endif
+
+?if_outcome chef_knife:helped_chef
+* Good, then I'll leave you be. -> chef_gave_candy
+?else
+* I'll look for it. -> accepted if_not_task find_candy
+* I already found it. -> early_turn_in if_task find_candy if_not_task accept_job
+* What about the Chef? -> about_chef if_outcome chef_knife:refused
+* What kind of candy was it? -> what_kind
 * Not my problem. -> refused
+?endif
+
+[about_chef]
+Kid: If you'd helped the Chef, he would have given me a candy.
+Kid: Then you wouldn't need to find this one for me.
+* Fine, I'll find your candy. -> accepted
+* Not my problem. -> refused
+
+[what_kind]
+!set_flag knows_candy
+Kid: The red one! Wrapped in shiny paper. It's my favourite.
+* Okay, I'll find it. -> accepted if_not_task find_candy
+* I already have it, actually. -> early_turn_in if_task find_candy if_not_task accept_job
+* Still not my problem. -> refused
 
 [accepted]
 !complete_task accept_job
@@ -19,14 +54,33 @@ Kid: Aw hell nah.
 !outcome refused
 
 [check_progress]
+?if_outcome chef_knife:helped_chef -> chef_gave_candy
 ?if_task find_candy -> turn_in
 Kid: Any luck on the first floor yet?
 * Still looking. -> wait_more
+* Where should I look? -> hint
+
+[hint]
+Kid: I dropped it somewhere in the hallway, near the doors.
+!pause check_progress
 
 [wait_more]
 !pause check_progress
 
 [turn_in]
 Kid: You found it! Lifesaver.
+!complete_task accept_job
 !complete_task return_candy
 !outcome helped_kid
+
+[early_turn_in]
+Kid: You found it before I even asked? You're the best!
+!complete_task accept_job
+!complete_task give_candy
+!outcome helped_kid
+
+[chef_gave_candy]
+!complete_task accept_job
+Kid: The Chef already gave me a candy, so you don't need to find mine.
+Kid: Thanks anyway!
+!outcome chef_gave_candy

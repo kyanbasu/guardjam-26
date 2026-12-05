@@ -1,16 +1,32 @@
 @title Missing Kitchen Knife
 @task accept_job | Talk to the Chef
-@task find_knife | Search the Basement storage room for the knife
-@task return_knife | Bring the knife back to the Chef
+@task find_knife | Search the Basement storage room for the knife | if_not_flag found_knife_early if_not_flag knows_basement
+@task find_knife_key | Grab the key from the hook and search the Basement | if_not_flag found_knife_early if_flag knows_basement
+@task return_knife | Bring the knife back to the Chef | if_not_flag found_knife_early
+@task give_knife | Give the Chef the knife you already found | if_flag found_knife_early
 
 [start]
 Chef: Someone locked my good prep knife in the basement and lost the key!
+?if_task find_knife
+Chef: Wait... is that my knife sticking out of your bag?
+?else
 Chef: Can you track it down for me?
-* I'll look for it. -> accepted
+?endif
+* I'll look for it. -> accepted if_not_task find_knife
+* I already found your knife. -> early_turn_in if_task find_knife if_not_task accept_job
+* Why can't you get it yourself? -> why_me
 * Not my problem. -> refused
 
+[why_me]
+!set_flag knows_basement
+Chef: The basement key is on the hook, but I've got a stew on the stove.
+Chef: If I leave now, the whole kitchen burns down.
+* Fair enough, I'll go. -> accepted if_not_task find_knife
+* I already found it, actually. -> early_turn_in if_task find_knife if_not_task accept_job
+* Still not my problem. -> refused
+
 [accepted]
-!complete_task find_knife
+!complete_task accept_job
 Chef: Thank you! Check the basement storage room.
 !pause check_progress
 
@@ -22,11 +38,25 @@ Chef: Fine, I'll chop vegetables with a spoon then.
 ?if_task find_knife -> turn_in
 Chef: Any luck in the basement yet?
 * Still looking. -> wait_more
+* Where was the basement again? -> directions
+
+[directions]
+Chef: Through the basement door in the hallway. Can't miss it.
+!pause check_progress
 
 [wait_more]
 !pause check_progress
 
 [turn_in]
 Chef: You found it! Lifesaver. Here, take a spare pantry key.
+Chef: And tell the kid downstairs I left a candy for him.
+!complete_task accept_job
 !complete_task return_knife
+!outcome helped_chef
+
+[early_turn_in]
+Chef: You found it before I even asked? Even better!
+Chef: Here, take a spare pantry key. The kid downstairs already got his candy.
+!complete_task accept_job
+!complete_task give_knife
 !outcome helped_chef

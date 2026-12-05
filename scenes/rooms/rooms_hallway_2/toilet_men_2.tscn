@@ -3,25 +3,32 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_kxa5p"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_02vf7"]
 [ext_resource type="Texture2D" uid="uid://bgw7nuplmxkuh" path="res://textures/Kible.png" id="2_va0ni"]
+[ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_dhuhk"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_8fkmt"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_xspip"]
 
 [node name="Room2" unique_id=1607314868 instance=ExtResource("1_kxa5p")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(722, 0)
+position = Vector2(728, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-115, 0)
+position = Vector2(-113, 0)
 
 [node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
-position = Vector2(139, 0)
-
-[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-position = Vector2(272, -76)
+position = Vector2(342, -77)
 texture = ExtResource("2_va0ni")
-flip_h = true
 
 [node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_02vf7")]
-position = Vector2(473, 0)
+position = Vector2(473, 14)
 door_type = 1
 door_id = &"toilet_men_2"
 target_room = "hallway_2"
+texture = ExtResource("4_dhuhk")
+
+[node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("5_8fkmt")]
+position = Vector2(142, 0)
+
+[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+texture = SubResource("ImageTexture_xspip")

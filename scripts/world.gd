@@ -5,6 +5,8 @@ extends Node2D
 @export var starting_door_id: StringName = &"default"
 @export var tooltip: Label
 @export var dialogue_box: DialogueBox
+@export var popup_spawn: Control
+@export var popup : PackedScene
 
 @onready var room_container: Node2D = $RoomContainer
 @onready var player: CharacterBody2D = $Player
@@ -81,6 +83,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		var required_action := selected_interactable.get_required_action()
 		if event.is_action_pressed(required_action):
 			get_viewport().set_input_as_handled()
+			if selected_interactable is InteractItem:
+				var popup_inst = popup.instantiate()
+				popup_spawn.add_child(popup_inst)
+				if selected_interactable.item_type == InteractItem.ItemType.QUEST:
+					popup_inst.start("Podniesiono %s" % selected_interactable.quest_item_name)
+				else:
+					popup_inst.start("Podniesiono %d %s" % [selected_interactable.item_amount, InteractItem.item_tr[selected_interactable.item_type]])
 			selected_interactable.interact()
 			_update_tooltip()
 			return

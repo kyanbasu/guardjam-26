@@ -5,14 +5,24 @@ enum ItemType {
 	QUEST,
 	FOOD_SHORT_TERM,
 	FOOD,
-	WATER
+	WATER,
+	CHOCOLAT
 }
+
+static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda"]
 
 @export var item_type: ItemType = ItemType.QUEST
 @export var item_amount: int = 1
 
 @export var quest_id: String = ""
 @export var quest_task_id: String = ""
+@export var quest_item_name: String = ""
+# Optional branch replacement task completed by the same pickup.
+@export var extra_quest_task_id: String = ""
+# Optional flag set by the pickup. With set_flag_if_not_started, it only fires
+# when the item is collected before the quest has been started.
+@export var set_flag: String = ""
+@export var set_flag_if_not_started: bool = false
 
 func interact() -> void:
 	if item_type == ItemType.QUEST:
@@ -20,6 +30,10 @@ func interact() -> void:
 			push_warning("Quest item '%s' is missing quest_id or quest_task_id." % name)
 			return
 		Quests.complete_task(quest_id, quest_task_id)
+		if not extra_quest_task_id.is_empty():
+			Quests.complete_task(quest_id, extra_quest_task_id)
+		if not set_flag.is_empty() and (not set_flag_if_not_started or not Quests.is_started(quest_id)):
+			Quests.set_flag(quest_id, set_flag)
 	else:
 		Inventory.add_item(item_type, item_amount)
 

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bettegwlrtuo8"]
+
+[ext_resource type="Script" uid="uid://bo7har25cph4v" path="res://scripts/ui/item_popup.gd" id="1_42o7w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_en2mw"]
+font_size = 20
+
+[node name="Label" type="Label" unique_id=1081664021]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_en2mw")
+script = ExtResource("1_42o7w")
