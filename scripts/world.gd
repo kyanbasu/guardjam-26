@@ -22,6 +22,7 @@ enum ACTS {
 
 @onready var room_container: Node2D = $RoomContainer
 @onready var player: CharacterBody2D = $Player
+@onready var camera_2d: Camera2D = $Player/Camera2D
 
 var selected_door: Door = null
 var selected_interactable: Interactable = null
@@ -36,6 +37,7 @@ var _item_spawn_plan: Dictionary[String, Array] = {}
 const ROOMS_DIR := "res://scenes/rooms"
 const DEFAULT_ITEM_POOL_PATH := "res://resources/item_pool.tres"
 const ITEM_SCENE: PackedScene = preload("res://prefabs/item.tscn")
+const DRAGON_ROAR = preload("uid://c0c2w356bk4dg")
 
 func _ready() -> void:
 	add_to_group(&"world")
@@ -53,6 +55,21 @@ func _ready() -> void:
 	await _load_room(starting_room, starting_door_id)
 	if Fader:
 		await Fader._fade_in()
+
+	cutscene()
+
+func cutscene():
+	player.set_physics_process(false)
+	camera_2d.global_position.x = -1500.0
+	await get_tree().create_timer(2.0).timeout
+	var camera_pan_tween = create_tween()
+	camera_pan_tween.tween_property(camera_2d, "global_position", Vector2(player.global_position.x, camera_2d.global_position.y), 4.0)\
+	.set_trans(Tween.TRANS_CIRC)\
+	.set_ease(Tween.EASE_OUT)
+	
+	AudioManager.play(load("DRAGON_ROAR"))
+	await camera_pan_tween.finished
+	player.set_physics_process(true)
 
 func _index_rooms(dir_path: String) -> void:
 	var dir := DirAccess.open(dir_path)
