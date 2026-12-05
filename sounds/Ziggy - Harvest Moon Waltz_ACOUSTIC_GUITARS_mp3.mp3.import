@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://drjuqrewo348l"
+path="res://.godot/imported/Ziggy - Harvest Moon Waltz_ACOUSTIC_GUITARS_mp3.mp3-7f9db89cb9c53df55620f6a444e9f01f.mp3str"
+
+[deps]
+
+source_file="res://sounds/Ziggy - Harvest Moon Waltz_ACOUSTIC_GUITARS_mp3.mp3"
+dest_files=["res://.godot/imported/Ziggy - Harvest Moon Waltz_ACOUSTIC_GUITARS_mp3.mp3-7f9db89cb9c53df55620f6a444e9f01f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

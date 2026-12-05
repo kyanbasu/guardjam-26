@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Fader="*uid://cumvnjdbvj1g7"
 QuestEvents="*res://autoloads/quest_events.gd"
+AudioManager="*uid://37q8ltyobitc"
 
 [display]
 
@@ -29,7 +30,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg")
+enabled=PackedStringArray("res://addons/AsepriteWizard/plugin.cfg", "res://addons/brosnpros-audio-master/plugin.cfg")
 
 [input]
 
