@@ -2,11 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_ukwnk"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_634ga"]
+[ext_resource type="Texture2D" uid="uid://bgw7nuplmxkuh" path="res://textures/Kible.png" id="2_pwift"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_ukwnk")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(527, 0)
+position = Vector2(595, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
 position = Vector2(-2, -1)
@@ -15,10 +16,11 @@ position = Vector2(-2, -1)
 position = Vector2(139, 0)
 
 [node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
-position = Vector2(341, 0)
+position = Vector2(320, -18)
+texture = ExtResource("2_pwift")
 
 [node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_634ga")]
-position = Vector2(135, 0)
+position = Vector2(132, 14)
 door_type = 1
 door_id = &"toilet_women_1"
 target_room = "hallway_1"
