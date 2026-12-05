@@ -140,7 +140,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build unzip curl \
-            libx11-dev libxcursor-dev libxi-dev libgl1-mesa-dev libfontconfig1-dev
+            libx11-dev libxext-dev libxcursor-dev libxi-dev libxrandr-dev \
+            libgl1-mesa-dev libfontconfig1-dev
 
       - name: Build Aseprite from source
         if: steps.cache.outputs.cache-hit != 'true'
@@ -228,7 +229,7 @@ jobs:
 
       - name: Install Aseprite runtime libraries
         run: |
-          pkgs="libx11-6 libxcursor1 libxi6 libgl1 libfontconfig1"
+          pkgs="libx11-6 libxext6 libxcursor1 libxi6 libxrandr2 libgl1 libfontconfig1"
           if [ "$CXX_STDLIB" = "libc++" ]; then pkgs="$pkgs libc++1 libc++abi1"; fi
           sudo apt-get update
           sudo apt-get install -y $pkgs
