@@ -1,24 +1,25 @@
 [gd_scene format=3 uid="uid://chg2ekk1f35es"]
 
-[ext_resource type="Script" uid="uid://r0d0hnh4v20r" path="res://prefabs/placed_chest.gd" id="1_o6717"]
+[ext_resource type="Script" uid="uid://r0d0hnh4v20r" path="res://scripts/placed_chest.gd" id="1_o6717"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_11qmy"]
-[ext_resource type="Texture2D" uid="uid://cs8py53xv1e3p" path="res://textures/Items/Konserwa.png" id="2_va5fk"]
-[ext_resource type="Texture2D" uid="uid://j3wdxg7q3j32" path="res://textures/Items/Butelka.png" id="3_rvymg"]
-[ext_resource type="Texture2D" uid="uid://btcbxexo3oh25" path="res://textures/Items/Świeże.png" id="4_hwsp2"]
-[ext_resource type="Texture2D" uid="uid://btxhgiib5k1ae" path="res://textures/Items/Czekolada.png" id="5_it7h6"]
-[ext_resource type="Texture2D" uid="uid://chej4b5vy13c8" path="res://textures/Items/Gitara.png" id="6_rvymg"]
+[ext_resource type="Texture2D" uid="uid://bh2a8ngocejhn" path="res://textures/MenuWyboru/Konserwa.png" id="2_rvymg"]
+[ext_resource type="Texture2D" uid="uid://dbf5g1fwauch3" path="res://textures/MenuWyboru/Butla.png" id="3_hwsp2"]
+[ext_resource type="Texture2D" uid="uid://ci3dcmheqkmmu" path="res://textures/MenuWyboru/Mięso.png" id="4_it7h6"]
+[ext_resource type="Texture2D" uid="uid://si6lyntsfhf5" path="res://textures/MenuWyboru/Czekolada.png" id="5_7loij"]
+[ext_resource type="Texture2D" uid="uid://bdcwf7ns3wyvl" path="res://textures/Items/Gitara.png" id="6_rvymg"]
+[ext_resource type="Texture2D" uid="uid://dgcd034d8g2f0" path="res://textures/MenuWyboru/Celownik.png" id="8_hwsp2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_55qor"]
 size = Vector2(45, 46)
 
 [node name="PlacedChest" type="Area2D" unique_id=1778900074]
-position = Vector2(502, 265)
-scale = Vector2(5, 5)
+scale = Vector2(3, 3)
 script = ExtResource("1_o6717")
-texture_long = ExtResource("2_va5fk")
-texture_water = ExtResource("3_rvymg")
-texture_short = ExtResource("4_hwsp2")
-texture_chocolat = ExtResource("5_it7h6")
+texture_long = ExtResource("2_rvymg")
+texture_water = ExtResource("3_hwsp2")
+texture_short = ExtResource("4_it7h6")
+texture_chocolat = ExtResource("5_7loij")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=222786134]
 texture = ExtResource("6_rvymg")
@@ -29,18 +30,19 @@ shape = SubResource("RectangleShape2D_55qor")
 
 [node name="Spawn" type="Node2D" parent="." unique_id=956619482]
 y_sort_enabled = true
+metadata/_edit_group_ = true
 
 [node name="1" type="Sprite2D" parent="Spawn" unique_id=2045717972]
-position = Vector2(0, -29.999998)
-scale = Vector2(0.1, 0.1)
+position = Vector2(-20.000002, -35.800003)
 texture = ExtResource("2_11qmy")
 
 [node name="chosen" type="Sprite2D" parent="Spawn" unique_id=1844031356]
-position = Vector2(22, -32.999996)
-scale = Vector2(0.1, 0.1)
+position = Vector2(1.1999989, -35.800003)
 texture = ExtResource("2_11qmy")
 
+[node name="Sprite2D" type="Sprite2D" parent="Spawn/chosen" unique_id=1979220006]
+texture = ExtResource("8_hwsp2")
+
 [node name="3" type="Sprite2D" parent="Spawn" unique_id=2028402225]
-position = Vector2(-21, -34)
-scale = Vector2(0.1, 0.1)
+position = Vector2(21.800003, -36)
 texture = ExtResource("2_11qmy")

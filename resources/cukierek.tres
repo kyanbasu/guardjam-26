@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_bltfp")
+item_type = 4
 texture = ExtResource("2_bltfp")
 texture_modulate = Color(0.84726834, 0.8397315, 0.8268662, 1)
 metadata/_custom_type_script = "uid://c62uncnyg5y2p"

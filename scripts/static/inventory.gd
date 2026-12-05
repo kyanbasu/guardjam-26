@@ -9,7 +9,7 @@ static func reset() -> void:
 	food_short_term = 0
 	food = 0
 	water = 0
-	chocolat 
+	chocolat = 0
 
 static func add_item(item_type: InteractItem.ItemType, amount: int = 1) -> void:
 	match item_type:

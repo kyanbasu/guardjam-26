@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_ahako")
+item_type = 1
 spawn_count = 8
 texture = ExtResource("2_ahako")
 metadata/_custom_type_script = "uid://c62uncnyg5y2p"

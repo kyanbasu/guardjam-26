@@ -16,24 +16,24 @@
 radius = 37.0
 height = 130.0
 
-[sub_resource type="Gradient" id="Gradient_sugp2"]
+[sub_resource type="Gradient" id="Gradient_t4svu"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_sugp2"]
-gradient = SubResource("Gradient_sugp2")
+gradient = SubResource("Gradient_t4svu")
 width = 1024
 height = 1024
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[sub_resource type="Gradient" id="Gradient_o6xl0"]
+[sub_resource type="Gradient" id="Gradient_r7xoa"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0.75242716, 0.79126215, 0.9466019)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_tipki"]
-gradient = SubResource("Gradient_o6xl0")
+gradient = SubResource("Gradient_r7xoa")
 width = 1024
 height = 1024
 fill = 3
@@ -43,12 +43,12 @@ fill_to = Vector2(1, 1)
 [node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip", "dialogue_box", "popup_spawn")]
 script = ExtResource("1_tbgi4")
 starting_room = "hallway_0"
-popup = ExtResource("2_tefeu")
-item_pool = ExtResource("6_pool")
-tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtResource("6_pool")])
 tooltip = NodePath("Canvas/PromptLabel")
 dialogue_box = NodePath("Canvas/DialogueBox")
 popup_spawn = NodePath("Canvas/PopupSpawn")
+popup = ExtResource("2_tefeu")
+item_pool = ExtResource("6_pool")
+tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtResource("6_pool")])
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
