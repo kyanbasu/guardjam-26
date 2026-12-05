@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bettegwlrtuo8"]
 
-[ext_resource type="Script" uid="uid://bceuvhxiipyvn" path="res://scripts/ui/item_popup.gd" id="1_42o7w"]
+[ext_resource type="Script" uid="uid://bo7har25cph4v" path="res://scripts/ui/item_popup.gd" id="1_42o7w"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_en2mw"]
 font_size = 20

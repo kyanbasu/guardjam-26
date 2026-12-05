@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
 [ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/Piwnica.png" id="2_deb8y"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="4_h4b65"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="5_mwtp2"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="4_h4b65"]
+[ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_h4b65"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
@@ -29,17 +29,34 @@ target_room = "hallway_0"
 texture = SubResource("ImageTexture_ypih2")
 
 [node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("4_h4b65")]
-position = Vector2(376, 84)
+position = Vector2(237, 7)
 quest_id = "chef_knife"
 quest_task_id = "find_knife"
 extra_quest_task_id = "find_knife_key"
 set_flag = "found_knife_early"
 set_flag_if_not_started = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=1142695727]
-modulate = Color(0, 1, 0.5529412, 1)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_mwtp2")
+[node name="Item2" parent="." index="5" unique_id=2028912538 instance=ExtResource("4_h4b65")]
+position = Vector2(120, 8)
+quest_id = "chef_knife"
+quest_task_id = "find_knife"
+extra_quest_task_id = "find_knife_key"
+set_flag = "found_knife_early"
+set_flag_if_not_started = true
+
+[node name="generator" parent="." index="6" unique_id=308691917 instance=ExtResource("4_h4b65")]
+position = Vector2(-153, 8)
+quest_id = "chef_knife"
+quest_task_id = "find_knife"
+extra_quest_task_id = "find_knife_key"
+set_flag = "found_knife_early"
+set_flag_if_not_started = true
 
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_55vq1")
+
+[node name="elevator_" type="AnimatedSprite2D" parent="." index="8" unique_id=2057508308]
+position = Vector2(711, -128)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("5_h4b65")
+autoplay = "default"
