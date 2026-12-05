@@ -65,6 +65,8 @@ autoplay = "Idle"
 [node name="grandpa" parent="." index="7" unique_id=497620167 instance=ExtResource("5_afbdc")]
 position = Vector2(-460, 78)
 scale = Vector2(3, 3)
+quest_id = "act1_calming_married_couple"
+activate_on_entry = true
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="grandpa" index="1" unique_id=1759742996]
 sprite_frames = ExtResource("7_y4h1y")
