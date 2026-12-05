@@ -271,7 +271,6 @@ jobs:
           relative_project_path: ./
           archive_output: true
           cache: true
-          verbose: true # shows importer errors; remove once imports work
           relative_export_path: ./builds
 
       - name: Verify Build Outputs
