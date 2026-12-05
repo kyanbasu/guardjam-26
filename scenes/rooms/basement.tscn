@@ -5,6 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_h4b65"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_mwtp2"]
+[ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="8_ldv3b"]
+[ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="9_rfwoq"]
+[ext_resource type="SpriteFrames" uid="uid://nn7ircs6wppm" path="res://textures/NPC/Babcia.aseprite" id="10_qnaxt"]
+[ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="11_v5upx"]
+[ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="12_ktl53"]
+[ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="13_1lnpk"]
+[ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="14_mgdgd"]
+[ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="15_pfks6"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
@@ -53,5 +61,117 @@ position = Vector2(-295, 81)
 position = Vector2(-146, 43)
 
 [node name="act1" type="Node2D" parent="." index="11" unique_id=1551993854]
+
+[node name="agregat" parent="act1" index="0" unique_id=497620167 instance=ExtResource("8_ldv3b")]
+position = Vector2(-532, 117)
+quest_id = "agregator_act1_self"
+
+[node name="dziadekCafeteriaRadio" parent="act1" index="1" unique_id=1394368041 instance=ExtResource("8_ldv3b")]
+position = Vector2(-162, 85)
+scale = Vector2(3, 3)
+quest_id = "radio_old_man"
+post_behavior = 3
+post_condition = "?if_outcome radio_old_man:helped_the_old_man"
+post_behavior_fallback = 3
+fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekCafeteriaRadio" index="1" unique_id=60512272]
+sprite_frames = ExtResource("9_rfwoq")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="dziadekAgregator" parent="act1" index="2" unique_id=42180048 instance=ExtResource("8_ldv3b")]
+position = Vector2(-162, 85)
+scale = Vector2(3, 3)
+quest_id = "agregat_act1_old_man"
+post_condition = "?if_outcome radio_old_man:helped_the_old_man"
+post_behavior_fallback = 1
+fallback_post_line = "Straszydło przebrzydłe nie miało kiedy indziej się przypałętać?!"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria ?if_outcome radio_old_man:helped_the_old_man"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/dziadekAgregator" index="1" unique_id=38877443]
+sprite_frames = ExtResource("9_rfwoq")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="babciaCafeteria" parent="act1" index="3" unique_id=1321895637 instance=ExtResource("8_ldv3b")]
+position = Vector2(-283, 84)
+scale = Vector2(3, 3)
+quest_id = "act1_choosing_safe_place"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/babciaCafeteria" index="1" unique_id=1224509901]
+sprite_frames = ExtResource("10_qnaxt")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="chefCafeteria" parent="act1" index="4" unique_id=50116951 instance=ExtResource("8_ldv3b")]
+position = Vector2(171, 85)
+scale = Vector2(3, 3)
+quest_id = "act2_chef"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=509923034]
+sprite_frames = ExtResource("11_v5upx")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="InwalidaZiom" parent="act1" index="5" unique_id=299281841 instance=ExtResource("8_ldv3b")]
+position = Vector2(27, 97)
+rotation = 1.5707964
+quest_id = "act1_wheelchair_post"
+post_condition = "
+"
+post_behavior_fallback = 1
+custom_id = "act1_wheelchair_post"
+spawn_condition = "?if_task act1_calming_married_couple:agregatos ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="0" unique_id=1870294335]
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12_ktl53")
+animation = &"Idle"
+
+[node name="Zona" parent="act1/InwalidaZiom" index="2" unique_id=2024872991 instance=ExtResource("8_ldv3b")]
+position = Vector2(-6.9999924, 91)
+rotation = -1.5707964
+quest_id = "act1_calming_married_couple"
+post_behavior_fallback = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom/Zona" index="1" unique_id=832670098]
+position = Vector2(-3, -4)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13_1lnpk")
+animation = &"Idle"
+
+[node name="matkaPostQuest" parent="act1" index="6" unique_id=522639915 instance=ExtResource("8_ldv3b")]
+position = Vector2(392, 83)
+scale = Vector2(3, 3)
+quest_id = "act1_mother"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_mother:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/matkaPostQuest" index="1" unique_id=9105225]
+sprite_frames = ExtResource("14_mgdgd")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="dzieciak" parent="act1" index="7" unique_id=576470492 instance=ExtResource("8_ldv3b")]
+position = Vector2(323, 106)
+quest_id = "act1_kid"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_kid:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/dzieciak" index="1" unique_id=1271462578]
+position = Vector2(2.0000005, -18)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("15_pfks6")
+animation = &"Idle"
 
 [node name="act2" type="Node2D" parent="." index="12" unique_id=642043855]

@@ -9,9 +9,11 @@
 [ext_resource type="SpriteFrames" uid="uid://bbao8p33my5rt" path="res://textures/NPC/Dziad.aseprite" id="7_y4h1y"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="8_kjfvn"]
 [ext_resource type="Texture2D" uid="uid://bhlcwki7pmuj" path="res://textures/square.jpg" id="9_y4h1y"]
-[ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="11_cj3f3"]
+[ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="11_cj3f3"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="11_kjfvn"]
+[ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="12_bjxbk"]
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
+[ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
 
@@ -51,6 +53,7 @@ texture = SubResource("ImageTexture_afbdc")
 
 [node name="kitchen" parent="." index="5" unique_id=1817340503 instance=ExtResource("2_4g7wp")]
 position = Vector2(1596, 78)
+monitoring = false
 door_id = &"kitchen"
 target_room = "kitchen"
 texture = SubResource("ImageTexture_gx6vt")
@@ -153,9 +156,8 @@ flip_h = true
 position = Vector2(789, 77)
 scale = Vector2(3, 3)
 quest_id = "act1_choosing_safe_place"
-post_behavior = 3
-post_condition = "?if_task act1_choosing_safe_place:accept_job"
-post_behavior_fallback = 3
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/babciaCafeteria" index="1" unique_id=1764918567]
 sprite_frames = ExtResource("6_3gdca")
@@ -179,15 +181,69 @@ autoplay = "Idle"
 position = Vector2(1243, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
-post_behavior = 0
-spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1:choosing_safe_place:kafeteria"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=1350925893]
 sprite_frames = ExtResource("8_kjfvn")
 animation = &"Idle"
 autoplay = "Idle"
 
+[node name="InwalidaZiom" parent="act1" index="6" unique_id=1141074508 instance=ExtResource("5_afbdc")]
+position = Vector2(1099, 90)
+rotation = 1.5707964
+quest_id = "act1_wheelchair_post"
+post_condition = "
+"
+post_behavior_fallback = 1
+custom_id = "act1_wheelchair_post"
+spawn_condition = "?if_task act1_calming_married_couple:agregatos ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="0" unique_id=54553462]
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11_cj3f3")
+animation = &"Idle"
+
+[node name="Zona" parent="act1/InwalidaZiom" index="2" unique_id=1446165450 instance=ExtResource("5_afbdc")]
+position = Vector2(-6.9999924, 91)
+rotation = -1.5707964
+quest_id = "act1_calming_married_couple"
+post_behavior_fallback = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom/Zona" index="1" unique_id=846210300]
+position = Vector2(-3, -4)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12_bjxbk")
+animation = &"Idle"
+
+[node name="matkaPostQuest" parent="act1" index="7" unique_id=936723518 instance=ExtResource("5_afbdc")]
+position = Vector2(1464, 76)
+scale = Vector2(3, 3)
+quest_id = "act1_mother"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_mother:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/matkaPostQuest" index="1" unique_id=630787068]
+sprite_frames = ExtResource("13_pxu0i")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[node name="dzieciak" parent="act1" index="8" unique_id=548142504 instance=ExtResource("5_afbdc")]
+position = Vector2(1395, 99)
+quest_id = "act1_kid"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_kid:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/dzieciak" index="1" unique_id=585121395]
+position = Vector2(2.0000005, -18)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12_cj3f3")
+animation = &"Idle"
+
 [node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
+visible = false
 
 [node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
 position = Vector2(724, 78)
@@ -225,7 +281,7 @@ scale = Vector2(3, 3)
 quest_id = "act2_mother"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/baba" index="1" unique_id=1454931603]
-sprite_frames = ExtResource("11_cj3f3")
+sprite_frames = ExtResource("13_pxu0i")
 animation = &"Idle"
 autoplay = "Idle"
 

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_wgwh4"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="4_2qmvd"]
 [ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_uohq2"]
+[ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_mm0c1"]
+[ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="7_e7uk0"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_7hxew"]
 
@@ -45,3 +47,19 @@ z_index = -20
 position = Vector2(-214, 78)
 
 [node name="ItemSpawnMarker4" parent="spawn_hide" index="0" unique_id=1155977266 instance=ExtResource("4_2qmvd")]
+
+[node name="act1" type="Node2D" parent="." index="9" unique_id=479092471]
+
+[node name="dzieciak" parent="act1" index="0" unique_id=497620167 instance=ExtResource("6_mm0c1")]
+position = Vector2(-210, 108)
+quest_id = "act1_kid"
+post_behavior = 3
+post_condition = "?if_outcome act1_kid:accepted"
+post_behavior_fallback = 3
+spawn_condition = "?if_task act1_mother:accept_job"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/dzieciak" index="1" unique_id=1867223644]
+position = Vector2(2.0000005, -18)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("7_e7uk0")
+animation = &"Idle"

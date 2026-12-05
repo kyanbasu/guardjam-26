@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://qtkqecy2riff"
+path="res://.godot/imported/Zegarek_load.aseprite-9bcb188020ed6dd4b6d64e427e280c8d.res"
+
+[deps]
+
+source_file="res://textures/Zegarek_load.aseprite"
+dest_files=["res://.godot/imported/Zegarek_load.aseprite-9bcb188020ed6dd4b6d64e427e280c8d.res"]
+
+[params]
+

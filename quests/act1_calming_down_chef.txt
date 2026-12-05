@@ -54,6 +54,7 @@ Kucharz: T-tak myślisz?
 [6]
 Kucharz: *sigh* N-no dobra, mogę się do was przyłączyć.
 Narrator: „Kucharz joined the party!”
+Narrator: Teraz możesz wejść do kuchni!
 !complete_task accept_job
 !outcome accepted
  

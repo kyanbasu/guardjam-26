@@ -6,8 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cu6cp4321pqyc" path="res://textures/rooms/Piętro2_paralaxa.png" id="4_ayb3g"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_ayb3g"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_l6w54"]
-[ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="7_003ta"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_003ta"]
+[ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="8_lmlpy"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_08et4"]
 
@@ -93,12 +93,16 @@ position = Vector2(1543, 91)
 
 [node name="act1" type="Node2D" parent="." index="14" unique_id=1273748809]
 
-[node name="baba" parent="act1" index="0" unique_id=497620167 instance=ExtResource("6_l6w54")]
+[node name="matka" parent="act1" index="0" unique_id=497620167 instance=ExtResource("6_l6w54")]
 position = Vector2(1048, 87)
 scale = Vector2(3, 3)
+quest_id = "act1_mother"
+post_behavior = 3
+post_condition = "?if_task act1_mother:accept_job"
+post_behavior_fallback = 3
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/baba" index="1" unique_id=1745930246]
-sprite_frames = ExtResource("7_003ta")
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/matka" index="1" unique_id=1745930246]
+sprite_frames = ExtResource("8_lmlpy")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
