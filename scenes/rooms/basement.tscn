@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
 [ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/Piwnica.png" id="2_deb8y"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="4_h4b65"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="5_mwtp2"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
@@ -19,7 +21,6 @@ position = Vector2(385, 14)
 
 [node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
 position = Vector2(503, 4)
-scale = Vector2(3, 3)
 texture = ExtResource("2_deb8y")
 
 [node name="hallway_0" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_qhy07")]
@@ -27,3 +28,13 @@ position = Vector2(976, 80)
 door_id = &"0_basement"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_ypih2")
+
+[node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("4_h4b65")]
+position = Vector2(376, 84)
+quest_id = "chef_knife"
+quest_task_id = "find_knife"
+
+[node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=1142695727]
+modulate = Color(0, 1, 0.5529412, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_mwtp2")

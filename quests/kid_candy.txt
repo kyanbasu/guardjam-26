@@ -1,0 +1,32 @@
+@title Missing Candy
+@task accept_job | Talk to the kid
+@task find_candy | Search the first floor for the candy
+@task return_candy | Bring the candy back to the kid
+
+[start]
+Kid: I lost my candy on first floor!
+Kid: Can you find it for me?
+* I'll look for it. -> accepted
+* Not my problem. -> refused
+
+[accepted]
+!complete_task accept_job
+Kid: Thank you!
+!pause check_progress
+
+[refused]
+Kid: Aw hell nah.
+!outcome refused
+
+[check_progress]
+?if_task find_candy -> turn_in
+Kid: Any luck on the first floor yet?
+* Still looking. -> wait_more
+
+[wait_more]
+!pause check_progress
+
+[turn_in]
+Kid: You found it! Lifesaver.
+!complete_task return_candy
+!outcome helped_kid

@@ -3,6 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_700e1"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
 [ext_resource type="Texture2D" uid="uid://cx0krnxgex84p" path="res://textures/Recepcja.png" id="2_cceft"]
+[ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="4_tpc4t"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_55vq1"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="6_qsntb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ib1hk"]
+radius = 20.0
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
@@ -36,3 +42,42 @@ target_room = "kitchen"
 position = Vector2(580, 0)
 door_id = &"0_basement"
 target_room = "basement"
+
+[node name="Chef" type="Area2D" parent="." index="6" unique_id=1863611118]
+position = Vector2(89, 0)
+script = ExtResource("4_tpc4t")
+quest_id = "chef_knife"
+tooltip = "Talk with chef"
+custom_id = "chef_knife_npc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chef" index="0" unique_id=1303755084]
+shape = SubResource("CircleShape2D_ib1hk")
+
+[node name="kid" type="Area2D" parent="." index="7" unique_id=131812164]
+position = Vector2(279, 0)
+script = ExtResource("4_tpc4t")
+quest_id = "kid_candy"
+custom_id = "kid_candy_npc"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kid" index="0" unique_id=1936321024]
+shape = SubResource("CircleShape2D_ib1hk")
+
+[node name="Item" parent="." index="8" unique_id=986757232 instance=ExtResource("5_55vq1")]
+position = Vector2(732, 3)
+quest_id = "kid_candy"
+quest_task_id = "find_candy"
+
+[node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=179317628]
+modulate = Color(0, 1, 0.5529412, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_qsntb")
+
+[node name="Item2" parent="." index="9" unique_id=998723256 instance=ExtResource("5_55vq1")]
+position = Vector2(849, 3)
+item_type = 1
+item_amount = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Item2" index="1" unique_id=311312439]
+modulate = Color(0, 1, 0.5529412, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_qsntb")
