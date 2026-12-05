@@ -27,4 +27,4 @@ Protagonista: Do dzieła!
 
 [refused]
 Protagonista: Racja, może znajdę kogoś kto zna się na majsterkowaniu…?
-!outcome refused
+!pause start

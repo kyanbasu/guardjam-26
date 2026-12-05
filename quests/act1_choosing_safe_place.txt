@@ -4,16 +4,10 @@
 [start]
 Staruszka: Ładne rzeczy, ładne rzeczy, smok nam tu przyleciał… co teraz…?
 
-* Zbierzmy się w piwnicy -> accepted
+* Zbierzmy się wszyscy w kafeterii -> accepted
 * Zbierzmy się wszyscy w piwnicy -> refused
 
-[why_me]
-!set_flag knows_basement
-Chef: The basement key is on the hook, but I've got a stew on the stove.
-Chef: If I leave now, the whole kitchen burns down.
-* Fair enough, I'll go. -> accepted if_not_task find_knife
-* I already found it, actually. -> early_turn_in if_task find_knife if_not_task accept_job
-* Still not my problem. -> refused
+
 
 [accepted]
 Staruszka: Tak, tak, masz rację, powinniśmy tak zrobić. Pójdziemy tam od razu z Mietkiem.

@@ -1,0 +1,11 @@
+@title Rozmowa z mężem
+@task accept_job | Porozmawiaj z towarzyszem niedoli.
+
+[start]
+?if_outcome act1_calming_married_couple:rejected
+Mąż: Jakoś się tu doczołgaliśmy.
+Mąż: Twoja pomoc była napraaaaaaaawdę niezmierzona.
+?else
+Mąż: D-dziękuję jeszcze raz za pańską pomoc.
+?endif
+!outcome end
