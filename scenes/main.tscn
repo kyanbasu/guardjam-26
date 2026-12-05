@@ -9,6 +9,8 @@
 [ext_resource type="Resource" uid="uid://qgl4eladta7s" path="res://resources/kitchen_pool.tres" id="5_choun"]
 [ext_resource type="Script" uid="uid://dkiqjwf7bo6eg" path="res://scripts/ui/quest_log.gd" id="5_qlog"]
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
+[ext_resource type="SpriteFrames" uid="uid://bedww4th335l1" path="res://textures/NPC/Bohater.aseprite" id="8_choun"]
+[ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="9_ya4ey"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ib1hk"]
 radius = 37.0
@@ -41,6 +43,7 @@ tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtRe
 script = ExtResource("1_0wfyh")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=49742078]
+self_modulate = Color(1, 1, 1, 0)
 position = Vector2(9.536743e-07, 0)
 scale = Vector2(0.57812494, 1)
 texture = ExtResource("1_o5qli")
@@ -52,6 +55,19 @@ shape = SubResource("CapsuleShape2D_ib1hk")
 
 [node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1534550753]
 texture = SubResource("GradientTexture2D_sugp2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1653686159]
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("8_choun")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Player" unique_id=182183040]
+visible = false
+position = Vector2(1, -156)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("9_ya4ey")
+animation = &"ENTER"
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=578230865]
 

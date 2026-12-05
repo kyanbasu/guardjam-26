@@ -16,12 +16,12 @@ enum DoorType {
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
-
 @onready var spawn_point: Marker2D = $SpawnPoint
 
 var tooltip : String
 
 func _ready() -> void:
+
 	add_to_group(&"doors")
 	z_index = -1 if door_type == DoorType.ENTER else 1
 	tooltip = "W to enter" if door_type == DoorType.ENTER else "S to exit"

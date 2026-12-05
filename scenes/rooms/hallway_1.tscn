@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
 [ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="7_4wrjp"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="8_4wrjp"]
+[ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="9_sxbq7"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ayb3g"]
 
@@ -39,13 +40,13 @@ position = Vector2(451, -90)
 texture = ExtResource("2_i6p1q")
 
 [node name="hallway_2" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_vljrs")]
-position = Vector2(448, -1)
+position = Vector2(432, -1)
 door_id = &"hallway_1_2"
 target_room = "hallway_2"
 texture = SubResource("ImageTexture_ayb3g")
 
 [node name="hallway_0" parent="." index="4" unique_id=943064419 instance=ExtResource("2_vljrs")]
-position = Vector2(543, 0)
+position = Vector2(554, 0)
 door_id = &"hallway_0_1"
 target_room = "hallway_0"
 texture = SubResource("ImageTexture_xpr4p")
@@ -107,3 +108,13 @@ position = Vector2(-160.66667, -2)
 
 [node name="ItemSpawnMarker3" parent="chef" index="4" unique_id=1089405238 instance=ExtResource("8_4wrjp")]
 position = Vector2(139.66666, 7.666667)
+
+[node name="NPC" parent="." index="13" unique_id=213687526 instance=ExtResource("6_7g2aq")]
+position = Vector2(112.28239, -5.112137)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC" index="1" unique_id=1878219768]
+position = Vector2(564.7176, 42.112137)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("9_sxbq7")
+animation = &"Idle"
