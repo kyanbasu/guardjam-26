@@ -11,6 +11,7 @@ enum PostQuestBehavior {
 @export var post_behavior: PostQuestBehavior = PostQuestBehavior.DISABLE_INTERACT
 @export var fallback_post_line: String = "Thanks again for your help."
 
+
 var _current_node: Quests.DialogNode = null
 var _line_index: int = 0
 var _in_dialogue: bool = false

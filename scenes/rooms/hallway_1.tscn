@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_vljrs"]
 [ext_resource type="Texture2D" uid="uid://dc3m50rsb7u62" path="res://textures/Piętro1_paralaxa.png" id="3_jk6qu"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/Elevator_Sign.aseprite" id="5_jk6qu"]
+[ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="6_7g2aq"]
+[ext_resource type="SpriteFrames" uid="uid://dgvnrmmf171vy" path="res://textures/NPC/Kucharz.aseprite" id="7_4wrjp"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ayb3g"]
 
@@ -20,7 +22,7 @@
 
 [sub_resource type="ImageTexture" id="ImageTexture_003ta"]
 
-[node name="Room" unique_id=1607314868 instance=ExtResource("1_fy2c5")]
+[node name="Room2" unique_id=1607314868 instance=ExtResource("1_fy2c5")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
 position = Vector2(2127, 0)
@@ -86,3 +88,12 @@ position = Vector2(303, -144)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_jk6qu")
 autoplay = "default"
+
+[node name="chef" parent="." index="12" unique_id=497620167 instance=ExtResource("6_7g2aq")]
+position = Vector2(1243, 8)
+scale = Vector2(3, 3)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="chef" index="2" unique_id=1584324571]
+sprite_frames = ExtResource("7_4wrjp")
+animation = &"Idle"
+autoplay = "Idle"
