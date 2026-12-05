@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://du0nvu5hxgqqt" path="res://textures/Pokój2.png" id="2_7hxew"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_tjjqt"]
 [ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/Drzwi_tył.aseprite" id="4_d3tt4"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_d3tt4"]
+[ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="5_d3tt4"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_ld8x5"]
 
@@ -25,11 +25,21 @@ door_id = &"room_small_2_1"
 target_room = "hallway_1"
 texture = ExtResource("4_d3tt4")
 
-[node name="Item" parent="." index="4" unique_id=986757232 instance=ExtResource("5_d3tt4")]
-position = Vector2(82, 0)
-
-[node name="Item2" parent="." index="5" unique_id=139058436 instance=ExtResource("5_d3tt4")]
-position = Vector2(223, 0)
-
 [node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
 texture = SubResource("ImageTexture_ld8x5")
+
+[node name="ItemSpawnMarker" parent="." index="5" unique_id=777470511 instance=ExtResource("5_d3tt4")]
+position = Vector2(388, 12)
+
+[node name="ItemSpawnMarker2" parent="." index="6" unique_id=1149908982 instance=ExtResource("5_d3tt4")]
+position = Vector2(102, 44)
+
+[node name="ItemSpawnMarker3" parent="." index="7" unique_id=276333914 instance=ExtResource("5_d3tt4")]
+position = Vector2(27, 45)
+
+[node name="ItemSpawnMarker4" parent="." index="8" unique_id=1250761432 instance=ExtResource("5_d3tt4")]
+position = Vector2(406, -66)
+
+[node name="ItemSpawnMarker5" parent="." index="9" unique_id=13991489 instance=ExtResource("5_d3tt4")]
+z_index = -20
+position = Vector2(225, -4)

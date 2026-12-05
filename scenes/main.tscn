@@ -4,7 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://pj8q1dertmud" path="res://scripts/world.gd" id="1_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bettegwlrtuo8" path="res://prefabs/item_popup.tscn" id="2_tefeu"]
+[ext_resource type="Script" uid="uid://bldcec3ebjfng" path="res://scripts/item_pool.gd" id="4_85g3d"]
 [ext_resource type="Script" uid="uid://cptlogl8ib6r" path="res://scripts/ui/dialogue_box.gd" id="4_jyhfs"]
+[ext_resource type="Resource" uid="uid://qgl4eladta7s" path="res://resources/kitchen_pool.tres" id="5_choun"]
 [ext_resource type="Script" uid="uid://dkiqjwf7bo6eg" path="res://scripts/ui/quest_log.gd" id="5_qlog"]
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
 
@@ -31,6 +33,7 @@ dialogue_box = NodePath("Canvas/DialogueBox")
 popup_spawn = NodePath("Canvas/PopupSpawn")
 popup = ExtResource("2_tefeu")
 item_pool = ExtResource("6_pool")
+tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtResource("6_pool")])
 
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 

@@ -9,7 +9,7 @@ enum ItemType {
 	CHOCOLAT
 }
 
-static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda"]
+static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda", "czekoladka"]
 
 @export var item_type: ItemType = ItemType.QUEST
 @export var item_amount: int = 1
