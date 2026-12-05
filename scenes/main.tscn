@@ -192,6 +192,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2012988644]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1983488100]
