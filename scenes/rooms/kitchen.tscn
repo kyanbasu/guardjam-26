@@ -6,7 +6,19 @@
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_3w07q")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(411, 0)
+position = Vector2(1153, 0)
 
-[node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_p7bu6")]
+[node name="LeftWall" parent="." index="1" unique_id=495362684]
+position = Vector2(-8, 0)
+
+[node name="bg lol" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="0" unique_id=714010929]
+position = Vector2(498, 14)
+
+[node name="bg lol2" parent="Background" parent_id_path=PackedInt32Array(1097780060) index="1" unique_id=675384034]
+position = Vector2(862, 4)
+
+[node name="hallway_0" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_p7bu6")]
+position = Vector2(186, 0)
 door_type = 1
+door_id = &"kitchen"
+target_room = "hallway_0"
