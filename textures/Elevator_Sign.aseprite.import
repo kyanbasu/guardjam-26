@@ -1,0 +1,14 @@
+[remap]
+
+importer="aseprite_wizard.plugin.noop"
+type="PackedDataContainer"
+uid="uid://dtpxdu4h1wi8g"
+path="res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd265457907d9ab6.res"
+
+[deps]
+
+source_file="res://textures/Elevator_Sign.aseprite"
+dest_files=["res://.godot/imported/Elevator_Sign.aseprite-43ff80c27e06393acd265457907d9ab6.res"]
+
+[params]
+
