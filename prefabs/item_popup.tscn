@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bettegwlrtuo8"]
 
 [ext_resource type="Script" uid="uid://bo7har25cph4v" path="res://scripts/ui/item_popup.gd" id="1_42o7w"]
+[ext_resource type="FontFile" uid="uid://d28ma2m6dkp5w" path="res://textures/m6x11.ttf" id="1_en2mw"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_en2mw"]
+font = ExtResource("1_en2mw")
 font_size = 20
 
 [node name="Label" type="Label" unique_id=1081664021]
