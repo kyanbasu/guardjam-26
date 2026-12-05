@@ -10,6 +10,9 @@ enum DoorType {
 @export var door_id: StringName = &"default" # Must match the paired door in target_room
 @export var target_room: String = ""         # e.g. "hallway_0" or "cafeteria" (in scenes/rooms/)
 
+@export var texture : Texture = null
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
 @onready var spawn_point: Marker2D = $SpawnPoint
 
 var tooltip : String
@@ -20,6 +23,10 @@ func _ready() -> void:
 	tooltip = "W to enter" if door_type == DoorType.ENTER else "S to exit"
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	if texture != null:
+		var old_size = sprite_2d.texture.get_size()
+		sprite_2d.texture = texture
+		sprite_2d.scale *= old_size / texture.get_size()
 
 func get_required_action() -> StringName:
 	return &"up" if door_type == DoorType.ENTER else &"down"
