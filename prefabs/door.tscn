@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bin27jwmc1sph" path="res://scripts/door.gd" id="1_qfj2i"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_gx6vt"]
-[ext_resource type="SpriteFrames" uid="uid://cfl8616c5ajx1" path="res://textures/S_key.aseprite" id="3_gx6vt"]
+[ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="3_gx6vt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71636"]
 size = Vector2(117, 203)
@@ -11,12 +11,12 @@ size = Vector2(117, 203)
 script = ExtResource("1_qfj2i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=354333490]
-position = Vector2(0, -17.999998)
-scale = Vector2(1, 1.640625)
+position = Vector2(1.7999991, -18.999998)
 texture = ExtResource("2_gx6vt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=576220455]
-position = Vector2(0.5, -16.5)
+position = Vector2(2.2999992, -17.5)
+scale = Vector2(0.7, 1)
 shape = SubResource("RectangleShape2D_71636")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=407236558]
@@ -26,4 +26,4 @@ position = Vector2(-1, 0)
 position = Vector2(1, -181)
 scale = Vector2(4, 4)
 sprite_frames = ExtResource("3_gx6vt")
-autoplay = "default"
+animation = &"ENTER"

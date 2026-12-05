@@ -79,11 +79,11 @@ layout_mode = 2
 theme_override_constants/separation = 4
 
 [node name="DialogueBox" type="PanelContainer" parent="Canvas" unique_id=1947785001]
+anchors_preset = -1
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 0.0
 offset_right = -24.0
 offset_bottom = -24.0
 grow_horizontal = 2
@@ -123,9 +123,9 @@ layout_mode = 2
 
 [node name="HintLabel" type="Label" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=452616537]
 layout_mode = 2
-horizontal_alignment = 2
 theme_override_colors/font_color = Color(0.65, 0.65, 0.65, 1)
 theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2012988644]
 color = Color(0, 0, 0, 1)

@@ -28,7 +28,10 @@ position = Vector2(57, 14.000001)
 scale = Vector2(3, 3)
 texture = ExtResource("1_v3qw3")
 
-[node name="bg lol2" type="Sprite2D" parent="Background" unique_id=675384034]
+[node name="paralaxa" type="Node2D" parent="." unique_id=319995754]
+z_index = 10
+
+[node name="bg lol2" type="Sprite2D" parent="paralaxa" unique_id=520198079]
 modulate = Color(0.47007585, 0.47007585, 0.47007585, 1)
 position = Vector2(492, 4)
 scale = Vector2(3, 3)

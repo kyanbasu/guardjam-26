@@ -2,46 +2,55 @@
 
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_700e1"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
-[ext_resource type="Texture2D" uid="uid://cx0krnxgex84p" path="res://textures/Recepcja.png" id="2_cceft"]
+[ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/Parter.png" id="2_55vq1"]
 [ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="4_tpc4t"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/interactable.tscn" id="5_55vq1"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="6_qsntb"]
 
+[sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_afbdc"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_gx6vt"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ib1hk"]
 radius = 20.0
+
+[sub_resource type="ImageTexture" id="ImageTexture_njvo0"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_700e1")]
 
 [node name="RightWall" parent="." index="0" unique_id=566770170]
-position = Vector2(2012, 0)
+position = Vector2(1912, 0)
 
 [node name="LeftWall" parent="." index="1" unique_id=495362684]
-position = Vector2(-590, 0)
+position = Vector2(-1043, 0)
 
 [node name="Background" parent="." index="2" unique_id=1097780060]
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
 position = Vector2(-437, -78)
-texture = ExtResource("2_cceft")
-
-[node name="bg lol2" parent="Background" index="1" unique_id=675384034]
-position = Vector2(1091, 0)
+texture = ExtResource("2_55vq1")
+flip_h = true
 
 [node name="hallway_1" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_4g7wp")]
-position = Vector2(450, 0)
+position = Vector2(615, 0)
 door_id = &"hallway_0_1"
 target_room = "hallway_1"
+texture = SubResource("ImageTexture_qsntb")
 
-[node name="kitchen" parent="." index="4" unique_id=1817340503 instance=ExtResource("2_4g7wp")]
-position = Vector2(1007, 0)
-door_id = &"kitchen"
-target_room = "kitchen"
-
-[node name="basement" parent="." index="5" unique_id=943064419 instance=ExtResource("2_4g7wp")]
-position = Vector2(580, 0)
+[node name="basement" parent="." index="4" unique_id=943064419 instance=ExtResource("2_4g7wp")]
+position = Vector2(517, 0)
 door_id = &"0_basement"
 target_room = "basement"
+texture = SubResource("ImageTexture_afbdc")
+
+[node name="kitchen" parent="." index="5" unique_id=1817340503 instance=ExtResource("2_4g7wp")]
+position = Vector2(1596, 0)
+door_id = &"kitchen"
+target_room = "kitchen"
+texture = SubResource("ImageTexture_gx6vt")
 
 [node name="Chef" type="Area2D" parent="." index="6" unique_id=1863611118]
 position = Vector2(89, 0)
@@ -66,6 +75,9 @@ shape = SubResource("CircleShape2D_ib1hk")
 position = Vector2(732, 3)
 quest_id = "kid_candy"
 quest_task_id = "find_candy"
+extra_quest_task_id = "find_red_candy"
+set_flag = "found_candy_early"
+set_flag_if_not_started = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Item" index="1" unique_id=179317628]
 modulate = Color(0, 1, 0.5529412, 1)
@@ -81,3 +93,6 @@ item_amount = 2
 modulate = Color(0, 1, 0.5529412, 1)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("6_qsntb")
+
+[node name="bg lol2" parent="paralaxa" parent_id_path=PackedInt32Array(319995754) index="0" unique_id=520198079]
+texture = SubResource("ImageTexture_njvo0")
