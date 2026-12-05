@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Fader="*uid://cumvnjdbvj1g7"
 QuestEvents="*res://autoloads/quest_events.gd"
 AudioManager="*uid://37q8ltyobitc"
+Music="*uid://b2bjt5e61i457"
 
 [display]
 
