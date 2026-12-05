@@ -9,6 +9,7 @@ const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
 @export var speed = 400
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+@export var spotlight : Node2D
 @export var light : Node2D
 
 func get_input():
@@ -20,7 +21,7 @@ func get_input():
 	else:
 		animated_sprite_2d.play("Walk")
 		var tween = get_tree().create_tween()
-		tween.tween_property(light, "scale:x", input_direction, 0.1)
+		tween.tween_property(spotlight, "scale:x", input_direction, 0.1)
 		animated_sprite_2d.flip_h = true if input_direction < 0 else false
 
 var step_sound_timer : float = 0.0
@@ -36,3 +37,7 @@ func _physics_process(_delta):
 		step_sound_timer = step_interval
 
 	move_and_slide()
+
+func _toggle_light(enabled: bool) -> void:
+	spotlight.visible = enabled
+	light.visible = enabled

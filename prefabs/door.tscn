@@ -3,17 +3,10 @@
 [ext_resource type="Script" uid="uid://bin27jwmc1sph" path="res://scripts/door.gd" id="1_qfj2i"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="2_gx6vt"]
 [ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="3_gx6vt"]
+[ext_resource type="Material" uid="uid://csq8xkivxw7tq" path="res://textures/unlit_material.tres" id="3_iv2is"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71636"]
 size = Vector2(117, 203)
-
-[sub_resource type="Gradient" id="Gradient_gx6vt"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ib1hk"]
-gradient = SubResource("Gradient_gx6vt")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
 
 [node name="Door" type="Area2D" unique_id=1183352086]
 script = ExtResource("1_qfj2i")
@@ -32,11 +25,8 @@ position = Vector2(-1, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1967356222]
 light_mask = 4
+material = ExtResource("3_iv2is")
 position = Vector2(1, -181)
 scale = Vector2(4, 4)
 sprite_frames = ExtResource("3_gx6vt")
 animation = &"ENTER"
-
-[node name="PointLight2D" type="PointLight2D" parent="AnimatedSprite2D" unique_id=1223665203]
-range_item_cull_mask = 4
-texture = SubResource("GradientTexture2D_ib1hk")

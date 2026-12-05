@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_15t1x"]
 [ext_resource type="Texture2D" uid="uid://cda0t80uk0g1w" path="res://textures/rooms/Piwnica.png" id="2_deb8y"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_qhy07"]
+[ext_resource type="Material" uid="uid://csq8xkivxw7tq" path="res://textures/unlit_material.tres" id="4_mwtp2"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="5_h4b65"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_mwtp2"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="8_ldv3b"]
@@ -17,6 +18,8 @@
 [sub_resource type="ImageTexture" id="ImageTexture_ypih2"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_55vq1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ib1hk"]
 
 [node name="Room" unique_id=1607314868 instance=ExtResource("1_15t1x")]
 
@@ -40,6 +43,7 @@ texture = SubResource("ImageTexture_ypih2")
 texture = SubResource("ImageTexture_55vq1")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="5" unique_id=2057508308]
+material = ExtResource("4_mwtp2")
 position = Vector2(325, -55)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("5_h4b65")

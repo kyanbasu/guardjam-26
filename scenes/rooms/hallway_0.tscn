@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_700e1"]
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
 [ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/rooms/Parter.png" id="2_55vq1"]
+[ext_resource type="Material" uid="uid://csq8xkivxw7tq" path="res://textures/unlit_material.tres" id="4_cj3f3"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="5_afbdc"]
 [ext_resource type="SpriteFrames" uid="uid://nn7ircs6wppm" path="res://textures/NPC/Babcia.aseprite" id="6_3gdca"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="6_55vq1"]
@@ -66,15 +67,11 @@ texture = SubResource("ImageTexture_njvo0")
 
 [node name="elevator_" type="AnimatedSprite2D" parent="." index="7" unique_id=1503978163]
 light_mask = 4
+material = ExtResource("4_cj3f3")
 position = Vector2(372, -54)
 scale = Vector2(2, 2)
 sprite_frames = ExtResource("6_55vq1")
 autoplay = "default"
-
-[node name="PointLight2D" type="PointLight2D" parent="elevator_" index="0" unique_id=1613022318]
-range_item_cull_mask = 4
-texture = ExtResource("9_y4h1y")
-texture_scale = 50.0
 
 [node name="ItemSpawnMarker" parent="." index="8" unique_id=166148258 instance=ExtResource("11_kjfvn")]
 position = Vector2(-39, 78)
@@ -257,7 +254,7 @@ autoplay = "Idle"
 [node name="grandpa" parent="act2" index="1" unique_id=1655090021 instance=ExtResource("5_afbdc")]
 position = Vector2(1016, 78)
 scale = Vector2(3, 3)
-quest_id = "act2_old_man_happy_agregat_done"
+quest_id = "agregat_act1_old_man"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandpa" index="1" unique_id=1930801120]
 sprite_frames = ExtResource("7_y4h1y")
