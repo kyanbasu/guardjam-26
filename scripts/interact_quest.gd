@@ -24,6 +24,7 @@ enum PostQuestBehavior {
 ## Seconds spent fading out when the quest ends with FADE_OUT_DESPAWN.
 @export_range(0.0, 5.0, 0.05, "suffix:s") var despawn_fade_time: float = 0.5
 
+@export var activate_on_entry : bool = false
 
 var _current_node: Quests.DialogNode = null
 var _line_index: int = 0
@@ -196,3 +197,13 @@ func _set_player_locked(locked: bool) -> void:
 	var world := _world()
 	if world and world.player:
 		world.player.set_physics_process(not locked)
+
+func _on_body_entered(body: Node2D) -> void:
+	if not activate_on_entry:
+		super(body)
+		return
+
+	if body is not Player:
+		return
+	body.animated_sprite_2d.play("Idle")
+	interact()

@@ -24,7 +24,7 @@ func _ready() -> void:
 
 	add_to_group(&"doors")
 	z_index = -1 if door_type == DoorType.ENTER else 1
-	tooltip = "W to enter" if door_type == DoorType.ENTER else "S to exit"
+	tooltip = "[W] Wejdź" if door_type == DoorType.ENTER else "[S] Wyjdź"
 	
 	# conecting signals 
 	body_entered.connect(_on_body_entered)
