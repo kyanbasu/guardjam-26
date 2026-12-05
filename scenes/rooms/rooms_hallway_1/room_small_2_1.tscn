@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bksey5lhkklpk"]
+
+[ext_resource type="PackedScene" uid="uid://13ap7l3g2jnu" path="res://scenes/BaseRoom.tscn" id="1_2uu1o"]
+[ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_tjjqt"]
+
+[node name="Room" unique_id=1607314868 instance=ExtResource("1_2uu1o")]
+
+[node name="Door" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_tjjqt")]
+position = Vector2(552, 0)
+door_type = 1
+door_id = &"room_small_2_1"
+target_room = "hallway_1"
