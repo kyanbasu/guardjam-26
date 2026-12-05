@@ -1,0 +1,23 @@
+@title Naprawić agregator?
+@task accept_job | Pogadaj ze Staruszkiem
+
+[start]
+Staruszek: Słucham, młodzieńcze.
+?if_outcome agregator_act1_self:repaired_by_yourself
+* Chciałem zobaczyć jak się trzymacie -> refused
+?else
+* Popros go o naprawę agregatu -> accepted
+* Nie... -> refused
+?endif
+
+[accepted]
+Staruszek: Agregat? Ano, ano…
+Staruszek: Proszę! Mamy znowu prąd! 
+Staruszek: Światła w całym budynku i winda powinny działać bez zarzutu.
+!complete_task accept_job
+!outcome repaired_by_old_man
+
+[refused]
+Protagonista: Ja... chciałem tylko zobaczyć jak się trzymacie.
+Staruszek: Biorąc pod uwagę co u diabła dzieje się na zewnątrz to trzymamy się całkiem dobrze.
+!outcome refused

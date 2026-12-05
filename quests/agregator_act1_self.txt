@@ -1,0 +1,30 @@
+@title Naprawić agregator?
+@task accept_job | Podejmij decyzję!
+
+[start]
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+Protagonista: Staruszek już naprawił agregator!
+
+!outcome refused
+
+?else
+Protagonista: Wydaje mi się, że ten agregator generuje prąd w całym pensjonacie. 
+
+Protagonista: Mógłbym spróbować go naprawić, ale zupełnie się na tym nie znam…
+Protagonista: Powinienem sam się za to zabierać…?
+
+* Jasne! -> accepted
+* Nie... -> refused
+?endif
+
+
+
+
+[accepted]
+Protagonista: Do dzieła!
+!complete_task accept_job
+!outcome repaired_by_yourself
+
+[refused]
+Protagonista: Racja, może znajdę kogoś kto zna się na majsterkowaniu…?
+!outcome refused

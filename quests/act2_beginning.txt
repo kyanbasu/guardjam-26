@@ -1,0 +1,40 @@
+@title Wszyscy bezpieczni?
+@task accept_job | Czy to koniec kłopotów?
+
+[start]
+Staruszek: Hm… tak, zdaje się że są tu wszyscy goście, którzy się u nas zameldowali. Zgadza się, Liliano?
+Staruszka: Tak, Mietku.
+Staruszek: Mieczy… a zresztą, co będę gadał do ściany…
+
+?if_outcome radio_old_man:helped_the_old_man
+Radio: T… te…. Test, test…. Raz dw…. Dwa trzy. Słychać dobrze?
+Staruszek: Hę?
+Matka: To pomoc! To na pewno wojsko!
+Radio: Witam serdecznie, goście Safe Hill Inn. Ufam, iż posiadacie tam w środku radio, które może wyłapać transmisję mojego głosu na wasz język.
+Radio: Oto mówię do was ja, Groźny Smok Maurycy.
+Radio: Ileż to już godzin tak droczę się z wami bez żadnej większej rozrywki?
+Radio: Powoli zaczyna mnie to nużyć. 
+Radio: Zróbmy więc tak: za dokładnie 2 godziny wkroczę do waszego budynku niszcząc każdą duszyczkę napotkaną na drodze. 
+Radio: Nie odpuszczę póki ostatni z was nie dołączy do swych pradziadów hen za rzeką Styks.
+Radio: Nawet nie myślcie o wyjściu z budynku. Obiecuję, że pożrę was wtedy od razu.
+Radio: Do zobaczenia wkrótce.
+Dziecko: M-mamo…?
+Mąż: No ładnie…
+Dziecko: M-mamo…?
+Mąż: No ładnie…
+Żona: M-Michal, co teraz?
+Staruszek: Gadzina jedna…
+Staruszka: O niebiosa…
+Matka: …
+Kucharz: Mamma mia!
+
+* Jasne! -> accepted
+* Nie... -> refused
+
+?else
+
+Narrator: Wszyscy rozsiedliście się wygodnie w waszym miejscu spotkania. Patrzyliście na siebie pełni strachu i niepewności. Ci, którym odmówiłeś pomocy, zdawali się mieć na twarzy większy lęk od pozostałych. Siedzieliście w ciszy, oczekując w spokoju na wybawienie w postaci służb, które, jak mieliście nadzieję, powinny niedługo nadjechać. Nikt z was nie chapał się do przejęcia inicjatywy, i tak wszyscy utknęliście w spokojnej stagnacji. Niestety, 2 godziny później nagle wydarzyło się coś potwornego, co zabiło was na miejscu. Bez radia nie mieliście okazji dowiedzieć się o tym zawczasu…
+
+
+!outcome death
+?endif

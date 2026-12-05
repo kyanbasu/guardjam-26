@@ -1,0 +1,12 @@
+@title Rozmowa z mężem
+@task accept_job | Porozmawiaj z towarzyszem niedoli.
+
+[start]
+!if_outcome act1_calming_married_couple:rejected
+Mąż: Każdy ratuje tu własny zadek. Nie mamy o czym dyskutować.
+!complete_task accept_job
+!outcome completed
+!else
+Mąż: #GitaraMoment
+
+!endif

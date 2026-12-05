@@ -1,0 +1,49 @@
+@title Pomóż matce
+@task accept_job | Porozmawiaj z towarzyszem niedoli.
+@task find_tymus | Znajdź dziecko
+
+
+[start]
+?if_task accept_job
+* Cześć. -> did_you_find_him
+
+?else
+
+Matka: Przepraszam pana, czy widział pan moje dziecko?
+Matka: Mały chłopiec, 7 lat, ok. 130cm wzrostu…
+Matka: N-nie…? O matulo…
+Matka: Bawiliśmy się w chowanego po całym pensjonacie zanim przyleciał ten cały smok.
+Matka: Biedny Tymuś pewnie skulił się w swojej kryjówce i nie chce wyjść…
+Matka: Pomógłby mi pan go szukać?
+* Tak -> accepted
+* Nie -> rejected
+?endif
+[did_you_find_him]
+Matka: Dzień dobry. Czy znalazł pan już mojego Tymusia?
+
+?if_task act1_kid:accept_job
+* Tak, znalazłem! -> did_find_him
+?endif
+
+* Jeszcze szukam -> did_not_find
+
+[did_find_him]
+Matka: Znalazłeś Tymusia?! Wspaniale!
+Matka: Nie chciał z tobą iść? Złote dziecko, dobrze go jednak wychowałam.
+Matka: Mamy specjalne hasło, jeśli ktoś obcy powie „budyń z kisielem” to znaczy, że faktycznie ja go przysłałam.
+Matka: P-poszłabym po niego sama, ale za bardzo się boję…
+Matka: Pójdź proszę po niego. Jak tylko wypowiesz tajne hasło to ci zaufa, spokojnie!
+!complete_task find_tymus
+!outcome accepted
+
+[did_not_find]
+Matka: D-dobrze. Ale błagam, niech się pan pospieszy!
+!pause start
+
+
+[accepted]
+
+Matka: Dziękuję, dziękuję!
+Matka: Pójdę usiąść razem z innymi, niech pan przyprowadzi tam mojego Tymusia kiedy go pan znajdzie.
+!complete_task accept_job
+!pause start
