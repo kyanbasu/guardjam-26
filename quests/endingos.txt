@@ -1,0 +1,172 @@
+@title Ending
+@task accept_job | Posłuchaj konsekwencji swoich czynów
+[start]
+Narrator: I tak, po przygotowaniach, grupa pechowych gości pensjonatu zaszyła się w swoim schronie.
+Narrator: Ciężko nie podsumować następnych wydarzeń słynnym powiedzeniem "jak sobie pościelesz tak się wyśpisz":
+
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+* Hę? -> agregatZyje
+?else
+?if_outcome act2_old_man_happy_agregat_done:accepted
+* Hę? -> agregatZyje
+?else
+* Hę? -> agregatNiezyje
+?endif
+?endif
+
+
+
+[agregatZyje]
+Narrator: Dzięki niesamowitym zdolnościom pana Mieczysława agregat pensjonatu został naprawiony i zapewnił wszystkim komfort ogrzewania.
+?if_outcome act2_babcia_szalik
+Narrator: Na szczęście dzięki twojej pomocy jego żona była w stanie przynieść wszystkim koce, jeszcze bardziej poprawiły ogólny komfort ludzi.
+?else
+Narrator: Jego stara i słaba żona niestety sama nie zdołała przynieść ze strychu kocy, aczkolwiek nikt aż tak na to nie narzekał.
+?endif
+
+?if_outcome act1_calming_married_couple:accepted
+... -> coupleGoodGood
+?else
+... -> coupleGoodBad
+?endif
+
+[coupleGoodGood]
+Narrator: Młode małżeństwo, wdzięczne za twoją pomoc, podnosiło wszystkich na duchu.
+
+?if_outcome act2_husband:accepted
+Narrator: Gitara małżonka, którą wspaniałomyślnie przyniosłeś, umilała każdemu długie godziny i pozwalała zapomnieć o czającym się zagrożeniu.
+?endif
+
+
+[coupleGoodBad]
+Narrator: Młode małżeńśtwo, któremu nikt nie ukazał ani krzty współczucia, siedziało cały czas naburmuszone w rogu.
+
+[chefDobrze]
+Narrator: Kucharz, który dzięki twoim staraniom przekonał się do waszej grupy, próbował podnosić wszystkich na duchu przepysznymi posiłkami.
+Narrator: Każdy zajadał jego ciepłe posiłki ze smakiem i z uśmiechem za nie dziękował.
+?if_outcome act1_kid:accepted
+* ... -> matkaDobrze
+?else
+* ... -> matkaGorzej
+?endif
+
+
+[chefGorzej]
+Narrator: Kucharz siedział stale poirytowany i wyglądał jakby miał w każdej chwili wybuchnąć.
+?if_outcome act1_kid:accepted
+* ... -> matkaDobrze
+?else
+* ... -> matkaGorzej
+?endif
+
+[matkaDobrze]
+Narrator: Matka z dzieckiem zajmowali się głównie sobą. Na szczęście dziecko, dażące cię i innych jakimś szacunkiem, nie fikało.
+?if_outcome act2_water_quest:accepted
+* ... -> WodaJestDobrze
+?else
+* ... -> wodaNieJestDobrze
+?endif
+
+
+[matkaGorzej]
+Narrator: Matka dziecka chodziła stale zdenerwowana. Nie była w stanie zapanować nad swoim stale płaczącycm i krzyczącym dzieckiem, które doprowadzało wszystkich do białej gorączki.
+?if_outcome act2_water_quest:accepted
+* ... -> WodaJestDobrze
+?else
+* ... -> wodaNieJestDobrze
+?endif
+[WodaJestDobrze]
+Narrator: I najważniejsze, dzięki wspólnym staraniom udało ci się zgromadzić dostatecznie dużo wody aby każdemu było aż nadto.
+* ... -> WszyscyZyja
+
+[wodaNieJestDobrze]
+Narrator: Niestety nie udało ci się zebrać wystarczającą ilość wody aby było to wystarczająco.
+Narrator: Na szczęście dzięki twojej heroicznej postawie udało się uniknąć większych napięć i wszyscy dzielili się wodą po równo.
+
+* ... -> WszyscyZyja
+
+[WszyscyZyja]
+Narrator: Koniec końców dzięki twojej heroicznej postawie i wyróżnienie się wśród tłumu w trackie ataku groźnego smoka udało się przeżyć każdemu do czasu gdy służby przyjechały i uporały się z problemem.
+Narrator: I wszyscy żyli długo i szczęścliwie c
+!outcome koniec
+
+
+[agregatNiezyje]
+Narrator: Niestety agregatu nie udało się uratować, przez co pensjonat nie miał ogrzewania. Dość niefortunne w zimę...
+Narrator: Gdyby tylko pan Mieczysław rzucił na niego okiem...
+
+?if_outcome act2_babcia_szalik
+Narrator: Na szczęście dzięki twojej pomocy jego żona była w stanie przynieść wszystkim koce, które delikatnie poprawiły problem niskich temperatur.
+?else
+Narrator: Gdyby tego było mało, jego stara i słaba żona nie zdołała przynieść wszystkim w popłochu koców, co jeszcze bardziej spotęgowało problem mrozu...
+
+?endif
+
+?if_outcome act1_calming_married_couple:accepted
+... -> coupleBadGood
+?else
+... -> coupleBadBad
+?endif
+
+
+
+[coupleBadGood]
+Narrator: Młode małżeństwo, wdzięczne za twoją pomoc, podnosiło wszystkich na duchu.
+
+?if_outcome act2_husband:accepted
+Narrator: Gitara małżonka, którą wspaniałomyślnie przyniosłeś, umilała każdemu długie godziny i pozwalała zapomnieć o czającym się zagrożeniu.
+
+* ... -> chefSlabo
+?else
+* ... -> chefTragedia
+
+?endif
+
+
+[coupleBadBad]
+Narrator: Młode małżeńśtwo, któremu nikt nie ukazał ani krzty współczucia, siedziało cały czas naburmuszone w rogu.
+Narrator: Miałeś wrażenie, że młody małżonek stale przeszywał cię wzrokiem...
+
+?if_outcome act1_calming_down_chef:accepted
+* ... -> chefSlabo
+?else
+* ... -> chefTragedia
+
+?endif
+
+[chefSlabo]
+Narrator: Kucharz, który dzięki twoim staraniom przekonał się do waszej grupy, próbował podnosić wszystkich na duchu przepysznymi posiłkami.
+Narrator: Niestety, poirytowani sytuacją ludzie nie zdawali się na wdzięczność za posiłki, przez co z każdym dniem czar i radość w jego oczach coraz bardziej gasły... 
+?if_outcome act1_kid:accepted
+* ... -> matkaSlabo
+?else
+* ... -> matkaTragedia
+?endif
+
+
+
+[chefTragedia]
+Narrator: Kucharz siedział stale poirytowany i wyglądał jakby miał w każdej chwili wybuchnąć.
+Narrator: Stale trzymał swoje narzędzie pracy w zasięgu rąk...
+
+?if_outcome act1_kid:accepted
+* ... -> matkaSlabo
+?else
+* ... -> matkaTragedia
+?endif
+
+
+[matkaSlabo]
+Narrator: Matka z dzieckiem zajmowali się głównie sobą. Na szczęście dziecko, dażące cię i innych jakimś szacunkiem, nie fikało.
+* ... -> wszyscyUmarliKoniec
+
+[matkaTragedia]
+Narrator: Matka dziecka chodziła stale zdenerwowana. Nie była w stanie zapanować nad swoim stale płaczącycm i krzyczącym dzieckiem, które doprowadzało wszystkich do białej gorączki.
+* ... -> wszyscyUmarliKoniec
+
+
+[wszyscyUmarliKoniec]
+Narrator: Niestety, koniec końców w pewnym momencie wszyscy pękli. Nie udało ci się obudzić ducha wspólnoty, przez co finalnie nikt nie pomagał sobie nawzajem.
+Narrator: W pewnym momencie ktoś uderzył kogoś, ktoś komuś oddał, kucharz eskalował konflikt i...
+Narrator: Cóż, służby przyjechały zbyt późno aby uratować was przed smokiem, oraz przed samymi sobą...
+!outcome koniec
