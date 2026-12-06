@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://qgl4eladta7s" path="res://resources/kitchen_pool.tres" id="5_choun"]
 [ext_resource type="Script" uid="uid://dkiqjwf7bo6eg" path="res://scripts/ui/quest_log.gd" id="5_qlog"]
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
-[ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="9_ya4ey"]
+[ext_resource type="SpriteFrames" uid="uid://ckjtdh7xgt0y7" path="res://textures/QuickTimeEvent.aseprite" id="8_trceg"]
 [ext_resource type="Texture2D" uid="uid://n6o5xb8s213c" path="res://textures/QuestgBox.png" id="11_a8y0u"]
 [ext_resource type="Script" uid="uid://cxwspa5psadjd" path="res://scripts/quest_callbacks.gd" id="12_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://dgj2sjy08rusg" path="res://textures/DialogBox.png" id="12_trceg"]
@@ -292,10 +292,14 @@ metadata/_aseprite_wizard_source_file_hash_ = "8880afb9b7cf69d9b30b9ba267ab35bb"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Player" unique_id=182183040]
 visible = false
-position = Vector2(1, -156)
+position = Vector2(1, -164)
 scale = Vector2(4, 4)
-sprite_frames = ExtResource("9_ya4ey")
-animation = &"ENTER"
+sprite_frames = ExtResource("8_trceg")
+autoplay = "default"
+
+[node name="Line2D" type="Line2D" parent="Player" unique_id=927909034]
+position = Vector2(-49, -95)
+points = PackedVector2Array(0, 0, 0, 0)
 
 [node name="Canvas" type="CanvasLayer" parent="." unique_id=578230865]
 
