@@ -114,7 +114,6 @@ position = Vector2(1385, 78)
 position = Vector2(-60, 0)
 
 [node name="act1" type="Node2D" parent="." index="12" unique_id=2015017736]
-visible = false
 
 [node name="dziadekCafeteriaRadio" parent="act1" index="0" unique_id=946116901 instance=ExtResource("5_afbdc")]
 position = Vector2(910, 78)
