@@ -1,0 +1,41 @@
+@title Agregat
+@task accept_job | Agregat? Agregator?
+
+[start]
+
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+
+
+?else
+?if_outcome agregator_act1_self:repaired_by_yourself
+
+?else
+
+?if_outcome act2_old_man_happy_agregat_done:accepted
+
+?else
+* Agregat -> naprawa
+?endif
+
+
+?endif
+
+
+?endif
+
+Protagonista: Jak dobrze, że agregat jest już naprawiony
+
+[naprawa]
+Protagonista: Mogę spróbować naprawić agregat samemu, ale pewnie zajmie mi to duzo czasu...
+Protagonista: Czy powinienem?
+* Tak -> przyjmij
+* Nie -> odmow
+
+
+[odmow]
+Protagonista: Prawda, powinienem znaleźć kogoś, kto się na tym zna...
+!outcome rejected
+
+[przymij]
+Protagonista: Do dzieła!
+!outcome accepted

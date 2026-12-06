@@ -3,6 +3,32 @@
 
 [start]
 
+Staruszek: Co tam, młody?
+
+
+?if_outcome agregat_act1_old_man:repaired_by_old_man
+
+
+?else
+
+* Agregat -> naprawa
+
+
+
+?endif
+
 Staruszek: Daj no mnie tylko znak kiedy będę mógł zacząć robić barykady, z chęcią je zrobię!
+
+
+[naprawa]
+Staruszek: Pomóc no ci jeszcze z tym agregatem, młody?
+* Tak -> completed
+* Nie -> odmowanaprawy 
+
+[completed]
+Staruszek: Proszę ja ciebie bardzo!
 !comeplete_task accept_job
-!outcome completed
+!outcome accepted
+[odmowanaprawy]
+Staruszek: Jakbyś się namyślił to wiesz gdzie mnie szukać.
+!pause naprawa
