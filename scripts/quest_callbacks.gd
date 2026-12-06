@@ -32,6 +32,8 @@ func _ready() -> void:
 
 func _on_generator_fixed(_quest_id: String, _task_id: String) -> void:
 	world._toggle_light(true)
+	
+	
 
 func _on_act1_count(_quest_id: String, _task_id: String) -> void:
 	act1_count += 1
