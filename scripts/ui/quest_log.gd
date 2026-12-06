@@ -37,7 +37,7 @@ func refresh() -> void:
 		title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		title_label.add_theme_color_override("font_color", Color(0.203, 0.139, 0.144, 1.0))
 		quests_container.add_child(title_label)
-		AudioManager.play(sound_arr.pick_random(), "SFX", 0.6, randf_range(0.9, 1.1))
+		AudioManager.play(sound_arr.pick_random(), "SFX", 0.5, randf_range(0.9, 1.1))
 
 		for item in Quests.get_checklist(quest_id):
 			var task_label := Label.new()
@@ -48,7 +48,7 @@ func refresh() -> void:
 			task_label.text = "  %s %s" % [box, item["tooltip"]]
 			task_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			if done:
-				AudioManager.play(sound_arr.pick_random(), "SFX", 1.0, randf_range(0.9, 1.1))
+				AudioManager.play(sound_arr.pick_random(), "SFX", 0.5, randf_range(0.9, 1.1))
 				task_label.modulate = Color(0.89, 0.83, 0.614, 1.0)
 			quests_container.add_child(task_label)
 
