@@ -9,6 +9,9 @@ enum ItemType {
 	CHOCOLAT
 }
 
+const POP = preload("uid://dg7e1bpw21wqq")
+
+
 static var item_tr : Array[String] = ["", "żywność krótkoterminowa", "żywność", "woda", "czekoladka"]
 
 @export var item_type: ItemType = ItemType.QUEST
@@ -39,5 +42,6 @@ func interact() -> void:
 			Quests.set_flag(quest_id, set_flag)
 	else:
 		Inventory.add_item(item_type, item_amount)
+		AudioManager.play(POP)
 
 	consume()
