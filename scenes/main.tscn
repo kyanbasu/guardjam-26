@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://xmbmkevp0ffb"]
+[gd_scene format=4 uid="uid://xmbmkevp0ffb"]
 
 [ext_resource type="Script" uid="uid://btmjgtjvv3xih" path="res://scripts/player_controller.gd" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="1_o5qli"]
@@ -9,9 +9,10 @@
 [ext_resource type="Resource" uid="uid://qgl4eladta7s" path="res://resources/kitchen_pool.tres" id="5_choun"]
 [ext_resource type="Script" uid="uid://dkiqjwf7bo6eg" path="res://scripts/ui/quest_log.gd" id="5_qlog"]
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
-[ext_resource type="SpriteFrames" uid="uid://bedww4th335l1" path="res://textures/NPC/Bohater.aseprite" id="8_choun"]
 [ext_resource type="SpriteFrames" uid="uid://bmhxrx1pck7vd" path="res://textures/W_key.aseprite" id="9_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://n6o5xb8s213c" path="res://textures/QuestgBox.png" id="11_a8y0u"]
 [ext_resource type="Script" uid="uid://cxwspa5psadjd" path="res://scripts/quest_callbacks.gd" id="12_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://dgj2sjy08rusg" path="res://textures/DialogBox.png" id="12_trceg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ib1hk"]
 radius = 37.0
@@ -41,6 +42,183 @@ fill = 3
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 1)
 
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_trceg"]
+_data = PackedByteArray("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")
+size_override = Vector2(160, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8y0u"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbj1t"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(64, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqmmt"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(96, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yc10j"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(128, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jscy8"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(0, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pm3ni"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(32, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6deb"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(64, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og1vs"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(96, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wyq8"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(128, 96, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxglm"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(0, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f3dj"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(32, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq6so"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(64, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv21b"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(96, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tel4y"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(128, 144, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkpxi"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(0, 192, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q0nq"]
+atlas = SubResource("PortableCompressedTexture2D_trceg")
+region = Rect2(32, 192, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dgi5k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8y0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8y0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8y0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkv2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muem4")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gqmmt")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_yc10j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jscy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pm3ni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6deb")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_og1vs")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wyq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxglm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f3dj")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_yq6so")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv21b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tel4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkpxi")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_5q0nq")
+}],
+"loop": 1,
+"name": &"WalkLatarka",
+"speed": 10.0
+}]
+
 [node name="World" type="Node2D" unique_id=443905450 node_paths=PackedStringArray("tooltip", "dialogue_box", "popup_spawn")]
 script = ExtResource("1_tbgi4")
 current_act = 0
@@ -55,8 +233,9 @@ tagged_item_pools = Array[ExtResource("4_85g3d")]([ExtResource("5_choun"), ExtRe
 [node name="RoomContainer" type="Node2D" parent="." unique_id=2119004378]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=721246140 node_paths=PackedStringArray("spotlight", "light")]
-position = Vector2(-3.0559022e-10, 78)
+position = Vector2(-834, 78)
 script = ExtResource("1_0wfyh")
+speed = 380
 spotlight = NodePath("Light")
 light = NodePath("PointLight2D")
 
@@ -79,6 +258,7 @@ texture = SubResource("GradientTexture2D_sugp2")
 texture_scale = 0.3
 
 [node name="Light" type="Node2D" parent="Player" unique_id=1494077700]
+position = Vector2(0, 4)
 
 [node name="PointLight2D2" type="PointLight2D" parent="Player/Light" unique_id=171766872]
 position = Vector2(24, 0)
@@ -86,10 +266,29 @@ texture = SubResource("GradientTexture2D_tipki")
 texture_scale = 2.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1653686159]
+texture_filter = 1
 scale = Vector2(3, 3)
-sprite_frames = ExtResource("8_choun")
+sprite_frames = SubResource("SpriteFrames_dgi5k")
 animation = &"Idle"
 autoplay = "Idle"
+speed_scale = 1.2
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://textures/NPC/Bohater.aseprite",
+"source_uid": 2674745805699218888
+}
+metadata/_aseprite_wizard_source_file_hash_ = "8880afb9b7cf69d9b30b9ba267ab35bb"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Player" unique_id=182183040]
 visible = false
@@ -118,7 +317,16 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = 324.0
 offset_bottom = 150.0
+rotation = -0.017453292
 script = ExtResource("5_qlog")
+
+[node name="TextureRect" type="TextureRect" parent="Canvas/QuestLog" unique_id=1007145744]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-17.03, -20.585)
+offset_transform_scale = Vector2(1.245, 1.245)
+offset_transform_rotation = -0.017453292
+texture = ExtResource("11_a8y0u")
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/QuestLog" unique_id=1891839561]
 layout_mode = 2
@@ -137,11 +345,21 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
+offset_top = 52.0
 offset_right = -24.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+rotation = -0.017453292
 script = ExtResource("4_jyhfs")
+
+[node name="TextureRect" type="TextureRect" parent="Canvas/DialogueBox" unique_id=155191078]
+modulate = Color(1, 1, 1, 0.5686275)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -8.045)
+offset_transform_scale = Vector2(1.255, 1.255)
+texture = ExtResource("12_trceg")
 
 [node name="MarginContainer" type="MarginContainer" parent="Canvas/DialogueBox" unique_id=454831097]
 layout_mode = 2
@@ -159,16 +377,19 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8509804, 0.4, 1)
 
 [node name="TextLabel" type="RichTextLabel" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=486584255]
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0.34901962, 0.24313726, 0.2784314, 1)
 
 [node name="ContinueRow" type="HBoxContainer" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=7100001]
+visible = false
 layout_mode = 2
 alignment = 2
 
 [node name="ContinueButton" type="Button" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer/ContinueRow" unique_id=7100002]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.34901962, 0.24313726, 0.2784314, 1)
 text = "Kontynuuj"
 
 [node name="ChoicesBox" type="VBoxContainer" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=272998863]
@@ -176,6 +397,9 @@ layout_mode = 2
 
 [node name="HintLabel" type="Label" parent="Canvas/DialogueBox/MarginContainer/VBoxContainer" unique_id=452616537]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 17.2)
+offset_transform_rotation = -0.006981317
 theme_override_colors/font_color = Color(0.65, 0.65, 0.65, 1)
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 2
@@ -195,6 +419,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=2012988644]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1983488100]

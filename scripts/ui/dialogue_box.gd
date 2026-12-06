@@ -31,10 +31,14 @@ func show_line(speaker: String, text: String, on_continue: Callable = Callable()
 	continue_row.visible = on_continue.is_valid()
 
 	speaker_label.text = speaker
+	speaker_label.add_theme_color_override("font_color", Color(0.175, 0.119, 0.132, 1.0))
+	speaker_label.add_theme_font_size_override("font_size", 24)
 	speaker_label.visible = not speaker.is_empty()
 	text_label.text = text
+	text_label.add_theme_color_override("font_color", Color(0.29, 0.223, 0.171, 1.0))
 
 	hint_label.text = HINT_CONTINUE
+	hint_label.add_theme_color_override("font_color", Color(0.29, 0.223, 0.171, 1.0))
 	hint_label.visible = true
 
 	if continue_row.visible:
@@ -48,6 +52,7 @@ func show_choices(choices: Array[Quests.ChoiceDef], on_selected: Callable) -> vo
 	_clear_choices()
 
 	hint_label.text = HINT_CHOICES
+	hint_label.add_theme_color_override("font_color", Color(0.29, 0.223, 0.171, 1.0))
 	hint_label.visible = true
 
 	for i in choices.size():

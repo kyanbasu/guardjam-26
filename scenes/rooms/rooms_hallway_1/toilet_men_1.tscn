@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://be1inla0vsudy" path="res://textures/rooms/Drzwi_tył.aseprite" id="4_0w5wv"]
 [ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="5_ld8x5"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="6_be4bg"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="7_hex87"]
+[ext_resource type="Texture2D" uid="uid://c1hqob2kb2n10" path="res://textures/ToolBOx.png" id="7_hex87"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_2vlw3"]
 
@@ -45,5 +45,6 @@ quest_task_id = "find_box"
 quest_item_name = "skrzynka z narzędziami"
 
 [node name="Sprite2D" type="Sprite2D" parent="act1/toolbox" index="1" unique_id=1200179806]
-position = Vector2(11, -18)
+position = Vector2(-2, -17)
+scale = Vector2(2.0625, 1.875)
 texture = ExtResource("7_hex87")

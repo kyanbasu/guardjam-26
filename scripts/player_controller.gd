@@ -14,18 +14,18 @@ const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
 
 func get_input():
 	var input_direction = Input.get_axis("left", "right")
-	
+
 	velocity.x = input_direction * speed
 	if(input_direction == 0):
 		animated_sprite_2d.play("Idle")
 	else:
-		animated_sprite_2d.play("Walk")
+		animated_sprite_2d.play("WalkLatarka")
 		var tween = get_tree().create_tween()
 		tween.tween_property(spotlight, "scale:x", input_direction, 0.1)
 		animated_sprite_2d.flip_h = true if input_direction < 0 else false
 
 var step_sound_timer : float = 0.0
-var step_interval : float = 0.42
+var step_interval : float = 0.35
 func _physics_process(_delta):
 	get_input()
 	if velocity.x != 0:

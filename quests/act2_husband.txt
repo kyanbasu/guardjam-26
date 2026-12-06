@@ -2,11 +2,29 @@
 @task accept_job | Porozmawiaj z towarzyszem niedoli.
 
 [start]
+
 !if_outcome act1_calming_married_couple:rejected
 Mąż: Każdy ratuje tu własny zadek. Nie mamy o czym dyskutować.
 !complete_task accept_job
-!outcome completed
+
 !else
-Mąż: #GitaraMoment
+Mąż: Hej! Wybacz, że proszę cię o takie rzeczy, ale czy mógłbyś proszę przynieść moją gitarę z mojego mieszkania?
+
+* Przynieś -> przyniesz
+* Odmów -> ok
+
 
 !endif
+
+[przyniesz]
+Mąż: Dziękuję ci bardzo!
+Narrator: I tak oto samodzielnie udajesz się w kolejną rundkę dookoła pensjonatu w poszukiwaniu gitary.
+Narrator: Po krótkich poszukiwaniach szybko ją odnalazłeś.
+!outcome accepted
+
+
+
+
+[ok]
+Mąż: Oh, ok.
+!outcome rejected

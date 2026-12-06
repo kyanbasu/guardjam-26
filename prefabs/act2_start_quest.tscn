@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ckbuwgk63pyny"]
+
+[ext_resource type="Script" uid="uid://no3vb3cljk27" path="res://scripts/interact_quest.gd" id="1_37esl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ib1hk"]
+radius = 100.0
+
+[node name="Node2D" type="Area2D" unique_id=386360159]
+script = ExtResource("1_37esl")
+quest_id = "act2_beginning"
+activate_on_entry = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1004699400]
+shape = SubResource("CircleShape2D_ib1hk")

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://cngkutng5em0" path="res://prefabs/door.tscn" id="2_4g7wp"]
 [ext_resource type="Texture2D" uid="uid://2m30unklnxdh" path="res://textures/rooms/Parter.png" id="2_55vq1"]
 [ext_resource type="Material" uid="uid://csq8xkivxw7tq" path="res://textures/unlit_material.tres" id="4_cj3f3"]
+[ext_resource type="Script" uid="uid://l5diq3slg7ex" path="res://scripts/open_kitchen.gd" id="5_7qhhp"]
 [ext_resource type="PackedScene" uid="uid://2dwd1mqul5bb" path="res://prefabs/NPC.tscn" id="5_afbdc"]
 [ext_resource type="SpriteFrames" uid="uid://nn7ircs6wppm" path="res://textures/NPC/Babcia.aseprite" id="6_3gdca"]
 [ext_resource type="SpriteFrames" uid="uid://dtpxdu4h1wi8g" path="res://textures/rooms/Elevator_Sign.aseprite" id="6_55vq1"]
@@ -12,9 +13,16 @@
 [ext_resource type="Texture2D" uid="uid://bhlcwki7pmuj" path="res://textures/square.jpg" id="9_y4h1y"]
 [ext_resource type="SpriteFrames" uid="uid://dr2l1pu2t56cw" path="res://textures/NPC/ZiomWózek.aseprite" id="11_cj3f3"]
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="11_kjfvn"]
+[ext_resource type="SpriteFrames" uid="uid://dax54rkifqdnv" path="res://textures/NPC/Kucharz_Głowa.ase" id="12_0mc0p"]
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="12_bjxbk"]
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
+[ext_resource type="Script" uid="uid://bbi4c6isbljas" path="res://scripts/quest_event_listener.gd" id="19_0mc0p"]
+[ext_resource type="SpriteFrames" uid="uid://da2jfdw234qcc" path="res://textures/NPC/Smoku.aseprite" id="19_necpo"]
+[ext_resource type="PackedScene" uid="uid://bcv3gory40kot" path="res://prefabs/Clock.tscn" id="19_s6qc4"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ib1hk"]
+polygon = PackedVector2Array(-1391, -11, -1376, -9, -1376, -166, 1450, -214, 1428, -549, -1417, -390)
 
 [sub_resource type="ImageTexture" id="ImageTexture_qsntb"]
 
@@ -36,9 +44,21 @@ position = Vector2(-1043, 78)
 position = Vector2(378, 0)
 
 [node name="bg lol" parent="Background" index="0" unique_id=714010929]
+light_mask = 9
 position = Vector2(-437, -3.0559022e-10)
 texture = ExtResource("2_55vq1")
 flip_h = true
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Background" index="1" unique_id=283495815]
+occluder = SubResource("OccluderPolygon2D_ib1hk")
+
+[node name="PointLight2D" type="PointLight2D" parent="Background" index="2" unique_id=1993860255]
+position = Vector2(-1938, -840)
+scale = Vector2(100, 100)
+range_item_cull_mask = 5
+shadow_enabled = true
+texture = ExtResource("9_y4h1y")
+texture_scale = 50.0
 
 [node name="hallway_1" parent="." index="3" unique_id=1183352086 instance=ExtResource("2_4g7wp")]
 position = Vector2(498, 78)
@@ -58,6 +78,9 @@ monitoring = false
 door_id = &"kitchen"
 target_room = "kitchen"
 texture = SubResource("ImageTexture_gx6vt")
+
+[node name="Node" type="Node" parent="kitchen" index="4" unique_id=1108153170]
+script = ExtResource("5_7qhhp")
 
 [node name="paralaxa" parent="." index="6" unique_id=319995754]
 position = Vector2(0, 78)
@@ -169,17 +192,19 @@ post_behavior = 3
 post_condition = "?if_outcome act1_calming_down_chef:rejected"
 post_behavior_fallback = 3
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chef" index="1" unique_id=1242485422]
-sprite_frames = ExtResource("8_kjfvn")
-animation = &"Idle"
-autoplay = "Idle"
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chef" index="1" unique_id=183432893]
+position = Vector2(0.33333334, -19)
+sprite_frames = ExtResource("12_0mc0p")
+autoplay = "default"
+frame_progress = 0.06331162
+speed_scale = 0.2
 
 [node name="chefCafeteria" parent="act1" index="5" unique_id=27809662 instance=ExtResource("5_afbdc")]
 position = Vector2(1243, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
 post_behavior_fallback = 1
-spawn_condition = "?if_outcome act1_calming_down_chef:rejected ?if_outcome act1_choosing_safe_place:kafeteria"
+spawn_condition = "?if_outcome act1_calming_down_chef:accepted ?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chefCafeteria" index="1" unique_id=1350925893]
 sprite_frames = ExtResource("8_kjfvn")
@@ -202,14 +227,9 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("11_cj3f3")
 animation = &"Idle"
 
-[node name="Zona" parent="act1/InwalidaZiom" index="2" unique_id=1446165450 instance=ExtResource("5_afbdc")]
-position = Vector2(-6.9999924, 91)
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/InwalidaZiom" index="2" unique_id=846210300]
+position = Vector2(-11, 94)
 rotation = -1.5707964
-quest_id = "act1_calming_married_couple"
-post_behavior_fallback = 1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act1/InwalidaZiom/Zona" index="1" unique_id=846210300]
-position = Vector2(-3, -4)
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("12_bjxbk")
 animation = &"Idle"
@@ -240,11 +260,14 @@ sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 
 [node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
-visible = false
+script = ExtResource("19_0mc0p")
 
 [node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
 position = Vector2(724, 78)
 scale = Vector2(3, 3)
+quest_id = "act2_babcia_szalik"
+post_behavior_fallback = 1
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandma" index="1" unique_id=822377860]
 sprite_frames = ExtResource("6_3gdca")
@@ -254,7 +277,8 @@ autoplay = "Idle"
 [node name="grandpa" parent="act2" index="1" unique_id=1655090021 instance=ExtResource("5_afbdc")]
 position = Vector2(1016, 78)
 scale = Vector2(3, 3)
-quest_id = "agregat_act1_old_man"
+quest_id = "act2_old_man_happy_agregat_done"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandpa" index="1" unique_id=1930801120]
 sprite_frames = ExtResource("7_y4h1y")
@@ -266,6 +290,7 @@ flip_h = true
 position = Vector2(1126, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_chef"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/chef" index="1" unique_id=1664743740]
 sprite_frames = ExtResource("8_kjfvn")
@@ -276,6 +301,7 @@ autoplay = "Idle"
 position = Vector2(916, 78)
 scale = Vector2(3, 3)
 quest_id = "act2_mother"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/baba" index="1" unique_id=1454931603]
 sprite_frames = ExtResource("13_pxu0i")
@@ -285,8 +311,39 @@ autoplay = "Idle"
 [node name="kidos" parent="act2" index="4" unique_id=1568186138 instance=ExtResource("5_afbdc")]
 position = Vector2(1414, 78)
 scale = Vector2(3, 3)
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/kidos" index="1" unique_id=764697011]
 sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="act2" index="5" unique_id=1762370012]
+
+[node name="MarginContainer" type="MarginContainer" parent="act2/CanvasLayer" index="0" unique_id=1220594943]
+offset_left = 812.0
+offset_top = 14.0
+offset_right = 852.0
+offset_bottom = 54.0
+
+[node name="Clock" parent="act2/CanvasLayer/MarginContainer" index="0" unique_id=696033704 instance=ExtResource("19_s6qc4")]
+layout_mode = 2
+
+[node name="Timer" type="Timer" parent="act2/CanvasLayer/MarginContainer/Clock" index="3" unique_id=1128461933]
+autostart = true
+
+[node name="eventChecking" type="Node2D" parent="act2" index="6" unique_id=1244121000]
+
+[node name="act3" type="Node2D" parent="." index="14" unique_id=389112284]
+position = Vector2(397, -15)
+
+[node name="Smoku" type="AnimatedSprite2D" parent="." index="15" unique_id=1952088800]
+position = Vector2(-1782.0001, -6.000002)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("19_necpo")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
+
+[connection signal="end" from="act2/CanvasLayer/MarginContainer/Clock" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_end"]
+[connection signal="timeout" from="act2/CanvasLayer/MarginContainer/Clock/Timer" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_timer_timeout"]

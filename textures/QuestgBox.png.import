@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqq2kcxvaj38j"
-path="res://.godot/imported/Kucharz_Głowa.png-5ce20f873ab161d51fca2554feecb34c.ctex"
+uid="uid://n6o5xb8s213c"
+path="res://.godot/imported/QuestgBox.png-4bc7d341de1664ab568345d36ddfe4db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/NPC/Kucharz_Głowa.png"
-dest_files=["res://.godot/imported/Kucharz_Głowa.png-5ce20f873ab161d51fca2554feecb34c.ctex"]
+source_file="res://textures/QuestgBox.png"
+dest_files=["res://.godot/imported/QuestgBox.png-4bc7d341de1664ab568345d36ddfe4db.ctex"]
 
 [params]
 

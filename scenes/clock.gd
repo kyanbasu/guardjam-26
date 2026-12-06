@@ -18,6 +18,7 @@ func check_treshold():
 		animated_sprite_2d.speed_scale = 0.0
 
 #To cię Bartku chyba interesuje najbardziej
+#Dzieki wielkie - Konrad
 func go_to_next_timestamp():
 	#tween rotacji wskasówki zegara
 	var rotation_tween = create_tween()
