@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://prefabs/item_spawn_marker.tscn" id="11_kjfvn"]
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="12_bjxbk"]
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
+[ext_resource type="Texture2D" uid="uid://bqq2kcxvaj38j" path="res://textures/NPC/Kucharz_Głowa.png" id="13_0mc0p"]
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
 [ext_resource type="Script" uid="uid://bbi4c6isbljas" path="res://scripts/quest_event_listener.gd" id="19_0mc0p"]
 [ext_resource type="SpriteFrames" uid="uid://da2jfdw234qcc" path="res://textures/NPC/Smoku.aseprite" id="19_necpo"]
@@ -191,10 +192,9 @@ post_behavior = 3
 post_condition = "?if_outcome act1_calming_down_chef:rejected"
 post_behavior_fallback = 3
 
-[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act1/chef" index="1" unique_id=1242485422]
-sprite_frames = ExtResource("8_kjfvn")
-animation = &"Idle"
-autoplay = "Idle"
+[node name="AnimatedSprite2D2" type="Sprite2D" parent="act1/chef" index="1" unique_id=740672410]
+position = Vector2(0.33333334, -19)
+texture = ExtResource("13_0mc0p")
 
 [node name="chefCafeteria" parent="act1" index="5" unique_id=27809662 instance=ExtResource("5_afbdc")]
 position = Vector2(1243, 78)

@@ -19,7 +19,7 @@ func get_input():
 	if(input_direction == 0):
 		animated_sprite_2d.play("Idle")
 	else:
-		animated_sprite_2d.play("Walk")
+		animated_sprite_2d.play("WalkLatarka")
 		var tween = get_tree().create_tween()
 		tween.tween_property(spotlight, "scale:x", input_direction, 0.1)
 		animated_sprite_2d.flip_h = true if input_direction < 0 else false
