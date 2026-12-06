@@ -12,7 +12,7 @@ signal end
 
 func _ready() -> void:
 	animated_sprite_2d.frame_changed.connect(check_treshold)
-
+	animated_sprite_2d.global_position=global_position + Vector2(64,64)
 
 
 func check_treshold():
@@ -23,9 +23,7 @@ func check_treshold():
 func go_to_next_timestamp():
 	#tween rotacji wskasówki zegara
 	var rotation_tween = create_tween()
-	rotation_tween.tween_property(tip, "rotation_degrees", tip.rotation_degrees + 90, 1.0)\
-	.set_trans(Tween.TRANS_CUBIC)\
-	.set_ease(Tween.EASE_IN)
+	rotation_tween.tween_property(tip, "rotation_degrees", tip.rotation_degrees + 90, 1.0)
 
 	#cień porusza się za wskazówką
 	next_treshold += frames_to_next_pos

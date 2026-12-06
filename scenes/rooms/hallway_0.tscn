@@ -318,13 +318,16 @@ autoplay = "Idle"
 [node name="CanvasLayer" type="CanvasLayer" parent="act2" index="5" unique_id=1762370012]
 
 [node name="MarginContainer" type="MarginContainer" parent="act2/CanvasLayer" index="0" unique_id=1220594943]
-offset_left = 184.0
-offset_top = 9.0
-offset_right = 224.0
-offset_bottom = 49.0
+offset_left = 812.0
+offset_top = 14.0
+offset_right = 852.0
+offset_bottom = 54.0
 
 [node name="Clock" parent="act2/CanvasLayer/MarginContainer" index="0" unique_id=696033704 instance=ExtResource("19_s6qc4")]
 layout_mode = 2
+
+[node name="Timer" type="Timer" parent="act2/CanvasLayer/MarginContainer/Clock" index="3" unique_id=1128461933]
+autostart = true
 
 [node name="eventChecking" type="Node2D" parent="act2" index="6" unique_id=1244121000]
 
@@ -340,3 +343,4 @@ autoplay = "Idle"
 flip_h = true
 
 [connection signal="end" from="act2/CanvasLayer/MarginContainer/Clock" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_end"]
+[connection signal="timeout" from="act2/CanvasLayer/MarginContainer/Clock/Timer" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_timer_timeout"]
