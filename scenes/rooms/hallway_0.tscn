@@ -16,6 +16,8 @@
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="12_bjxbk"]
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
+[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="17_xk57x"]
+[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="18_s6qc4"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ib1hk"]
 polygon = PackedVector2Array(-1391, -11, -1376, -9, -1376, -166, 1450, -214, 1428, -549, -1417, -390)
@@ -253,6 +255,16 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 
+[node name="toolbox" parent="act1" index="9" unique_id=1701922281 instance=ExtResource("17_xk57x")]
+position = Vector2(250, 108)
+quest_id = "radio_old_man"
+quest_task_id = "find_box"
+quest_item_name = "skrzynka z narzędziami"
+
+[node name="Sprite2D" type="Sprite2D" parent="act1/toolbox" index="1" unique_id=163108438]
+position = Vector2(11, -18)
+texture = ExtResource("18_s6qc4")
+
 [node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
 
 [node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
@@ -308,3 +320,6 @@ spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="act3" type="Node2D" parent="." index="14" unique_id=389112284]
+position = Vector2(397, -15)

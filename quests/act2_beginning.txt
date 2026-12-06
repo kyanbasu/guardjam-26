@@ -20,21 +20,24 @@ Radio: Nawet nie myślcie o wyjściu z budynku. Obiecuję, że pożrę was wtedy
 Radio: Do zobaczenia wkrótce.
 Dziecko: M-mamo…?
 Mąż: No ładnie…
-Dziecko: M-mamo…?
-Mąż: No ładnie…
 Żona: M-Michal, co teraz?
 Staruszek: Gadzina jedna…
 Staruszka: O niebiosa…
 Matka: …
 Kucharz: Mamma mia!
 
-* Jasne! -> accepted
-* Nie... -> refused
+* Tragedia! -> live
 
 ?else
 
 Narrator: Wszyscy rozsiedliście się wygodnie w waszym miejscu spotkania. Patrzyliście na siebie pełni strachu i niepewności. Ci, którym odmówiłeś pomocy, zdawali się mieć na twarzy większy lęk od pozostałych. Siedzieliście w ciszy, oczekując w spokoju na wybawienie w postaci służb, które, jak mieliście nadzieję, powinny niedługo nadjechać. Nikt z was nie chapał się do przejęcia inicjatywy, i tak wszyscy utknęliście w spokojnej stagnacji. Niestety, 2 godziny później nagle wydarzyło się coś potwornego, co zabiło was na miejscu. Bez radia nie mieliście okazji dowiedzieć się o tym zawczasu…
 
+* O nie! -> death
 
-!outcome death
 ?endif
+
+[live]
+!outcome live
+
+[death]
+!outcome death

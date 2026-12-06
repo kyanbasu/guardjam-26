@@ -173,6 +173,10 @@ func _apply_post_quest_state(animate: bool = true) -> void:
 func _despawn(animate: bool) -> void:
 	WorldState.mark_consumed(_uid)
 	disable_interaction()
+	
+	for child in get_children():
+		if child is Interactable:
+			child.disable_interaction()
 
 	if _spawn_tween != null and _spawn_tween.is_valid():
 		_spawn_tween.kill()

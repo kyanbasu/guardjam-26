@@ -35,7 +35,8 @@ var _room_paths: Dictionary[String, String] = {}
 # room_id -> Array of { marker_path, marker_key, entry }
 var _item_spawn_plan: Dictionary[String, Array] = {}
 
-var next_act_queued := false
+var next_act_queued
+signal after_dialog
 
 const ROOMS_DIR := "res://scenes/rooms"
 const DEFAULT_ITEM_POOL_PATH := "res://resources/item_pool.tres"
@@ -51,6 +52,7 @@ func _ready() -> void:
 
 	_index_rooms(ROOMS_DIR)
 	Inventory.reset()
+	Quests.reset()
 	Quests.load_all("res://quests")
 	WorldState.reset()
 	_plan_item_spawns()
@@ -82,9 +84,7 @@ func cutscene():
 	player.set_physics_process(true)
 
 func on_dialogue_end() -> void:
-	if next_act_queued:
-		next_act_queued = false
-		_next_act()
+	after_dialog.emit()
 
 func _index_rooms(dir_path: String) -> void:
 	var dir := DirAccess.open(dir_path)
@@ -213,7 +213,6 @@ func _load_room(room_id: String, pair_door_id: StringName) -> void:
 				new_room.remove_child(act_node)
 			else:
 				act_node.visible = true
-			
 
 	_spawn_room_items(new_room, room_id)
 
@@ -444,6 +443,16 @@ func _next_act(load_scene: bool = true) -> void:
 
 	current_act += 1
 
+	if current_act == ACTS.ACT2:
+		if Quests.get_outcome("act1_choosing_safe_place") == "kafeteria":
+			await _load_room("hallway_0", "0_basement")
+		else:
+			await _load_room("basement", "0_basement")
+			
+		var qst = load("res://prefabs/act2_start_quest.tscn").instantiate()
+		player.add_child(qst)
+
+
 	if current_act == ACTS.ACT3:
 		if Quests.get_outcome("agregator_act1_self") != "":
 			_toggle_light(false)
@@ -455,9 +464,23 @@ func _next_act(load_scene: bool = true) -> void:
 	if Fader:
 		await Fader._fade_in()
 
-	player.set_physics_process(true)
 	_is_transitioning = false
 
+	if current_act == ACTS.ACT2:
+		return
+
+	player.set_physics_process(true)
+
+func _end_screen(msg: String) -> void:
+	_is_transitioning = true
+	player.set_physics_process(false)
+
+	if Fader:
+		await Fader._fade_out(msg)
+	
+	await get_tree().create_timer(2).timeout
+
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _toggle_light(enabled: bool) -> void:
 	player._toggle_light(!enabled)
