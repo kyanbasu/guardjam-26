@@ -5,6 +5,8 @@ signal enter
 signal exit
 
 const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
+const HEART_BEAT = preload("uid://cro8fwbqc77us")
+
 
 @export var speed = 400
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -77,6 +79,9 @@ func _process(_delta):
 			line_2d.set_point_position(1, Vector2(0,0))
 
 func start_quick_time_event():
+	var heart_beat : AudioInstance = AudioManager.play(HEART_BEAT)
+	heart_beat.interpolate_volume(0.0, 4.0) 
+	Music.change_music_volume(0.2)
 	self.set_physics_process(false)
 	print("start qte")
 	quick_time_event = true
@@ -89,6 +94,7 @@ func start_quick_time_event():
 	tween.tween_property(camera_2d, "zoom", Vector2(2.0, 2.0), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	
 func stop_quick_time_event():
+	Music.change_music_volume(1.0)
 	print("stop qte")
 	line_2d.hide()
 	quick_hint.hide()

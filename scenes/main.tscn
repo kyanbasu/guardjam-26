@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://c8s3s5tnjk708" path="res://resources/item_pool.tres" id="6_pool"]
 [ext_resource type="SpriteFrames" uid="uid://ckjtdh7xgt0y7" path="res://textures/QuickTimeEvent.aseprite" id="8_trceg"]
 [ext_resource type="Texture2D" uid="uid://c0vmu6egt0148" path="res://textures/Heart.png" id="9_a8y0u"]
+[ext_resource type="FontFile" uid="uid://d28ma2m6dkp5w" path="res://textures/m6x11.ttf" id="10_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://n6o5xb8s213c" path="res://textures/QuestgBox.png" id="11_a8y0u"]
 [ext_resource type="Script" uid="uid://cxwspa5psadjd" path="res://scripts/quest_callbacks.gd" id="12_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://dgj2sjy08rusg" path="res://textures/DialogBox.png" id="12_trceg"]
@@ -293,31 +294,32 @@ metadata/_aseprite_wizard_source_file_hash_ = "8880afb9b7cf69d9b30b9ba267ab35bb"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Player" unique_id=182183040]
 visible = false
-position = Vector2(1, -164)
+position = Vector2(3, -137)
 scale = Vector2(4, 4)
 sprite_frames = ExtResource("8_trceg")
 autoplay = "default"
 
 [node name="Line2D" type="Line2D" parent="Player" unique_id=927909034]
 visible = false
-position = Vector2(-49, -95)
+position = Vector2(-50, -81)
 points = PackedVector2Array(0, 0, 0, 0)
 
 [node name="Sprite2D2" type="Sprite2D" parent="Player" unique_id=345341629]
 visible = false
-position = Vector2(92, -60)
+position = Vector2(100, -35)
 texture = ExtResource("9_a8y0u")
 
 [node name="Label" type="Label" parent="Player" unique_id=725897698]
 visible = false
-offset_left = -97.0
-offset_top = -299.0
-offset_right = 74.0
-offset_bottom = -232.0
+offset_left = -82.0
+offset_top = -231.0
+offset_right = 89.0
+offset_bottom = -164.0
 offset_transform_enabled = true
 offset_transform_rotation = -0.017453292
+theme_override_fonts/font = ExtResource("10_jkv2x")
 theme_override_font_sizes/font_size = 48
-text = "Breath!"
+text = "Oddychaj!"
 horizontal_alignment = 1
 vertical_alignment = 1
 

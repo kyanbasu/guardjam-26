@@ -15,6 +15,13 @@ func _ready() -> void:
 	reset_music()
 	music1.finished.connect(reset_music)
 
+func change_music_volume(new_vol : float = 1.0):
+	music1.volume_linear = new_vol
+	music2.volume_linear = new_vol
+	music3.volume_linear = new_vol
+	if is_instance_valid(music4):
+		music4.volume_linear = new_vol
+
 func reset_music():
 	for audio_chanel in AudioManager.audio_instances:
 		for audio_instance in AudioManager.audio_instances[audio_chanel]:
