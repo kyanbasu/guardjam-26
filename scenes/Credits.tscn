@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bpu6e3odr2sua"]
+
+[ext_resource type="Script" uid="uid://brtwfadudrunf" path="res://scenes/rich_text_label.gd" id="1_hi4w3"]
+[ext_resource type="Script" uid="uid://b5nxgirfgcus4" path="res://scenes/credits.gd" id="1_spvsy"]
+[ext_resource type="FontFile" uid="uid://d28ma2m6dkp5w" path="res://textures/m6x11.ttf" id="2_gw1d4"]
+
+[node name="Credits" type="Control" unique_id=1133921273]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_spvsy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=80388721]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=19390964]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 95.0
+offset_right = 870.0
+offset_bottom = 456.0
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="VBoxContainer" unique_id=975470347]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_gw1d4")
+theme_override_font_sizes/normal_font_size = 64
+text = "Bartek \"bnm\" Płuciennik"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+script = ExtResource("1_hi4w3")
+text_speed = 13
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=746742483]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_gw1d4")
+theme_override_font_sizes/normal_font_size = 64
+text = "Konrad \"RozrywkaFan\" Pietrzak"
+fit_content = true
+autowrap_mode = 0
+autowrap_trim_flags = 0
+horizontal_alignment = 1
+script = ExtResource("1_hi4w3")
+text_speed = 16
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer" unique_id=1556983997]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_gw1d4")
+theme_override_font_sizes/normal_font_size = 64
+text = "Pavel \"Apllepie\" Huryn"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+script = ExtResource("1_hi4w3")
+text_speed = 17
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="VBoxContainer" unique_id=354978279]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_gw1d4")
+theme_override_font_sizes/normal_font_size = 64
+text = "Maciej \"Glazura\" Suchecki"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+script = ExtResource("1_hi4w3")
+text_speed = 21

@@ -22,6 +22,11 @@ func change_music_volume(new_vol : float = 1.0):
 	if is_instance_valid(music4):
 		music4.volume_linear = new_vol
 
+func stop_music():
+	music1.destroy()
+	music2.destroy()
+	music3.destroy()
+
 func reset_music():
 	for audio_chanel in AudioManager.audio_instances:
 		for audio_instance in AudioManager.audio_instances[audio_chanel]:
