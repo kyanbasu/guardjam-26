@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://brtwfadudrunf" path="res://scenes/rich_text_label.gd" id="1_hi4w3"]
 [ext_resource type="Script" uid="uid://b5nxgirfgcus4" path="res://scenes/credits.gd" id="1_spvsy"]
 [ext_resource type="FontFile" uid="uid://d28ma2m6dkp5w" path="res://textures/m6x11.ttf" id="2_gw1d4"]
+[ext_resource type="Shader" uid="uid://caq2hqaj01tyi" path="res://resources/item_sheder.gdshader" id="4_y8nor"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gw1d4"]
+shader = ExtResource("4_y8nor")
+shader_parameter/intensity = 0.5
+shader_parameter/speed = 2.0
 
 [node name="Credits" type="Control" unique_id=1133921273]
 layout_mode = 3
@@ -70,6 +76,19 @@ layout_mode = 2
 theme_override_fonts/normal_font = ExtResource("2_gw1d4")
 theme_override_font_sizes/normal_font_size = 64
 text = "Maciej \"Glazura\" Suchecki"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+script = ExtResource("1_hi4w3")
+text_speed = 21
+
+[node name="RichTextLabel5" type="RichTextLabel" parent="VBoxContainer" unique_id=1953452104]
+visible = false
+material = SubResource("ShaderMaterial_gw1d4")
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_gw1d4")
+theme_override_font_sizes/normal_font_size = 34
+text = "Press \"escape\" to quit"
 fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
