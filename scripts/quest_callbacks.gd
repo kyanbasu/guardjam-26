@@ -40,6 +40,7 @@ func _ready() -> void:
 
 	# Akt 2
 	Quests.add_outcome_callback("act2_beginning", "death", _act2_early_death)
+	Quests.add_outcome_callback("act2_beginning", "live", _act2_live)
 
 	Quests.add_outcome_callback("act2_babcia_szalik", "accepted", _on_act2_count_15)
 	Quests.add_outcome_callback("act2_husband", "accepted", _on_act2_count_15)
@@ -47,6 +48,8 @@ func _ready() -> void:
 	Quests.add_outcome_callback("act2_water_quest", "acceptedSolo", _on_act2_count_30)
 	Quests.add_outcome_callback("act2_old_man_happy_agregat_done", "accepted", _on_act2_count_15)
 	Quests.add_outcome_callback("act2_agregat_self", "accepted", _on_act2_count_45)
+
+	Quests.add_outcome_callback("act2_outro", "", _end_game)
 
 func _on_generator_fixed(_quest_id: String, _task_id: String) -> void:
 	world._toggle_light(true)
@@ -71,7 +74,15 @@ func _act2_early_death(_quest_id: String, _task_id: String) -> void:
 	print("diasjfiafasiof")
 	world.after_dialog.connect(world._end_screen.bind("nie zyjesz lol"))
 
+func _act2_live(_quest_id: String, _task_id: String) -> void:
+	print("diasjfiafasiof liveeeeee")
+	world.after_dialog.connect(world.player.start_quick_time_event)
+
 func _act2_end() -> void:
 	world.after_dialog.disconnect(_act2_end)
 	var qst = load("res://prefabs/act2_end_quest.tscn").instantiate()
 	world.player.add_child.call_deferred(qst)
+
+func _end_game(_quest_id: String, _task_id: String) -> void:
+	get_tree().change_scene_to_file.call_deferred("res://scenes/Credits.tscn")
+
