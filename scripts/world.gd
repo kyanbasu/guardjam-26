@@ -67,8 +67,9 @@ func _ready() -> void:
 	current_act = ACTS.ACT1
 	await _load_room(current_room_id, starting_door_id)
 
-	await cutscene()
+	cutscene()
 	current_act = ACTS.PROLOGUE
+	await get_tree().create_timer(2.7).timeout
 	await _next_act(false)
 	player.start_quick_time_event()
 

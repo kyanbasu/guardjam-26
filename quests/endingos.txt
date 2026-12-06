@@ -25,9 +25,9 @@ Narrator: Jego stara i słaba żona niestety sama nie zdołała przynieść ze s
 ?endif
 
 ?if_outcome act1_calming_married_couple:accepted
-... -> coupleGoodGood
+* ... -> coupleGoodGood
 ?else
-... -> coupleGoodBad
+* ... -> coupleGoodBad
 ?endif
 
 [coupleGoodGood]
@@ -36,10 +36,19 @@ Narrator: Młode małżeństwo, wdzięczne za twoją pomoc, podnosiło wszystkic
 ?if_outcome act2_husband:accepted
 Narrator: Gitara małżonka, którą wspaniałomyślnie przyniosłeś, umilała każdemu długie godziny i pozwalała zapomnieć o czającym się zagrożeniu.
 ?endif
-
+?if_outcome act1_calming_down_chef:accepted
+* ... -> chefDobrze
+?else
+* ... -> chefGorzej
+?endif
 
 [coupleGoodBad]
 Narrator: Młode małżeńśtwo, któremu nikt nie ukazał ani krzty współczucia, siedziało cały czas naburmuszone w rogu.
+?if_outcome act1_calming_down_chef:accepted
+* ... -> chefDobrze
+?else
+* ... -> chefGorzej
+?endif
 
 [chefDobrze]
 Narrator: Kucharz, który dzięki twoim staraniom przekonał się do waszej grupy, próbował podnosić wszystkich na duchu przepysznymi posiłkami.
@@ -75,6 +84,7 @@ Narrator: Matka dziecka chodziła stale zdenerwowana. Nie była w stanie zapanow
 ?else
 * ... -> wodaNieJestDobrze
 ?endif
+
 [WodaJestDobrze]
 Narrator: I najważniejsze, dzięki wspólnym staraniom udało ci się zgromadzić dostatecznie dużo wody aby każdemu było aż nadto.
 * ... -> WszyscyZyja
@@ -87,8 +97,8 @@ Narrator: Na szczęście dzięki twojej heroicznej postawie udało się unikną�
 
 [WszyscyZyja]
 Narrator: Koniec końców dzięki twojej heroicznej postawie i wyróżnienie się wśród tłumu w trackie ataku groźnego smoka udało się przeżyć każdemu do czasu gdy służby przyjechały i uporały się z problemem.
-Narrator: I wszyscy żyli długo i szczęścliwie c
-!outcome koniec
+Narrator: I wszyscy żyli długo i szczęścliwie
+* ... -> gowno
 
 
 [agregatNiezyje]
@@ -103,9 +113,9 @@ Narrator: Gdyby tego było mało, jego stara i słaba żona nie zdołała przyni
 ?endif
 
 ?if_outcome act1_calming_married_couple:accepted
-... -> coupleBadGood
+* ... -> coupleBadGood
 ?else
-... -> coupleBadBad
+* ... -> coupleBadBad
 ?endif
 
 
@@ -169,4 +179,7 @@ Narrator: Matka dziecka chodziła stale zdenerwowana. Nie była w stanie zapanow
 Narrator: Niestety, koniec końców w pewnym momencie wszyscy pękli. Nie udało ci się obudzić ducha wspólnoty, przez co finalnie nikt nie pomagał sobie nawzajem.
 Narrator: W pewnym momencie ktoś uderzył kogoś, ktoś komuś oddał, kucharz eskalował konflikt i...
 Narrator: Cóż, służby przyjechały zbyt późno aby uratować was przed smokiem, oraz przed samymi sobą...
+* ... -> gowno
+
+[gowno]
 !outcome koniec
