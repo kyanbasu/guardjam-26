@@ -79,6 +79,8 @@ func _process(_delta):
 			line_2d.set_point_position(1, Vector2(0,0))
 
 func start_quick_time_event():
+	if get_parent().after_dialog.is_connected(start_quick_time_event):
+		get_parent().after_dialog.disconnect(start_quick_time_event)
 	var heart_beat : AudioInstance = AudioManager.play(HEART_BEAT)
 	heart_beat.interpolate_volume(0.0, 4.0) 
 	Music.change_music_volume(0.2)

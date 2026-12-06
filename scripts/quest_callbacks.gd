@@ -76,7 +76,6 @@ func _act2_early_death(_quest_id: String, _task_id: String) -> void:
 
 func _act2_live(_quest_id: String, _task_id: String) -> void:
 	print("diasjfiafasiof liveeeeee")
-	world.after_dialog.disconnect(_act2_live)
 	world.after_dialog.connect(world.player.start_quick_time_event)
 
 func _act2_end() -> void:
