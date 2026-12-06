@@ -14,6 +14,9 @@ const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
 @export var light : Node2D
 
 @onready var line_2d: Line2D = $Line2D
+@onready var heart: Sprite2D = $Sprite2D2
+@onready var label: Label = $Label
+
 
 @onready var camera_2d: Camera2D = $Camera2D
 var quick_time_event = false
@@ -55,6 +58,9 @@ func _physics_process(_delta):
 	
 func _process(_delta):
 	if quick_time_event:
+		var new_scale = ((sin(Time.get_ticks_msec() / 100) + 2) * 0.1) + 1
+		label.scale = Vector2(new_scale, new_scale)
+		heart.scale = Vector2(new_scale, new_scale)
 		if is_left and Input.is_action_just_pressed("left"):
 			is_left = false
 			print(quick_time_end_condition)
@@ -74,8 +80,10 @@ func start_quick_time_event():
 	self.set_physics_process(false)
 	print("start qte")
 	quick_time_event = true
+	label.show()
 	quick_hint.show()
 	line_2d.show()
+	heart.show()
 	line_2d.set_point_position(1, Vector2(50,0))
 	var tween = create_tween()
 	tween.tween_property(camera_2d, "zoom", Vector2(2.0, 2.0), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -84,6 +92,8 @@ func stop_quick_time_event():
 	print("stop qte")
 	line_2d.hide()
 	quick_hint.hide()
+	heart.hide()
+	label.hide()
 	var tween = create_tween()
 	tween.tween_property(camera_2d, "zoom", Vector2(1.0, 1.0), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	set_physics_process(true)
