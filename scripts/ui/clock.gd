@@ -1,5 +1,5 @@
 extends Control
-class_name Clock
+class_name Clock123
 
 const frames_to_next_pos = 26
 
@@ -12,6 +12,8 @@ signal end
 
 func _ready() -> void:
 	animated_sprite_2d.frame_changed.connect(check_treshold)
+
+
 
 func check_treshold():
 	if animated_sprite_2d.frame + 1 ==  next_treshold:
@@ -34,3 +36,12 @@ func go_to_next_timestamp():
 	#emitujemy koniec czasu
 	if next_treshold == 4 * frames_to_next_pos:
 		end.emit()
+
+
+func _on_timer_timeout() -> void:
+	go_to_next_timestamp()
+
+
+
+func _on_end() -> void:
+	print("chuj")

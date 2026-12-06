@@ -37,6 +37,8 @@ Narrator: Wszyscy rozsiedliście się wygodnie w waszym miejscu spotkania. Patrz
 ?endif
 
 [live]
+Narrator: Zagospodaruj sobie czas najlepiej jak możesz. Pogadaj ze swoimi towarzyszami aby dowiedzieć się, czego mogą potrzebować.
+
 !outcome live
 
 [death]

@@ -16,8 +16,8 @@
 [ext_resource type="SpriteFrames" uid="uid://dagfdvos0ng1a" path="res://textures/NPC/Baba.aseprite" id="12_bjxbk"]
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
-[ext_resource type="PackedScene" uid="uid://cbi6kt3lsn04g" path="res://prefabs/item.tscn" id="17_xk57x"]
-[ext_resource type="Texture2D" uid="uid://dxavoo65hftsb" path="res://icon.svg" id="18_s6qc4"]
+[ext_resource type="Script" uid="uid://bbi4c6isbljas" path="res://scripts/quest_event_listener.gd" id="19_0mc0p"]
+[ext_resource type="PackedScene" uid="uid://bcv3gory40kot" path="res://prefabs/Clock.tscn" id="19_s6qc4"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ib1hk"]
 polygon = PackedVector2Array(-1391, -11, -1376, -9, -1376, -166, 1450, -214, 1428, -549, -1417, -390)
@@ -255,21 +255,14 @@ scale = Vector2(3, 3)
 sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 
-[node name="toolbox" parent="act1" index="9" unique_id=1701922281 instance=ExtResource("17_xk57x")]
-position = Vector2(250, 108)
-quest_id = "radio_old_man"
-quest_task_id = "find_box"
-quest_item_name = "skrzynka z narzędziami"
-
-[node name="Sprite2D" type="Sprite2D" parent="act1/toolbox" index="1" unique_id=163108438]
-position = Vector2(11, -18)
-texture = ExtResource("18_s6qc4")
-
 [node name="act2" type="Node2D" parent="." index="13" unique_id=457168736]
+script = ExtResource("19_0mc0p")
 
 [node name="grandma" parent="act2" index="0" unique_id=706718540 instance=ExtResource("5_afbdc")]
 position = Vector2(724, 78)
 scale = Vector2(3, 3)
+quest_id = "act2_babcia_szalik"
+post_behavior_fallback = 1
 spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandma" index="1" unique_id=822377860]
@@ -321,5 +314,20 @@ sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 autoplay = "Idle"
 
+[node name="CanvasLayer" type="CanvasLayer" parent="act2" index="5" unique_id=1762370012]
+
+[node name="MarginContainer" type="MarginContainer" parent="act2/CanvasLayer" index="0" unique_id=1220594943]
+offset_left = 184.0
+offset_top = 9.0
+offset_right = 224.0
+offset_bottom = 49.0
+
+[node name="Clock" parent="act2/CanvasLayer/MarginContainer" index="0" unique_id=696033704 instance=ExtResource("19_s6qc4")]
+layout_mode = 2
+
+[node name="eventChecking" type="Node2D" parent="act2" index="6" unique_id=1244121000]
+
 [node name="act3" type="Node2D" parent="." index="14" unique_id=389112284]
 position = Vector2(397, -15)
+
+[connection signal="end" from="act2/CanvasLayer/MarginContainer/Clock" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_end"]
