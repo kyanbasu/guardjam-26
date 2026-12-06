@@ -14,7 +14,7 @@ const FOOTSTEP_STONE = preload("uid://n04nuv7l767l")
 
 func get_input():
 	var input_direction = Input.get_axis("left", "right")
-	
+
 	velocity.x = input_direction * speed
 	if(input_direction == 0):
 		animated_sprite_2d.play("Idle")
