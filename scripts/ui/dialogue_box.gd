@@ -6,10 +6,10 @@ const HINT_CHOICES := "[Góra / Dół lub W / S]: wybierz    [Enter / E / klik]:
 
 @onready var speaker_label: Label = $MarginContainer/VBoxContainer/SpeakerLabel
 @onready var text_label: RichTextLabel = $MarginContainer/VBoxContainer/TextLabel
-@onready var continue_row: HBoxContainer = $MarginContainer/VBoxContainer/ContinueRow
-@onready var continue_button: Button = $MarginContainer/VBoxContainer/ContinueRow/ContinueButton
+@onready var continue_row: HBoxContainer = $MarginContainer/VBoxContainer/Control/ContinueRow
+@onready var continue_button: Button = $MarginContainer/VBoxContainer/Control/ContinueRow/ContinueButton
 @onready var choices_box: VBoxContainer = $MarginContainer/VBoxContainer/ChoicesBox
-@onready var hint_label: Label = $MarginContainer/VBoxContainer/HintLabel
+@onready var hint_label: Label = $MarginContainer/VBoxContainer/Control/HintLabel
 
 var is_choosing: bool = false
 
@@ -36,6 +36,7 @@ func show_line(speaker: String, text: String, on_continue: Callable = Callable()
 	speaker_label.visible = not speaker.is_empty()
 	text_label.text = text
 	text_label.add_theme_color_override("font_color", Color(0.29, 0.223, 0.171, 1.0))
+	text_label.start_typing()
 
 	hint_label.text = HINT_CONTINUE
 	hint_label.add_theme_color_override("font_color", Color(0.29, 0.223, 0.171, 1.0))

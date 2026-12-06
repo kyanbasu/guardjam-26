@@ -38,6 +38,8 @@ var _item_spawn_plan: Dictionary[String, Array] = {}
 var next_act_queued
 signal after_dialog
 
+static var clock : Clock123
+
 const ROOMS_DIR := "res://scenes/rooms"
 const DEFAULT_ITEM_POOL_PATH := "res://resources/item_pool.tres"
 const ITEM_SCENE: PackedScene = preload("res://prefabs/item.tscn")
@@ -443,6 +445,8 @@ func _next_act(load_scene: bool = true) -> void:
 
 	current_act += 1
 
+	$Canvas/Clock.visible = false
+
 	if current_act == ACTS.ACT2:
 		if Quests.get_outcome("act1_choosing_safe_place") == "kafeteria":
 			await _load_room("hallway_0", "0_basement")
@@ -451,10 +455,11 @@ func _next_act(load_scene: bool = true) -> void:
 			
 		var qst = load("res://prefabs/act2_start_quest.tscn").instantiate()
 		player.add_child(qst)
+		$Canvas/Clock.visible = true
 
 
 	if current_act == ACTS.ACT3:
-		if Quests.get_outcome("agregator_act1_self") != "":
+		if (Quests.get_outcome("agregator_act1_self") != "" and Quests.get_outcome("act2_old_man_happy_agregat_done") != "accepted" ) or Quests.get_outcome("act2_agregat_self") != "":
 			_toggle_light(false)
 	
 	if load_scene:

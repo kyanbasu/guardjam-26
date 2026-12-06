@@ -2,8 +2,8 @@
 @task accept_job | Ratuj się kto może!
 
 [start]
-Zgodnie z zapowiedzią smok Maurycy zaczął grasować po budynku przemieniając się w ludzką formę. Jego nadludzka szybkość i zwinność sprawiają, że jakiekolwiek próby wystawienia choćby nosa za prowizoryczny schron skończyłaby się fatalnie. Pozostało wam przetrwać z zapasami, które udało się wam zgromadzić przez ten krótki, aczkolwiek intensywny czas.
-!comeplete_task accept_job
+Narrator: Zgodnie z zapowiedzią smok Maurycy zaczął grasować po budynku przemieniając się w ludzką formę. Jego nadludzka szybkość i zwinność sprawiają, że jakiekolwiek próby wystawienia choćby nosa za prowizoryczny schron skończyłaby się fatalnie. Pozostało wam przetrwać z zapasami, które udało się wam zgromadzić przez ten krótki, aczkolwiek intensywny czas.
+!complete_task accept_job
 !outcome completed
 
 [why_me]

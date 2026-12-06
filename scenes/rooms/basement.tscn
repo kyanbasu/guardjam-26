@@ -177,11 +177,13 @@ animation = &"Idle"
 
 [node name="agregat2" parent="act2" index="0" unique_id=927539611 instance=ExtResource("8_ldv3b")]
 position = Vector2(-532, 117)
-quest_id = "agregator_act1_self"
+quest_id = "act2_agregat_self"
 
 [node name="grandma" parent="act2" index="1" unique_id=1306258823 instance=ExtResource("8_ldv3b")]
 position = Vector2(-319, 78)
 scale = Vector2(3, 3)
+quest_id = "act2_babcia_szalik"
+post_behavior_fallback = 1
 spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/grandma" index="1" unique_id=561293002]
@@ -224,7 +226,7 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="kidos" parent="act2" index="5" unique_id=1174227846 instance=ExtResource("8_ldv3b")]
-position = Vector2(371, 78)
+position = Vector2(605, 78)
 scale = Vector2(3, 3)
 spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
 
@@ -232,3 +234,28 @@ spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
 sprite_frames = ExtResource("15_pfks6")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="InwalidaZiom" parent="act2" index="6" unique_id=1543288983 instance=ExtResource("8_ldv3b")]
+position = Vector2(230, 90)
+rotation = 1.5707964
+quest_id = "act2_husband"
+spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act2/InwalidaZiom" index="0" unique_id=1632959842]
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12_ktl53")
+animation = &"Idle"
+
+[node name="zona" parent="act2" index="7" unique_id=1290228515 instance=ExtResource("8_ldv3b")]
+position = Vector2(311, 92)
+rotation = 1.5707964
+quest_id = "act2_water_quest"
+spawn_condition = "?if_outcome act1_choosing_safe_place:piwnica"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/zona" index="1" unique_id=855122576]
+position = Vector2(-11.000004, -2)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("13_1lnpk")
+animation = &"Idle"

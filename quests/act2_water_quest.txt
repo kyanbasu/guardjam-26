@@ -1,0 +1,45 @@
+@title Zbierz wodę...
+@task accept_job | Porozmawiaj z żoną inwalidy
+
+[start]
+Protagonista (w myślach): Hmmm... przydałoby się zebrać wodę...
+Protagonista: Chciała by pani pomóc mi w nabieraniu jak największej ilości wody z kranu póki mamy czas?
+
+?if_outcome act1_calming_married_couple:rejected
+Żona: A idź się wypchaj tą wodą!
+* :c -> nie_pomoc 
+
+?else
+* Proszę? -> pomoc
+
+
+?endif
+
+[pomoc]
+Żona: Mogłabym, na pewno zajęłoby nam razem to mniej czasu.
+* Poproś o pomoc (15 minut) -> accepted
+* Zrób to sam (30 minut) -> acceptedSolo
+* Na razie tego nie rób -> reject
+
+[accepted]
+Żona: To chodźmy!
+!outcome accepted
+
+
+[reject]
+Protagonista (w myślach): Muszę się jeszcze nad tym zastanowić...
+!pause pomoc
+
+[nie_pomoc]
+Protagonista (w myślach): No to jestem zdany tylko na siebie. Czy powinienem spędzić 30minut na nabieraniu wody?
+* Tak -> acceptedSolo
+* Nie -> rejectedSolo
+
+[acceptedSolo]
+Protagonista (w myślach): No to do dzieła!
+!outcome acceptedSolo
+
+
+[rejectedSolo]
+Protagonista (w myślach): Muszę się jeszcze nad tym zastanowić...
+!pause nie_pomoc

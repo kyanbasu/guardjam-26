@@ -3,13 +3,14 @@
 [start]
 Staruszka: Witaj, kochanieńki.
 Staruszka: Niewiele nam tu czasu zostało. Chciałam przynieść nam koce ze strychu, ale nie dość, że to droga na samą górę to jeszcze co ja bidna będę tyle dźwigać...
-Stauszka: Pomógłbyś mi może? To zajmie tylko chwilkę (15minut).
+Stauszka: Pomógłbyś mi może? To zajmie tylko chwilkę (15 minut).
 * Pomóż staruszce -> accept
 * Nie pomagaj -> decline
 * Muszę się jeszcze zastanowić -> wait
 [accept]
 Staruszla: Dziękuję bardzo!
 Narrator: Razem ze staruszką poszliście na strych, skąd znieśliście masę kocy i kołder.
+!outcome accepted
 
 [wait]
 Staruszka: Oczywiście, młodzieńcze. Nigdzie się stąd nie ruszam...

@@ -19,7 +19,6 @@
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
 [ext_resource type="Script" uid="uid://bbi4c6isbljas" path="res://scripts/quest_event_listener.gd" id="19_0mc0p"]
 [ext_resource type="SpriteFrames" uid="uid://da2jfdw234qcc" path="res://textures/NPC/Smoku.aseprite" id="19_necpo"]
-[ext_resource type="PackedScene" uid="uid://bcv3gory40kot" path="res://prefabs/Clock.tscn" id="19_s6qc4"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ib1hk"]
 polygon = PackedVector2Array(-1391, -11, -1376, -9, -1376, -166, 1450, -214, 1428, -549, -1417, -390)
@@ -115,6 +114,7 @@ position = Vector2(1385, 78)
 position = Vector2(-60, 0)
 
 [node name="act1" type="Node2D" parent="." index="12" unique_id=2015017736]
+visible = false
 
 [node name="dziadekCafeteriaRadio" parent="act1" index="0" unique_id=946116901 instance=ExtResource("5_afbdc")]
 position = Vector2(910, 78)
@@ -175,7 +175,6 @@ flip_h = true
 [node name="babciaCafeteria" parent="act1" index="3" unique_id=1461066468 instance=ExtResource("5_afbdc")]
 position = Vector2(789, 77)
 scale = Vector2(3, 3)
-quest_id = "act1_choosing_safe_place"
 post_behavior_fallback = 1
 spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
@@ -319,18 +318,32 @@ sprite_frames = ExtResource("12_cj3f3")
 animation = &"Idle"
 autoplay = "Idle"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="act2" index="5" unique_id=1762370012]
+[node name="eventChecking" type="Node2D" parent="act2" index="5" unique_id=1244121000]
 
-[node name="MarginContainer" type="MarginContainer" parent="act2/CanvasLayer" index="0" unique_id=1220594943]
-offset_left = 812.0
-offset_top = 14.0
-offset_right = 852.0
-offset_bottom = 54.0
+[node name="InwalidaZiom" parent="act2" index="6" unique_id=1246146021 instance=ExtResource("5_afbdc")]
+position = Vector2(1264, 90)
+rotation = 1.5707964
+quest_id = "act2_husband"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
 
-[node name="Clock" parent="act2/CanvasLayer/MarginContainer" index="0" unique_id=696033704 instance=ExtResource("19_s6qc4")]
-layout_mode = 2
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="act2/InwalidaZiom" index="0" unique_id=1202961459]
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("11_cj3f3")
+animation = &"Idle"
 
-[node name="eventChecking" type="Node2D" parent="act2" index="6" unique_id=1244121000]
+[node name="zona" parent="act2" index="7" unique_id=1882996555 instance=ExtResource("5_afbdc")]
+position = Vector2(1345, 92)
+rotation = 1.5707964
+quest_id = "act2_water_quest"
+spawn_condition = "?if_outcome act1_choosing_safe_place:kafeteria"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="act2/zona" index="1" unique_id=283608262]
+position = Vector2(-11.000004, -2)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("12_bjxbk")
+animation = &"Idle"
 
 [node name="act3" type="Node2D" parent="." index="14" unique_id=389112284]
 position = Vector2(397, -15)
@@ -342,5 +355,3 @@ sprite_frames = ExtResource("19_necpo")
 animation = &"Idle"
 autoplay = "Idle"
 flip_h = true
-
-[connection signal="end" from="act2/CanvasLayer/MarginContainer/Clock" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_end"]

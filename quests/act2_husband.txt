@@ -3,18 +3,22 @@
 
 [start]
 
-!if_outcome act1_calming_married_couple:rejected
+?if_outcome act1_calming_married_couple:rejected
 Mąż: Każdy ratuje tu własny zadek. Nie mamy o czym dyskutować.
+* :C -> reject
 !complete_task accept_job
 
-!else
-Mąż: Hej! Wybacz, że proszę cię o takie rzeczy, ale czy mógłbyś proszę przynieść moją gitarę z mojego mieszkania?
+?else
+Mąż: Hej! Wybacz, że proszę cię o takie rzeczy, ale czy mógłbyś proszę przynieść moją gitarę z mojego pokoju? (15 minut) 
 
 * Przynieś -> przyniesz
 * Odmów -> ok
 
 
-!endif
+?endif
+
+[reject]
+!outcome rejected
 
 [przyniesz]
 Mąż: Dziękuję ci bardzo!

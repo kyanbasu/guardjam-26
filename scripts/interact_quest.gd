@@ -73,6 +73,8 @@ func interact() -> void:
 	if not _spawn_active:
 		return
 
+	world.player.animated_sprite_2d.play("Idle")
+
 	if _in_dialogue:
 		_advance_line()
 		return
@@ -203,11 +205,13 @@ func _set_player_locked(locked: bool) -> void:
 		world.player.set_physics_process(not locked)
 
 func _on_body_entered(body: Node2D) -> void:
+	if quest_id == "":
+		return
+
 	if not activate_on_entry:
 		super(body)
 		return
 
 	if body is not Player:
 		return
-	body.animated_sprite_2d.play("Idle")
 	interact()

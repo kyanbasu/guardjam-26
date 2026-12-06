@@ -21,7 +21,7 @@ Staruszek: Daj no mnie tylko znak kiedy będę mógł zacząć robić barykady, 
 
 
 [naprawa]
-Staruszek: Pomóc no ci jeszcze z tym agregatem, młody?
+Staruszek: Pomóc no ci jeszcze z tym agregatem, młody? (15 minut)
 * Tak -> completed
 * Nie -> odmowanaprawy 
 

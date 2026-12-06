@@ -76,8 +76,8 @@ func consume() -> void:
 func disable_interaction(permanent: bool = true) -> void:
 	if permanent:
 		_interaction_disabled_forever = true
-	monitoring = false
-	monitorable = false
+	set_deferred("monitoring", false)
+	set_deferred("monitorable", false)
 	collision_layer = 0
 	collision_mask = 0
 

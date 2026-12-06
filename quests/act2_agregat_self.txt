@@ -4,15 +4,15 @@
 [start]
 
 ?if_outcome agregat_act1_old_man:repaired_by_old_man
-
+Protagonista: Jak dobrze, że agregat jest już naprawiony!
 
 ?else
 ?if_outcome agregator_act1_self:repaired_by_yourself
-
+Protagonista: Jak dobrze, że agregat jest już naprawiony!
 ?else
 
 ?if_outcome act2_old_man_happy_agregat_done:accepted
-
+Protagonista: Jak dobrze, że agregat jest już naprawiony!
 ?else
 * Agregat -> naprawa
 ?endif
@@ -23,11 +23,11 @@
 
 ?endif
 
-Protagonista: Jak dobrze, że agregat jest już naprawiony
+
 
 [naprawa]
 Protagonista: Mogę spróbować naprawić agregat samemu, ale pewnie zajmie mi to duzo czasu...
-Protagonista: Czy powinienem?
+Protagonista: Czy powinienem? (45 minut)
 * Tak -> przyjmij
 * Nie -> odmow
 
@@ -36,6 +36,6 @@ Protagonista: Czy powinienem?
 Protagonista: Prawda, powinienem znaleźć kogoś, kto się na tym zna...
 !outcome rejected
 
-[przymij]
+[przyjmij]
 Protagonista: Do dzieła!
 !outcome accepted
