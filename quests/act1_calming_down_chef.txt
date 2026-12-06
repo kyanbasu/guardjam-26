@@ -8,7 +8,7 @@ Kucharz: K-kto tam?!
 
 [1]
 Kucharz: B-bawi cię to?!
-Kucharz: Na dworze jest smok A TY SE TAKIE TEKSTY STRZELASZ?!
+Kucharz: Na dworze jest smok A TY SOBIE TAKIE ŻARTY STROISZ?!
 Kucharz: Zostaw mnie w spokoju!
 !complete_task accept_job
 !outcome rejected
@@ -16,7 +16,7 @@ Kucharz: Zostaw mnie w spokoju!
 [2]
 Kucharz: W porządku? W PORZĄDKU?! 
 Kucharz: Człowieku, co tu niby jest w porządku?!
-Kucharz: Na zewnątrz grasuje smok który nas zaraz zeżre jak wystawimy choćby palec na dwór!
+Kucharz: Na zewnątrz grasuje smok, który zaraz nas zeżre jak wystawimy choćby palec na dwór!
 Kucharz: Nic nie jest w porządku!
 Kucharz: Tylko TU, w mojej kuchni, jestem przynajmniej jakkolwiek bezpieczny!
 * Może chcesz do nas dołączyć? -> 3

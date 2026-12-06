@@ -81,6 +81,7 @@ func interact() -> void:
 	if not outcome.is_empty():
 		if _effective_post_behavior() == PostQuestBehavior.POST_DIALOGUE:
 			_start_post_quest_dialogue(outcome)
+		print("Outcome dialogu: " + str(outcome))
 		return
 
 	var node := Quests.start_or_resume_node(quest_id)

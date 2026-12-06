@@ -25,7 +25,7 @@ func get_input():
 		animated_sprite_2d.flip_h = true if input_direction < 0 else false
 
 var step_sound_timer : float = 0.0
-var step_interval : float = 0.42
+var step_interval : float = 0.35
 func _physics_process(_delta):
 	get_input()
 	if velocity.x != 0:

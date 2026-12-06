@@ -17,6 +17,7 @@
 [ext_resource type="SpriteFrames" uid="uid://d3ed2bjv7hia0" path="res://textures/NPC/Dzieciak.aseprite" id="12_cj3f3"]
 [ext_resource type="SpriteFrames" uid="uid://blkuexxkjrfgn" path="res://textures/NPC/Matka.aseprite" id="13_pxu0i"]
 [ext_resource type="Script" uid="uid://bbi4c6isbljas" path="res://scripts/quest_event_listener.gd" id="19_0mc0p"]
+[ext_resource type="SpriteFrames" uid="uid://da2jfdw234qcc" path="res://textures/NPC/Smoku.aseprite" id="19_necpo"]
 [ext_resource type="PackedScene" uid="uid://bcv3gory40kot" path="res://prefabs/Clock.tscn" id="19_s6qc4"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ib1hk"]
@@ -329,5 +330,13 @@ layout_mode = 2
 
 [node name="act3" type="Node2D" parent="." index="14" unique_id=389112284]
 position = Vector2(397, -15)
+
+[node name="Smoku" type="AnimatedSprite2D" parent="." index="15" unique_id=1952088800]
+position = Vector2(-1782.0001, -6.000002)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("19_necpo")
+animation = &"Idle"
+autoplay = "Idle"
+flip_h = true
 
 [connection signal="end" from="act2/CanvasLayer/MarginContainer/Clock" to="act2/CanvasLayer/MarginContainer/Clock" method="_on_end"]

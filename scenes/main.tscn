@@ -88,8 +88,9 @@ texture_scale = 2.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1653686159]
 scale = Vector2(3, 3)
 sprite_frames = ExtResource("8_choun")
-animation = &"Idle"
+animation = &"Walk"
 autoplay = "Idle"
+speed_scale = 1.2
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Player" unique_id=182183040]
 visible = false
