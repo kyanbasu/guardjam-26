@@ -70,6 +70,7 @@ func _ready() -> void:
 	await cutscene()
 	current_act = ACTS.PROLOGUE
 	await _next_act(false)
+	player.start_quick_time_event()
 
 func cutscene():
 	player.set_physics_process(false)
@@ -455,6 +456,7 @@ func _next_act(load_scene: bool = true) -> void:
 			
 		var qst = load("res://prefabs/act2_start_quest.tscn").instantiate()
 		player.add_child(qst)
+		
 		$Canvas/Clock.visible = true
 
 
