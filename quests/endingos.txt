@@ -97,7 +97,7 @@ Narrator: Na szczęście dzięki twojej heroicznej postawie udało się unikną�
 
 [WszyscyZyja]
 Narrator: Koniec końców dzięki twojej heroicznej postawie i wyróżnienie się wśród tłumu w trackie ataku groźnego smoka udało się przeżyć każdemu do czasu gdy służby przyjechały i uporały się z problemem.
-Narrator: I wszyscy żyli długo i szczęścliwie
+Narrator: I wszyscy żyli długo i szczęśliwie
 * ... -> gowno
 
 
